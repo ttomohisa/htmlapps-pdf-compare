@@ -30,17 +30,23 @@ A user selects a before and after PDF, the app automatically pairs corresponding
 - Exclude PDF.js `image_decoders` and QuickJS evaluator assets because this app does not import or use them.
 - Bilingual Japanese/English UI.
 - Automatic inserted/deleted page-aware matching.
-- Visual and text similarity in matching.
+- Visual and text similarity in matching. Read PDF.js text streams directly if async iteration is unavailable or standard extraction fails. Successful extraction with nothing to read is distinct from a failed extraction. Failed text extraction leaves similarity unknown, does not prevent visual comparison, and never produces a “nearly identical” assessment by itself.
 - Translation alignment before detailed pixel comparison.
 - Difference regions, visual percentage, and a text diff with underlined additions and struck-through deletions. The inline comparison covers up to 900 tokens per side.
-- 50–400% viewer zoom with Fit to view and touch-friendly controls.
+- The difference arrows step through the current page’s detected areas in reading order; the numbered list jumps to any region. Selection switches to the Diff view, highlights the region and centers it within the available viewport and scroll bounds. Maintain the selection through zoom.
+- 50–400% viewer zoom with Fit to view and touch-friendly controls. Slider mode has a directly draggable vertical divider with a 44px hit area and keyboard controls (arrows, Page Up/Down, Home/End). Touch gestures outside the handle and vertical gestures on it still scroll.
 - Password-protected PDF prompt.
-- Changed-only filtering and keyboard/mobile navigation. An empty filter clears the viewer and current-page PNG action; returning to all pages selects a valid page. Dialogs, editable controls, composition, and reserved keyboard modifiers keep their native behavior.
+- Changed/unverified filtering and keyboard/mobile navigation. An empty filter clears the viewer and current-page PNG action; returning to all pages selects a valid page. Dialogs, editable controls, composition, and reserved keyboard modifiers keep their native behavior.
 - Reset comparison settings to threshold 28, tiny-region suppression 0.03%, and Standard quality without clearing PDFs, page matching, selection, filter, view mode, or zoom. Reset at defaults is a no-op; a real change cancels stale detailed work and recomputes the visible selection once.
-- CSV report (all pairs regardless of filter; detail columns only when computed at the active settings) and current matched pair’s diff PNG.
+- Both CSV modes include all rows regardless of filter; the fast mode uses details already computed under the active settings, the full mode computes all matched rows with progress and cancellation. Added/removed, uncalculated and unavailable details have blank numeric fields with an explicit status, never a false zero. Cache numeric details separately from a maximum of three page image sets; release each temporary canvas after a full-report page. Changing PDFs or settings invalidates pending downloads. A diff PNG is available for the current matched pair only.
 - Light-only UI.
 - Responsive from 320px upward.
 - Runtime network blocked by CSP.
+
+### Release
+
+- Only a numeric version increase on the main-branch push triggers a tag and release. Exact push SHA, release notes, ordinary and self-extract HTML equivalence, ZIP, and SHA-256 checksums must pass before publishing.
+- Pull requests only test/package and publish a preview, never a tag or release. Downloads are verified in a draft before publication; a retry cannot move an existing tag or overwrite conflicting assets.
 
 ## 5. Non-goals
 

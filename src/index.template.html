@@ -21,7 +21,7 @@ main{flex:1 0 auto;width:min(1280px,100%);margin:0 auto;padding:22px clamp(14px,
 .results{display:none}.results.show{display:block}.summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}.summary-card{padding:10px 13px;border-left:1px solid var(--line)}.summary-card:first-child{border-left:0}.summary-value{display:block;font-size:20px;font-weight:820}.summary-label{display:block;margin-top:2px;color:var(--muted);font-size:12px}
 .toolbar{position:sticky;z-index:25;top:calc(var(--header-height) + 8px);display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:9px}.modes,.actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.mode{min-height:34px;padding:6px 10px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:12px;font-weight:750}.mode:hover{background:var(--surface-muted);color:var(--text)}.mode.active{background:var(--accent-soft);color:var(--accent)}
 .workspace{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;align-items:start}.page-panel{position:sticky;top:calc(var(--header-height) + 62px);max-height:calc(100dvh - var(--header-height) - 84px);overflow:hidden}.page-head{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line);font-size:12px}.filter{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:10px}.filter input{accent-color:var(--accent)}.page-list{max-height:calc(100dvh - var(--header-height) - 132px);padding:7px;overflow:auto}.page-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:8px;border:0;border-radius:10px;background:transparent;text-align:left}.page-item:hover{background:var(--surface-muted)}.page-item.active{background:var(--accent-soft)}.page-num{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--surface-muted);font-size:11px;font-weight:780}.page-title{display:block;min-width:0;font-size:11px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.page-sub{display:block;margin-top:2px;color:var(--muted);font-size:9px}.dot{width:8px;height:8px;border-radius:50%;background:var(--line-strong)}.dot.changed{background:#c3483c}.dot.added{background:#32735e}.dot.deleted{background:#a15f19}
-.viewer{overflow:hidden}.viewer-head{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}.viewer-title{font-size:13px;font-weight:780}.viewer-meta{margin-top:3px;color:var(--muted);font-size:10px}.viewer-actions{display:flex;gap:6px}.zoom-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:5px;padding:7px 10px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,var(--surface-muted))}.zoom-button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:18px;font-weight:650;line-height:1}.zoom-button:hover{border-color:var(--line-strong);background:var(--surface-hover)}.zoom-button:disabled{opacity:.38;cursor:not-allowed}.zoom-value{min-width:58px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:11px;font-weight:780;font-variant-numeric:tabular-nums}.zoom-fit{min-height:34px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:11px;font-weight:720}.zoom-fit:hover,.zoom-value:hover{border-color:var(--line-strong);background:var(--surface-hover)}.zoom-hint{margin-right:auto;color:var(--muted);font-size:10px}.canvas-area{position:relative;min-height:420px;padding:14px;background:#e9e9e5;overflow:auto;overscroll-behavior:contain}.stage{position:relative;width:max-content;min-width:100%;margin:auto;display:flex;justify-content:center;align-items:flex-start;gap:12px}.empty{display:grid;place-items:center;min-height:380px;color:var(--muted);font-size:12px;text-align:center}.paper,.overlay-stage{position:relative;flex:0 0 auto;background:white;box-shadow:0 4px 18px rgba(0,0,0,.13);overflow:hidden}.paper canvas,.overlay-stage canvas{display:block;max-width:none}.overlay-stage canvas{position:absolute;inset:0}.overlay-stage canvas:first-child{position:relative}.paper-label{position:absolute;z-index:8;left:8px;top:8px;padding:4px 7px;border-radius:7px;background:rgba(32,33,31,.76);color:white;font-size:9px;font-weight:750;pointer-events:none}.slider-clip{position:absolute;inset:0 auto 0 0;overflow:hidden;pointer-events:none}.slider-clip canvas{position:absolute;left:0;top:0}.slider-line{position:absolute;z-index:7;top:0;bottom:0;width:2px;background:white;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}.region-box{position:absolute;z-index:6;border:2px solid rgba(195,72,60,.88);background:rgba(195,72,60,.06);border-radius:2px;pointer-events:none}.blink-new.hidden{opacity:0}
+.viewer{overflow:hidden}.viewer-head{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}.viewer-title{font-size:13px;font-weight:780}.viewer-meta{margin-top:3px;color:var(--muted);font-size:10px}.viewer-actions{display:flex;gap:6px}.zoom-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:5px;padding:7px 10px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,var(--surface-muted))}.zoom-button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:18px;font-weight:650;line-height:1}.zoom-button:hover{border-color:var(--line-strong);background:var(--surface-hover)}.zoom-button:disabled{opacity:.38;cursor:not-allowed}.zoom-value{min-width:58px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:11px;font-weight:780;font-variant-numeric:tabular-nums}.zoom-fit{min-height:34px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:11px;font-weight:720}.zoom-fit:hover,.zoom-value:hover{border-color:var(--line-strong);background:var(--surface-hover)}.zoom-hint{margin-right:auto;color:var(--muted);font-size:10px}.canvas-area{position:relative;min-height:420px;padding:14px;background:#e9e9e5;overflow:auto;overscroll-behavior-x:contain;overscroll-behavior-y:auto}.stage{position:relative;width:max-content;min-width:100%;margin:auto;display:flex;justify-content:center;align-items:flex-start;gap:12px}.empty{display:grid;place-items:center;min-height:380px;color:var(--muted);font-size:12px;text-align:center}.paper,.overlay-stage{position:relative;flex:0 0 auto;background:white;box-shadow:0 4px 18px rgba(0,0,0,.13);overflow:hidden}.paper canvas,.overlay-stage canvas{display:block;max-width:none}.overlay-stage canvas{position:absolute;inset:0}.overlay-stage canvas:first-child{position:relative}.paper-label{position:absolute;z-index:8;left:8px;top:8px;padding:4px 7px;border-radius:7px;background:rgba(32,33,31,.76);color:white;font-size:9px;font-weight:750;pointer-events:none}.slider-clip{position:absolute;inset:0 auto 0 0;overflow:hidden;pointer-events:none}.slider-clip canvas{position:absolute;left:0;top:0}.slider-line{position:absolute;z-index:7;top:0;bottom:0;width:2px;background:white;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}.region-box{position:absolute;z-index:6;border:2px solid rgba(195,72,60,.88);background:rgba(195,72,60,.06);border-radius:2px;pointer-events:none}.blink-new.hidden{opacity:0}
 .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px;border-top:1px solid var(--line)}.control{padding:9px 10px;border-radius:10px;background:var(--surface-muted)}.control-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:12px;font-weight:750}.control-value{color:var(--muted);font-variant-numeric:tabular-nums}.control input[type=range]{width:100%;accent-color:var(--accent)}.control select{width:100%;min-height:30px;border:1px solid var(--line);border-radius:8px;background:white;font-size:11px}
 .settings-actions{display:flex;justify-content:flex-end;padding:0 14px 12px}.settings-actions .button{min-height:36px;white-space:normal;text-align:center}
 .details{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;margin-top:12px}.detail{padding:14px}.detail h3{margin:0 0 9px;font-size:13px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.metric{padding:9px;border-radius:9px;background:var(--surface-muted)}.metric strong{display:block;font-size:14px}.metric span{color:var(--muted);font-size:11px}.regions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.region-button{padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:white;font-size:12px}.region-button:hover{background:var(--surface-hover)}details.text{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}details.text summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:750}.text-diff{margin-top:10px;max-height:260px;padding:11px;border-radius:10px;background:#fbfbf9;overflow:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.75;white-space:pre-wrap;word-break:break-word}.diff-add{background:#dcefe7;text-decoration:underline;color:#12513f}.diff-del{background:#f8dedd;text-decoration:line-through;color:#7c332d}.diff-eq{color:var(--muted)}.matching-copy{color:var(--muted);font-size:12px;line-height:1.65}
@@ -64,7 +64,62 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-  </style>
+
+[hidden]{display:none!important}
+.panel{border-radius:8px;box-shadow:none}
+.drop{border-radius:8px}.drop-icon{border-radius:8px}
+.button,.icon-button{border-radius:6px}.mode,.page-item{border-radius:6px}
+.page-num{background:transparent;border-radius:0;color:var(--muted)}
+.toolbar{background:var(--bg);border-block:1px solid var(--line);padding-inline:4px}
+.toolbar-end{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.toolbar .actions{gap:2px}
+.toolbar .actions .button,.zoom-toolbar button,.viewer-actions button,.settings-actions .button{
+  border-color:transparent;border-radius:5px;background:transparent
+}
+.toolbar .actions .button:hover,.zoom-toolbar button:hover,.viewer-actions button:hover,.settings-actions .button:hover{background:var(--surface-hover)}
+.toolbar .actions .button:disabled{color:var(--muted);cursor:not-allowed;opacity:.65}
+.change-nav{display:flex;align-items:center;gap:0;border-inline-start:1px solid var(--line);padding-inline-start:3px;white-space:nowrap}
+.change-step{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:5px;background:transparent;color:var(--accent)}
+.change-step svg{width:18px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.change-step:hover:not([aria-disabled="true"]){background:var(--accent-soft)}
+.change-step[aria-disabled="true"]{opacity:.35;cursor:default}
+#changeCounter{min-width:52px;text-align:center;font-size:11px;color:var(--accent);font-variant-numeric:tabular-nums}
+.dot.unverified{background:#a06a2f}
+.viewer-head{border-bottom:0;padding-block:9px}
+.zoom-toolbar{border:0;background:var(--surface);padding-block:4px 8px}
+.zoom-value{min-width:48px}.zoom-toolbar button:disabled{opacity:.35}
+.control,.metric{background:transparent;border-radius:0}
+.metric+.metric{border-inline-start:1px solid var(--line)}
+.region-list{padding-top:6px;margin-top:8px}.region-list summary{min-height:35px;cursor:pointer;font-size:12px;font-weight:700}
+.region-button{border-radius:5px}.region-button[aria-current="true"]{background:var(--accent-soft);color:var(--accent)}
+.region-box.is-active{border-color:#155e4f;background:rgba(29,109,85,.10);box-shadow:0 0 0 1px white,0 0 0 2px #155e4f}
+.slider-line{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.66);left:var(--wipe,50%);transform:translateX(-50%)}
+.wipe-handle{position:absolute;z-index:9;top:0;bottom:0;left:clamp(22px,var(--wipe,50%),calc(100% - 22px));width:44px;transform:translateX(-50%);cursor:ew-resize;touch-action:pan-y pinch-zoom;user-select:none}
+.wipe-handle:focus-visible{outline:2px solid #176a55;outline-offset:-3px}
+.wipe-grip{position:absolute;display:grid;place-items:center;left:50%;top:min(50%,76px);transform:translate(-50%,-50%);width:34px;height:36px;border:1px solid #176a55;border-radius:7px;background:var(--surface);color:var(--accent);box-shadow:0 1px 4px #0004;pointer-events:none}
+.wipe-grip svg{width:22px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wipe-handle:hover .wipe-grip,.wipe-handle:focus-visible .wipe-grip{background:var(--accent);color:white}
+.csv-choices{display:grid;gap:8px;margin:14px 0}
+.csv-choice{display:block;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:6px;text-align:start;padding:11px 12px}
+.csv-choice strong,.csv-choice span{display:block}.csv-choice span{margin-top:4px;font-size:12px;color:var(--muted)}
+.csv-choice:hover:not(:disabled){background:var(--accent-soft);border-color:var(--accent)}.csv-choice:disabled{opacity:.6;cursor:not-allowed}
+#csvProgress{width:100%;accent-color:var(--accent)}
+#csvProgressText:empty{display:none}
+@media(min-width:961px){.summary:has(#unknownCard:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:760px){
+  .toolbar-end{width:100%;justify-content:space-between;gap:2px}
+  .toolbar .actions .button{min-height:44px;padding-inline:6px}
+  .change-step{width:44px;height:44px}
+  #changeCounter{min-width:43px}
+  .region-button{min-height:44px}
+  .mobile-nav{border-radius:8px}.mobile-page{border:0;border-radius:0;background:transparent}
+  .mobile-nav .icon-button{border:0;border-radius:5px;background:var(--surface-muted)}
+}
+@media(max-width:430px){
+  .control+.control{padding-top:5px}.control{padding-bottom:5px}
+  .metric{padding-inline:6px}
+}
+</style>
 </head>
 <body>
 
@@ -107,11 +162,12 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
     <div class="summary">
       <div class="summary-card"><span class="summary-value" id="pairs">-</span><span class="summary-label" data-i18n="summaryPairs">対応ページ</span></div>
       <div class="summary-card"><span class="summary-value" id="changed">-</span><span class="summary-label" data-i18n="summaryChanged">変更あり</span></div>
+      <div class="summary-card" id="unknownCard" hidden><span class="summary-value" id="unknown">0</span><span class="summary-label" data-i18n="unverified">未確認</span></div>
       <div class="summary-card"><span class="summary-value" id="added">-</span><span class="summary-label" data-i18n="summaryAdded">追加ページ</span></div>
       <div class="summary-card"><span class="summary-value" id="deleted">-</span><span class="summary-label" data-i18n="summaryDeleted">削除ページ</span></div>
       <div class="summary-card"><span class="summary-value" id="overall">-</span><span class="summary-label" data-i18n="summaryVisual">見た目の変更量</span></div>
     </div>
-    <div class="panel toolbar">
+    <div class="toolbar">
       <div class="modes" role="group" data-i18n-aria="modeLabel" aria-label="表示方法">
         <button class="mode active" aria-pressed="true" data-mode="diff" type="button" data-i18n="modeDiff">差分</button>
         <button class="mode" aria-pressed="false" data-mode="side" type="button" data-i18n="modeSide">左右</button>
@@ -119,12 +175,18 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
         <button class="mode" aria-pressed="false" data-mode="slider" type="button" data-i18n="modeSlider">スライダー</button>
         <button class="mode" aria-pressed="false" data-mode="blink" type="button" data-i18n="modeBlink">点滅</button>
       </div>
-      <div class="actions"><button class="button compact" id="savePng" type="button" data-i18n="saveDiffPng">差分PNG</button><button class="button compact" id="saveCsv" type="button" data-i18n="exportCsv">レポートCSV</button></div>
+      <div class="toolbar-end"><div class="actions"><button class="button compact" id="savePng" type="button" data-i18n="saveDiffPng">差分PNG</button><button class="button compact" id="saveCsv" type="button" data-i18n="exportCsv">レポートCSV</button></div>
+        <div class="change-nav" id="changeNav" hidden role="group" data-i18n-aria="regionNavigation" aria-label="変更箇所の移動">
+          <button type="button" class="change-step" id="changePrev" data-i18n-aria="previousChange" aria-label="前の差分"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button>
+          <span id="changeCounter" aria-live="polite"></span>
+          <button type="button" class="change-step" id="changeNext" data-i18n-aria="nextChange" aria-label="次の差分"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button>
+        </div>
+      </div>
     </div>
 
     <div class="workspace">
       <aside class="panel page-panel">
-        <div class="page-head"><strong data-i18n="pages">ページ</strong><label class="filter"><input id="changedOnly" type="checkbox"><span data-i18n="changedOnly">変更のみ</span></label></div>
+        <div class="page-head"><strong data-i18n="pages">ページ</strong><label class="filter"><input id="changedOnly" type="checkbox"><span data-i18n="changedOnly">変更・未確認のみ</span></label></div>
         <div class="page-list" id="pageList"></div>
       </aside>
       <div>
@@ -143,7 +205,7 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
           <section class="panel detail">
             <h3 data-i18n="pageAnalysis">このページの分析</h3>
             <div class="metrics"><div class="metric"><strong id="metricVisual">-</strong><span data-i18n="metricVisual">視覚差分</span></div><div class="metric"><strong id="metricText">-</strong><span data-i18n="metricText">テキスト類似度</span></div><div class="metric"><strong id="metricShift">-</strong><span data-i18n="metricShift">位置ずれ補正</span></div></div>
-            <div class="regions" id="regions"></div>
+            <details id="regionList" class="region-list" hidden><summary data-i18n="regionList">差分箇所の一覧</summary><div class="regions" id="regions"></div></details>
             <details class="text"><summary data-i18n="textDiff">テキスト差分を見る</summary><div class="text-diff" id="textDiff"></div></details>
           </section>
           <aside class="panel detail matching-panel"><h3 data-i18n="matchingTitle">ページの照合</h3><p class="matching-copy" data-i18n="matchingText">見た目と文章をもとに、ページを自動で組み合わせます。</p><p class="matching-copy" data-i18n="matchingNote">似たページが続くときは、変更前後のページ番号も確認してください。</p></aside>
@@ -168,7 +230,8 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
   <p data-i18n="help4">薄い線や小さな違いを拾うには、「差分感度」の値を下げてください。</p>
   <p data-i18n="helpSettings">「比較設定を初期値へ」で感度、無視する差分の大きさ、画質を元に戻せます。</p>
   <h3 data-i18n="saveTitle">保存</h3>
-  <p data-i18n="helpFilter">「差分PNG」は表示中のページを保存します。追加・削除ページは対象外です。CSVは全ページ分で、詳細な差分率と補正量は現在の設定で計算した分だけ記録します。</p>
+  <p data-i18n="helpNavigation">差分の矢印で変更箇所へ移動します。「スライダー」はPDF上の境界線を左右に動かします。</p>
+  <p data-i18n="helpFilter">「差分PNG」は前後がそろう現在のページを保存します。CSVは全ページが対象です。計算済みの詳細だけを記録するか、全ページの詳細を計算するかを選べます。</p>
   <h3 data-i18n="helpLimitsTitle">注意事項</h3>
   <ul>
     <li data-i18n="limit1">スキャンした画像は見た目だけを比べます。文字認識（OCR）は行いません。</li>
@@ -202,6 +265,20 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
 
 <dialog id="resetDialog"><div class="dialog-head"><h2 data-i18n="resetTitle">比較をやり直しますか？</h2></div><div class="dialog-body"><p data-i18n="resetText">選択したPDFと解析結果をこの画面から消去します。元のPDFファイルは変更されません。</p></div><div class="dialog-foot"><button class="button" data-close="resetDialog" type="button" data-i18n="cancel">キャンセル</button><button class="button danger" id="confirmReset" type="button" data-i18n="reset">やり直す</button></div></dialog>
 
+<dialog id="csvDialog" aria-labelledby="csvTitle">
+  <div class="dialog-head"><h2 id="csvTitle" data-i18n="csvTitle">CSVを保存</h2></div>
+  <div class="dialog-body">
+    <p data-i18n="csvScope">ページを絞り込んでいても、CSVには全ページが入ります。</p>
+    <div class="csv-choices">
+      <button id="csvSummary" type="button" class="csv-choice"><strong data-i18n="csvSummary">計算済みの詳細で保存</strong><span data-i18n="csvSummaryDescription">すでに計算した分だけ詳細を記録します。</span></button>
+      <button id="csvFull" type="button" class="csv-choice"><strong data-i18n="csvFull">全ページの詳細を計算</strong><span data-i18n="csvFullDescription">前後がそろうページをすべて比較します。ページ数が多いと時間がかかります。</span></button>
+    </div>
+    <progress id="csvProgress" hidden max="1" value="0" aria-labelledby="csvProgressText"></progress>
+    <p id="csvProgressText"></p>
+  </div>
+  <div class="dialog-foot"><button class="button" id="csvCancel" type="button" data-i18n="cancel">キャンセル</button></div>
+</dialog>
+
 <dialog id="passwordDialog"><div class="dialog-head"><h2 data-i18n="passwordTitle">PDFのパスワード</h2></div><form id="passwordForm"><div class="dialog-body"><p id="passwordMessage"></p><input class="password" id="passwordInput" type="password" autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="パスワード"><div class="password-error" id="passwordError"></div></div><div class="dialog-foot"><button class="button" id="passwordCancel" type="button" data-i18n="cancel">キャンセル</button><button class="button primary" type="submit" data-i18n="openPdf">開く</button></div></form></dialog>
 
 <script type="application/json" id="app-config">__APP_CONFIG_JSON__</script>
@@ -216,6 +293,26 @@ const app=JSON.parse($("app-config").textContent),manifest=JSON.parse($("build-m
 
 const I={
 ja:{
+  unverified:"未確認",
+  visuallySimilar:"見た目はほぼ同じ",
+  textAbsent:"文字なし",
+  textUnavailable:"文字を読み取れなかったため、文字の変更は確認できません。見た目の差分をご確認ください。",
+  regionNavigation:"変更箇所の移動",
+  previousChange:"前の差分",
+  nextChange:"次の差分",
+  regionList:"差分箇所の一覧",
+  changeCounter:"差分 {count}",
+  wipeLabel:"変更前と変更後の境界",
+  wipeValue:"変更後 {value}%",
+  csvTitle:"CSVを保存",
+  csvScope:"ページを絞り込んでいても、CSVには全ページが入ります。",
+  csvSummary:"計算済みの詳細で保存",
+  csvSummaryDescription:"すでに計算した分だけ詳細を記録します。",
+  csvFull:"全ページの詳細を計算",
+  csvFullDescription:"前後がそろうページをすべて比較します。ページ数が多いと時間がかかります。",
+  csvProgress:"詳細を計算中：{done} / {total} ページ",
+  csvStopped:"詳細の計算を中止しました。",
+  csvPartial:"CSVを保存しました。詳細を計算できなかったページは {count} 件です。",
   brandMeta:"ページの自動照合",
   helpAria:"使い方と注意事項",
   introText:"2つのPDFの文字や図を比較します。",
@@ -242,7 +339,7 @@ ja:{
   saveDiffPng:"差分PNG",
   exportCsv:"レポートCSV",
   pages:"ページ",
-  changedOnly:"変更のみ",
+  changedOnly:"変更・未確認のみ",
   prev:"前へ",
   next:"次へ",
   selectPage:"ページを選択してください。",
@@ -251,9 +348,10 @@ ja:{
   quality:"表示品質",
   resetSettings:"比較設定を初期値へ",
   resetSettingsHint:"差分感度28・小さな差分0.03%・表示品質を標準に戻します。",
-  noChangedPages:"変更のあるページはありません。",
+  noChangedPages:"変更や未確認のページはありません。",
   helpSettings:"「比較設定を初期値へ」で感度、無視する差分の大きさ、画質を元に戻せます。",
-  helpFilter:"「差分PNG」は表示中のページを保存します。追加・削除ページは対象外です。CSVは全ページ分で、詳細な差分率と補正量は現在の設定で計算した分だけ記録します。",
+  helpNavigation:"差分の矢印で変更箇所へ移動します。「スライダー」はPDF上の境界線を左右に動かします。",
+  helpFilter:"「差分PNG」は前後がそろう現在のページを保存します。CSVは全ページが対象です。計算済みの詳細だけを記録するか、全ページの詳細を計算するかを選べます。",
   qualityStandard:"標準",
   qualityHigh:"高精細",
   pageAnalysis:"このページの分析",
@@ -329,6 +427,26 @@ ja:{
   thirdPartyTitle:"使用ライブラリ・ライセンス"
 },
 en:{
+  unverified:"Unverified",
+  visuallySimilar:"Visually similar",
+  textAbsent:"No text",
+  textUnavailable:"The text could not be read, so text changes are unverified. Check the visual comparison.",
+  regionNavigation:"Browse difference areas",
+  previousChange:"Previous difference",
+  nextChange:"Next difference",
+  regionList:"List of difference areas",
+  changeCounter:"Diff {count}",
+  wipeLabel:"Boundary between original and revised",
+  wipeValue:"{value}% revised",
+  csvTitle:"Save CSV",
+  csvScope:"Both reports include every page, regardless of the filter.",
+  csvSummary:"Use existing calculations",
+  csvSummaryDescription:"Use the detail results already calculated.",
+  csvFull:"Calculate all page details",
+  csvFullDescription:"Compare every matched page. This can take time for long PDFs.",
+  csvProgress:"Calculating details: {done} / {total} pages",
+  csvStopped:"Detailed calculation cancelled.",
+  csvPartial:"CSV saved. Details were unavailable for {count} page pairs.",
   brandMeta:"Automatic page matching",
   helpAria:"How to use and notes",
   introText:"Compare text and graphics in two PDFs.",
@@ -355,7 +473,7 @@ en:{
   saveDiffPng:"Diff PNG",
   exportCsv:"CSV report",
   pages:"Pages",
-  changedOnly:"Changed only",
+  changedOnly:"Changed / unverified",
   prev:"Previous",
   next:"Next",
   selectPage:"Select a page.",
@@ -364,9 +482,10 @@ en:{
   quality:"Render quality",
   resetSettings:"Reset comparison settings",
   resetSettingsHint:"Restore threshold 28, tiny regions 0.03%, and Standard quality.",
-  noChangedPages:"No changed pages.",
+  noChangedPages:"No changed or unverified pages.",
   helpSettings:"Reset comparison settings restores just the threshold, minimum region size and render quality.",
-  helpFilter:"Diff PNG saves the current page if it has a match. The CSV includes every page. Detailed differences and offsets appear only where calculated with the current settings.",
+  helpNavigation:"Use the difference arrows to find each change. In Slider view, drag the line on the page.",
+  helpFilter:"Diff PNG saves the current matched page. CSV includes every page. Choose whether to use existing calculations or calculate details for every matched page.",
   qualityStandard:"Standard",
   qualityHigh:"High",
   pageAnalysis:"Page analysis",
@@ -442,7 +561,7 @@ en:{
   thirdPartyTitle:"Third-party library & license"
 }};
 let lang=(navigator.language||"").toLowerCase().startsWith("ja")?"ja":"en";
-const S={pdfjs:null,pdfWorker:null,workerUrl:null,workerPort:null,assetBase:null,enginePromise:null,oldFile:null,newFile:null,oldDoc:null,newDoc:null,oldPages:[],newPages:[],pairs:[],current:0,mode:"diff",zoom:1,detailed:new Map(),session:0,comparison:null,detailVersion:0,viewRequest:0,detailJobs:new Map(),password:null,blink:null,status:{key:"ready",error:false}};
+const S={pdfjs:null,pdfWorker:null,workerUrl:null,workerPort:null,assetBase:null,enginePromise:null,oldFile:null,newFile:null,oldDoc:null,newDoc:null,oldPages:[],newPages:[],pairs:[],current:0,mode:"diff",zoom:1,detailed:new Map(),detailMetrics:new Map(),csvJob:null,regionIndex:-1,wipe:50,session:0,comparison:null,detailVersion:0,viewRequest:0,detailJobs:new Map(),password:null,blink:null,status:{key:"ready",error:false}};
 const t=(k,v={})=>{let s=(I[lang]&&I[lang][k])||I.ja[k]||k;for(const [a,b] of Object.entries(v))s=s.replaceAll("{"+a+"}",b);return s};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function applyLang(){
@@ -503,6 +622,7 @@ function cancelRender(record){if(!record.cancelled){record.cancelled=true;try{re
 function cancelDetailJob(job){job.active=false;for(const record of job.renders)cancelRender(record)}
 function invalidateDetails(){
   ++S.detailVersion; ++S.viewRequest;
+  cancelCsv();S.detailMetrics.clear();S.regionIndex=-1;updateRegionNav(null);
   for(const job of S.detailJobs.values())cancelDetailJob(job);
   S.detailJobs.clear();
   for(const detail of S.detailed.values())releaseDetail(detail);
@@ -566,27 +686,64 @@ async function renderPage(page,target,maxPixels=1800000,scope=S.comparison,job=n
   }catch(error){releaseCanvas(canvas);throw error}
   finally{if(record){scope.renders.delete(record);job?.renders.delete(record)}}
 }
-function signature(c,size=28){const x=document.createElement("canvas");x.width=size;x.height=size;const k=x.getContext("2d",{alpha:false,willReadFrequently:true});k.drawImage(c,0,0,size,size);const d=k.getImageData(0,0,size,size).data,a=new Uint8Array(size*size);for(let i=0,j=0;i<d.length;i+=4,j++)a[j]=Math.round(d[i]*.299+d[i+1]*.587+d[i+2]*.114);return a}
+function signature(c,size=28){const x=document.createElement("canvas");x.width=size;x.height=size;const k=x.getContext("2d",{alpha:false,willReadFrequently:true});k.drawImage(c,0,0,size,size);const d=k.getImageData(0,0,size,size).data,a=new Uint8Array(size*size);for(let i=0,j=0;i<d.length;i+=4,j++)a[j]=Math.round(d[i]*.299+d[i+1]*.587+d[i+2]*.114);releaseCanvas(x);return a}
 function visual(a,b){let n=Math.min(a.length,b.length),sum=0;for(let i=0;i<n;i++)sum+=Math.abs(a[i]-b[i]);return Math.max(0,1-sum/(n*255))}
 
+async function readPageText(page,check=()=>{}){
+  const textResult=parts=>{
+    const text=parts.join(" ").trim();
+    return {text,textState:text?"ok":"empty"};
+  };
+  // Some WebKit versions expose a stream reader without async iteration.
+  const streams=globalThis.ReadableStream;
+  const canIterate=!streams||typeof streams.prototype[Symbol.asyncIterator]==="function";
+  if(canIterate||typeof page.streamTextContent!=="function"){
+    try{
+      const content=await page.getTextContent({disableNormalization:false});
+      check();
+      return textResult(content.items.map(item=>item.str||""));
+    }catch{check()}
+  }
+  let reader;
+  try{
+    reader=page.streamTextContent({disableNormalization:false}).getReader();
+    const parts=[];
+    for(;;){
+      const {done,value}=await reader.read();check();
+      if(done)return textResult(parts);
+      for(const item of value.items)parts.push(item.str||"");
+    }
+  }catch{
+    if(reader)void reader.cancel().catch(()=>{});
+    check();return {text:"",textState:"failed"};
+  }finally{if(reader)reader.releaseLock()}
+}
 async function analyze(doc,labelKey,scope,start,span){
   const out=[];
   for(let i=1;i<=doc.numPages;i++){
     checkCurrent(scope);const page=await doc.getPage(i);let thumb;
     try{
-      checkCurrent(scope);let text="";
-      try{const tc=await page.getTextContent({disableNormalization:false});text=tc.items.map(x=>x.str||"").join(" ")}catch{}
+      checkCurrent(scope);const {text,textState}=await readPageText(page,()=>checkCurrent(scope));
       checkCurrent(scope);thumb=await renderPage(page,96,260000,scope);checkCurrent(scope);
-      out.push({index:i,text,shingles:shingles(text),signature:signature(thumb),aspect:thumb.width/thumb.height});
+      out.push({index:i,text,textState,shingles:shingles(text),signature:signature(thumb),aspect:thumb.width/thumb.height});
       progress(start+span*i/doc.numPages);status("analyzing",false,{labelKey,page:i,total:doc.numPages});
     }finally{releaseCanvas(thumb);page.cleanup()}
     await new Promise(r=>setTimeout(r,0));
   }
   checkCurrent(scope);return out;
 }
-function sim(a,b){const vis=visual(a.signature,b.signature),has=a.text.trim().length>8||b.text.trim().length>8,txt=has?jaccard(a.shingles,b.shingles):vis,asp=Math.max(0,1-Math.abs(a.aspect-b.aspect)/Math.max(a.aspect,b.aspect,.01));return{score:(has?.54:.78)*vis+(has?.38:.14)*txt+.08*asp,visual:vis,text:txt}}
+function sim(a,b){
+  const vis=visual(a.signature,b.signature),asp=Math.max(0,1-Math.abs(a.aspect-b.aspect)/Math.max(a.aspect,b.aspect,.01));
+  const textStatus=a.textState==="failed"||b.textState==="failed"?"unavailable":a.text.trim()||b.text.trim()?"compared":"no_text";
+  const text=textStatus==="compared"?jaccard(a.shingles,b.shingles):null;
+  return {score:text===null?.92*vis+.08*asp:.54*vis+.38*text+.08*asp,visual:vis,text,textStatus};
+}
 function match(oldP,newP){const n=oldP.length,m=newP.length,g=-.34,dp=Array.from({length:n+1},()=>new Float64Array(m+1)),bt=Array.from({length:n+1},()=>new Int8Array(m+1)),sims=Array.from({length:n},()=>Array(m));for(let i=1;i<=n;i++){dp[i][0]=i*g;bt[i][0]=1}for(let j=1;j<=m;j++){dp[0][j]=j*g;bt[0][j]=2}for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){const s=sim(oldP[i-1],newP[j-1]);sims[i-1][j-1]=s;const bias=.06*(1-Math.min(1,Math.abs(i/(n||1)-j/(m||1))*2)),ma=dp[i-1][j-1]+1.8*s.score-.9+bias,de=dp[i-1][j]+g,ad=dp[i][j-1]+g;if(ma>=de&&ma>=ad){dp[i][j]=ma;bt[i][j]=0}else if(de>=ad){dp[i][j]=de;bt[i][j]=1}else{dp[i][j]=ad;bt[i][j]=2}}
-const pairs=[];let i=n,j=m;while(i>0||j>0){const d=bt[i][j];if(i>0&&j>0&&d===0){const s=sims[i-1][j-1];pairs.push({oldIndex:i,newIndex:j,status:"matched",similarity:s.score,textSimilarity:s.text,quickDiff:Math.max(0,1-s.visual)});i--;j--}else if(i>0&&(j===0||d===1)){pairs.push({oldIndex:i,newIndex:null,status:"deleted",textSimilarity:0,quickDiff:1});i--}else{pairs.push({oldIndex:null,newIndex:j,status:"added",textSimilarity:0,quickDiff:1});j--}}pairs.reverse();pairs.forEach(p=>p.changed=p.status!=="matched"||p.quickDiff>.014||p.textSimilarity<.985);return pairs}
+const pairs=[];let i=n,j=m;while(i>0||j>0){const d=bt[i][j];if(i>0&&j>0&&d===0){const s=sims[i-1][j-1];pairs.push({oldIndex:i,newIndex:j,status:"matched",similarity:s.score,textSimilarity:s.text,textStatus:s.textStatus,quickDiff:Math.max(0,1-s.visual)});i--;j--}else if(i>0&&(j===0||d===1)){pairs.push({oldIndex:i,newIndex:null,status:"deleted",textSimilarity:null,textStatus:"not_applicable",quickDiff:1});i--}else{pairs.push({oldIndex:null,newIndex:j,status:"added",textSimilarity:null,textStatus:"not_applicable",quickDiff:1});j--}}pairs.reverse();for(const p of pairs){
+  p.changed=(p.status!=="matched"||p.quickDiff>.014||
+    (p.textStatus==="compared"&&norm(oldP[p.oldIndex-1].text)!==norm(newP[p.newIndex-1].text)))
+    ?true:p.textStatus==="unavailable"?null:false;
+}return pairs}
 async function compare(){
   if(!S.oldFile||!S.newFile)return;
   invalidateComparison();
@@ -602,7 +759,8 @@ async function compare(){
     S.oldPages=oldPages;S.newPages=newPages;S.pairs=match(oldPages,newPages);S.current=0;
     summary();renderList();$("results").classList.add("show");$("mobileNav").hidden=false;
     progress(100);status("done");setTimeout(()=>{if(isCurrent(scope))progress(null)},450);
-    const changed=S.pairs.findIndex(p=>p.changed);await selectPair(changed>=0?changed:0);
+    const changed=S.pairs.findIndex(p=>p.changed===true),unknown=S.pairs.findIndex(p=>p.changed===null);
+    await selectPair(changed>=0?changed:unknown>=0?unknown:0);
   }catch(error){
     if(S.comparison!==scope)return;
     disposeComparison(scope);invalidateDetails();S.oldDoc=null;S.newDoc=null;updateFiles();progress(null);
@@ -621,12 +779,12 @@ function updateFiles(){
     $(side+"Sub").textContent=f?bytes(f.size)+(doc?" · "+doc.numPages+" "+t("pages"):""):t("dropHint");
   }
 }
-function summary(){const matched=S.pairs.filter(p=>p.status==="matched"),changed=matched.filter(p=>p.changed).length,added=S.pairs.filter(p=>p.status==="added").length,deleted=S.pairs.filter(p=>p.status==="deleted").length,overall=matched.length?matched.reduce((x,p)=>x+p.quickDiff,0)/matched.length:0;$("pairs").textContent=matched.length;$("changed").textContent=changed;$("added").textContent=added;$("deleted").textContent=deleted;$("overall").textContent=(overall*100).toFixed(1)+"%"}
+function summary(){const matched=S.pairs.filter(p=>p.status==="matched"),changed=matched.filter(p=>p.changed===true).length,unknown=matched.filter(p=>p.changed===null).length,added=S.pairs.filter(p=>p.status==="added").length,deleted=S.pairs.filter(p=>p.status==="deleted").length,overall=matched.length?matched.reduce((x,p)=>x+p.quickDiff,0)/matched.length:0;$("pairs").textContent=matched.length;$("changed").textContent=changed;$("unknown").textContent=unknown;$("unknownCard").hidden=unknown===0;$("added").textContent=added;$("deleted").textContent=deleted;$("overall").textContent=(overall*100).toFixed(1)+"%"}
 function label(p){return p.status==="added"?`${t("added")} · ${t("page")} ${p.newIndex}`:p.status==="deleted"?`${t("deleted")} · ${t("page")} ${p.oldIndex}`:`${t("page")} ${p.oldIndex} → ${p.newIndex}`}
-function pstatus(p){return p.status==="added"?t("added"):p.status==="deleted"?t("deleted"):p.changed?t("changed"):t("unchanged")}
-function pairVisible(index){return !!S.pairs[index] && (!$("changedOnly").checked || S.pairs[index].changed)}
-function visible(){const a=[];S.pairs.forEach((p,i)=>{if(!$("changedOnly").checked||p.changed)a.push(i)});return a}
-function renderList(){$("pageList").innerHTML="";S.pairs.forEach((p,i)=>{if($("changedOnly").checked&&!p.changed)return;const b=document.createElement("button"),num=p.newIndex??p.oldIndex??i+1,dot=p.status==="added"?"added":p.status==="deleted"?"deleted":p.changed?"changed":"",qd=p.status==="matched"?(p.quickDiff*100).toFixed(1)+"%":"";b.className="page-item"+(i===S.current?" active":"");b.type="button";b.innerHTML=`<span class="page-num">${num}</span><span><span class="page-title">${esc(label(p))}</span><span class="page-sub">${esc(pstatus(p))}${qd?" · "+qd:""}</span></span><span class="dot ${dot}"></span>`;b.onclick=()=>selectPair(i);$("pageList").appendChild(b)})}
+function pstatus(p){return p.status==="added"?t("added"):p.status==="deleted"?t("deleted"):p.changed===true?t("changed"):p.changed===null?t("unverified"):p.textStatus==="no_text"?t("visuallySimilar"):t("unchanged")}
+function pairVisible(index){return !!S.pairs[index] && (!$("changedOnly").checked || S.pairs[index].changed!==false)}
+function visible(){const a=[];S.pairs.forEach((p,i)=>{if(!$("changedOnly").checked||p.changed!==false)a.push(i)});return a}
+function renderList(){$("pageList").innerHTML="";S.pairs.forEach((p,i)=>{if($("changedOnly").checked&&p.changed===false)return;const b=document.createElement("button"),num=p.newIndex??p.oldIndex??i+1,dot=p.status==="added"?"added":p.status==="deleted"?"deleted":p.changed?"changed":p.changed===null?"unverified":"",qd=p.status==="matched"?(p.quickDiff*100).toFixed(1)+"%":"";b.className="page-item"+(i===S.current?" active":"");b.type="button";b.innerHTML=`<span class="page-num">${num}</span><span><span class="page-title">${esc(label(p))}</span><span class="page-sub">${esc(pstatus(p))}${qd?" · "+qd:""}</span></span><span class="dot ${dot}"></span>`;b.onclick=()=>selectPair(i);$("pageList").appendChild(b)})}
 function updatePageActions(){
   const indexes=visible(),position=indexes.indexOf(S.current);
   for(const id of ["prev","mobilePrev"])$(id).disabled=position<=0;
@@ -634,7 +792,7 @@ function updatePageActions(){
 }
 function showEmptySelection(){
   if(S.current!==-1 || S.detailJobs.size || S.detailed.size)invalidateDetails();
-  S.current=-1;clearBlink();clearStage();renderList();updatePageActions();
+  S.current=-1;S.regionIndex=-1;updateRegionNav(null);clearBlink();clearStage();renderList();updatePageActions();
   $("viewerTitle").textContent=t("noChangedPages");$("viewerMeta").textContent="";
   $("mobilePage").textContent="0 / 0";
   $("empty").textContent=t("noChangedPages");$("empty").hidden=false;$("stage").hidden=true;
@@ -642,83 +800,166 @@ function showEmptySelection(){
   $("regions").innerHTML="";$("textDiff").innerHTML="";$("savePng").disabled=true;
 }
 function clearBlink(){if(S.blink){clearInterval(S.blink);S.blink=null}}
-function estimateShift(a,b,maxShift=12){const scale=Math.min(1,260/Math.max(a.width,a.height,b.width,b.height)),ac=document.createElement("canvas"),bc=document.createElement("canvas");ac.width=Math.max(20,Math.round(a.width*scale));ac.height=Math.max(20,Math.round(a.height*scale));bc.width=Math.max(20,Math.round(b.width*scale));bc.height=Math.max(20,Math.round(b.height*scale));ac.getContext("2d").drawImage(a,0,0,ac.width,ac.height);bc.getContext("2d").drawImage(b,0,0,bc.width,bc.height);const ad=ac.getContext("2d",{willReadFrequently:true}).getImageData(0,0,ac.width,ac.height).data,bd=bc.getContext("2d",{willReadFrequently:true}).getImageData(0,0,bc.width,bc.height).data,lim=Math.max(1,Math.round(maxShift*scale));let best={dx:0,dy:0,score:Infinity};for(let dy=-lim;dy<=lim;dy++)for(let dx=-lim;dx<=lim;dx++){let total=0,count=0,x0=Math.max(0,-dx),x1=Math.min(ac.width,bc.width-dx),y0=Math.max(0,-dy),y1=Math.min(ac.height,bc.height-dy);for(let y=y0;y<y1;y+=2)for(let x=x0;x<x1;x+=2){const ai=(y*ac.width+x)*4,bi=((y+dy)*bc.width+x+dx)*4,ag=ad[ai]*.299+ad[ai+1]*.587+ad[ai+2]*.114,bg=bd[bi]*.299+bd[bi+1]*.587+bd[bi+2]*.114;if(ag>248&&bg>248)continue;total+=Math.abs(ag-bg);count++}const score=count?total/count:999;if(score<best.score)best={dx,dy,score}}return{dx:Math.round(best.dx/scale),dy:Math.round(best.dy/scale),score:best.score}}
+function estimateShift(a,b,maxShift=12){const scale=Math.min(1,260/Math.max(a.width,a.height,b.width,b.height)),ac=document.createElement("canvas"),bc=document.createElement("canvas");ac.width=Math.max(20,Math.round(a.width*scale));ac.height=Math.max(20,Math.round(a.height*scale));bc.width=Math.max(20,Math.round(b.width*scale));bc.height=Math.max(20,Math.round(b.height*scale));ac.getContext("2d").drawImage(a,0,0,ac.width,ac.height);bc.getContext("2d").drawImage(b,0,0,bc.width,bc.height);const ad=ac.getContext("2d",{willReadFrequently:true}).getImageData(0,0,ac.width,ac.height).data,bd=bc.getContext("2d",{willReadFrequently:true}).getImageData(0,0,bc.width,bc.height).data,lim=Math.max(1,Math.round(maxShift*scale));let best={dx:0,dy:0,score:Infinity};for(let dy=-lim;dy<=lim;dy++)for(let dx=-lim;dx<=lim;dx++){let total=0,count=0,x0=Math.max(0,-dx),x1=Math.min(ac.width,bc.width-dx),y0=Math.max(0,-dy),y1=Math.min(ac.height,bc.height-dy);for(let y=y0;y<y1;y+=2)for(let x=x0;x<x1;x+=2){const ai=(y*ac.width+x)*4,bi=((y+dy)*bc.width+x+dx)*4,ag=ad[ai]*.299+ad[ai+1]*.587+ad[ai+2]*.114,bg=bd[bi]*.299+bd[bi+1]*.587+bd[bi+2]*.114;if(ag>248&&bg>248)continue;total+=Math.abs(ag-bg);count++}const score=count?total/count:999;if(score<best.score)best={dx,dy,score}}releaseCanvas(ac);releaseCanvas(bc);return{dx:Math.round(best.dx/scale),dy:Math.round(best.dy/scale),score:best.score}}
 function normalizePair(a,b,shift){const left=Math.min(0,shift.dx),top=Math.min(0,shift.dy),right=Math.max(a.width,b.width+shift.dx),bottom=Math.max(a.height,b.height+shift.dy),w=Math.max(1,right-left),h=Math.max(1,bottom-top),mk=()=>{const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{alpha:false});x.fillStyle="#fff";x.fillRect(0,0,w,h);return c},ao=mk(),bo=mk();ao.getContext("2d").drawImage(a,-left,-top);bo.getContext("2d").drawImage(b,shift.dx-left,shift.dy-top);return{oldCanvas:ao,newCanvas:bo}}
-function findRegions(mask,w,h,minRegion){const cell=Math.max(12,Math.round(Math.max(w,h)/55)),cols=Math.ceil(w/cell),rows=Math.ceil(h/cell),grid=new Uint8Array(cols*rows),seen=new Uint8Array(cols*rows),regions=[];for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){let count=0,total=0,x2=Math.min(w,(gx+1)*cell),y2=Math.min(h,(gy+1)*cell);for(let y=gy*cell;y<y2;y+=2)for(let x=gx*cell;x<x2;x+=2){total++;count+=mask[y*w+x]}if(total&&count/total>.055)grid[gy*cols+gx]=1}for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){const idx=gy*cols+gx;if(!grid[idx]||seen[idx])continue;let minx=gx,maxx=gx,miny=gy,maxy=gy;const q=[[gx,gy]];seen[idx]=1;while(q.length){const[x,y]=q.pop();minx=Math.min(minx,x);maxx=Math.max(maxx,x);miny=Math.min(miny,y);maxy=Math.max(maxy,y);for(const[nx,ny]of[[x-1,y],[x+1,y],[x,y-1],[x,y+1]])if(nx>=0&&ny>=0&&nx<cols&&ny<rows){const ni=ny*cols+nx;if(grid[ni]&&!seen[ni]){seen[ni]=1;q.push([nx,ny])}}}const x=minx*cell,y=miny*cell,rw=Math.min(w,(maxx+1)*cell)-x,rh=Math.min(h,(maxy+1)*cell)-y,area=rw*rh/(w*h)*100;if(area>=minRegion/100)regions.push({x,y,w:rw,h:rh,area})}return regions.sort((a,b)=>b.area-a.area).slice(0,30)}
-function makeDiff(a,b,threshold,minRegion){const w=a.width,h=a.height,ad=a.getContext("2d",{willReadFrequently:true}).getImageData(0,0,w,h),bd=b.getContext("2d",{willReadFrequently:true}).getImageData(0,0,w,h),out=new ImageData(w,h),mask=new Uint8Array(w*h);let changed=0;for(let p=0,i=0;p<mask.length;p++,i+=4){const delta=(Math.abs(ad.data[i]-bd.data[i])+Math.abs(ad.data[i+1]-bd.data[i+1])+Math.abs(ad.data[i+2]-bd.data[i+2]))/3,base=(bd.data[i]+bd.data[i+1]+bd.data[i+2])/3;if(delta>=threshold){mask[p]=1;changed++;out.data[i]=205;out.data[i+1]=64;out.data[i+2]=54;out.data[i+3]=225}else{const g=Math.round(base*.18+225*.82);out.data[i]=g;out.data[i+1]=g;out.data[i+2]=g;out.data[i+3]=255}}const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").putImageData(out,0,0);return{canvas:c,regions:findRegions(mask,w,h,minRegion),percent:changed/(w*h)}}
+function findRegions(mask,w,h,minRegion){const cell=Math.max(12,Math.round(Math.max(w,h)/55)),cols=Math.ceil(w/cell),rows=Math.ceil(h/cell),grid=new Uint8Array(cols*rows),seen=new Uint8Array(cols*rows),regions=[];for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){let count=0,total=0,x2=Math.min(w,(gx+1)*cell),y2=Math.min(h,(gy+1)*cell);for(let y=gy*cell;y<y2;y+=2)for(let x=gx*cell;x<x2;x+=2){total++;count+=mask[y*w+x]}if(total&&count/total>.055)grid[gy*cols+gx]=1}for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){const idx=gy*cols+gx;if(!grid[idx]||seen[idx])continue;let minx=gx,maxx=gx,miny=gy,maxy=gy;const q=[[gx,gy]];seen[idx]=1;while(q.length){const[x,y]=q.pop();minx=Math.min(minx,x);maxx=Math.max(maxx,x);miny=Math.min(miny,y);maxy=Math.max(maxy,y);for(const[nx,ny]of[[x-1,y],[x+1,y],[x,y-1],[x,y+1]])if(nx>=0&&ny>=0&&nx<cols&&ny<rows){const ni=ny*cols+nx;if(grid[ni]&&!seen[ni]){seen[ni]=1;q.push([nx,ny])}}}const x=minx*cell,y=miny*cell,rw=Math.min(w,(maxx+1)*cell)-x,rh=Math.min(h,(maxy+1)*cell)-y,area=rw*rh/(w*h)*100;if(area>=minRegion/100)regions.push({x,y,w:rw,h:rh,area})}return regions.sort((a,b)=>a.y-b.y||a.x-b.x)}
+function makeDiff(a,b,threshold,minRegion,metricsOnly=false){
+  const w=a.width,h=a.height,ad=a.getContext("2d",{willReadFrequently:true}).getImageData(0,0,w,h).data,
+    bd=b.getContext("2d",{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  const out=metricsOnly?null:new ImageData(w,h),mask=metricsOnly?null:new Uint8Array(w*h);
+  let changed=0;
+  for(let p=0,i=0;p<w*h;p++,i+=4){
+    const delta=(Math.abs(ad[i]-bd[i])+Math.abs(ad[i+1]-bd[i+1])+Math.abs(ad[i+2]-bd[i+2]))/3;
+    const different=delta>=threshold;
+    if(different)changed++;
+    if(metricsOnly)continue;
+    if(different){mask[p]=1;out.data[i]=205;out.data[i+1]=64;out.data[i+2]=54;out.data[i+3]=225}
+    else{const g=Math.round((bd[i]+bd[i+1]+bd[i+2])/3*.18+225*.82);out.data[i]=g;out.data[i+1]=g;out.data[i+2]=g;out.data[i+3]=255}
+  }
+  const percent=changed/(w*h);
+  if(metricsOnly)return {percent};
+  const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").putImageData(out,0,0);
+  return {canvas:c,regions:findRegions(mask,w,h,minRegion),percent};
+}
 function detailSettings(){return{quality:$("quality").value,threshold:+$("threshold").value,minRegion:+$("minRegion").value}}
 function detailKey(index,settings=detailSettings()){return `${index}:${settings.quality}:${settings.threshold}:${settings.minRegion}`}
-function isDetailCurrent(job){return job.active && isCurrent(job.scope) && job.version===S.detailVersion && pairVisible(job.index) && S.pairs[job.index]===job.pair && detailKey(job.index)===job.key}
-async function detailed(index){
-  const scope=S.comparison;checkCurrent(scope);
-  const pair=S.pairs[index];if(!pairVisible(index))throw Error("cancelled");
-  const settings=detailSettings(),key=detailKey(index,settings);
-  if(S.detailed.has(key))return S.detailed.get(key);
-  if(S.detailJobs.has(key))return S.detailJobs.get(key).promise;
-  const job={scope,index,pair,key,version:S.detailVersion,active:true,renders:new Set(),promise:null};
-  const item={pair,oldCanvas:null,newCanvas:null,diffCanvas:null,regions:[],diffPercent:1,shift:{dx:0,dy:0}};
+function isCsvCurrent(job){
+  return job.active&&S.csvJob===job&&isCurrent(job.scope)&&job.version===S.detailVersion&&
+    S.pairs===job.pairs&&detailKey(0)===job.settingsKey;
+}
+function isDetailCurrent(job){
+  if(job.csv)return isCsvCurrent(job.csv);
+  return job.active && isCurrent(job.scope) && job.version===S.detailVersion &&
+    pairVisible(job.index) && S.pairs[job.index]===job.pair && detailKey(job.index)===job.key;
+}
+async function computeDetail(job,settings,metricsOnly=false){
+  const {scope,pair}=job,docs={old:S.oldDoc,new:S.newDoc};
+  const item={pair,oldCanvas:null,newCanvas:null,diffCanvas:null,regions:[],diffPercent:null,shift:null};
   const target=settings.quality==="high"?1500:1050,max=settings.quality==="high"?5000000:2700000;
   const render=async(doc,pageIndex)=>{
     const page=await doc.getPage(pageIndex);
     try{if(!isDetailCurrent(job))throw Error("cancelled");return await renderPage(page,target,max,scope,job)}
     finally{page.cleanup()}
   };
-  job.promise=(async()=>{
-    let oldCanvas,newCanvas;
-    try{
-      // Each result is owned immediately, including when its sibling fails.
-      // Serial renders also avoid simultaneous work on the same PDF page.
-      if(pair.oldIndex)oldCanvas=await render(S.oldDoc,pair.oldIndex);
-      if(!isDetailCurrent(job))throw Error("cancelled");
-      if(pair.newIndex)newCanvas=await render(S.newDoc,pair.newIndex);
-      if(!isDetailCurrent(job))throw Error("cancelled");
-      if(pair.status==="matched"){
-        const shift=estimateShift(oldCanvas,newCanvas),normed=normalizePair(oldCanvas,newCanvas,shift);
-        Object.assign(item,normed,{shift});
-        const diff=makeDiff(item.oldCanvas,item.newCanvas,settings.threshold,settings.minRegion);
-        Object.assign(item,{diffCanvas:diff.canvas,regions:diff.regions,diffPercent:diff.percent});
-      }else{item.oldCanvas=oldCanvas;item.newCanvas=newCanvas;oldCanvas=null;newCanvas=null}
-      S.detailed.set(key,item);return item;
-    }catch(error){releaseDetail(item);throw error}
-    finally{
-      releaseCanvas(oldCanvas);releaseCanvas(newCanvas);
-      if(S.detailJobs.get(key)===job)S.detailJobs.delete(key);
+  let oldCanvas,newCanvas;
+  try{
+    if(!isDetailCurrent(job))throw Error("cancelled");
+    if(pair.oldIndex)oldCanvas=await render(docs.old,pair.oldIndex);
+    if(!isDetailCurrent(job))throw Error("cancelled");
+    if(pair.newIndex)newCanvas=await render(docs.new,pair.newIndex);
+    if(!isDetailCurrent(job))throw Error("cancelled");
+    if(pair.status==="matched"){
+      const shift=estimateShift(oldCanvas,newCanvas);
+      Object.assign(item,normalizePair(oldCanvas,newCanvas,shift),{shift});
+      const diff=makeDiff(item.oldCanvas,item.newCanvas,settings.threshold,settings.minRegion,metricsOnly);
+      Object.assign(item,{diffCanvas:diff.canvas||null,regions:diff.regions||[],diffPercent:diff.percent});
+      if(metricsOnly){
+        releaseDetail(item);
+        return {diffPercent:item.diffPercent,shift};
+      }
+    }else{
+      item.oldCanvas=oldCanvas;item.newCanvas=newCanvas;oldCanvas=null;newCanvas=null;
     }
+    return item;
+  }catch(error){releaseDetail(item);throw error}
+  finally{releaseCanvas(oldCanvas);releaseCanvas(newCanvas)}
+}
+function cacheDetail(key,item){
+  if(item.diffPercent!==null)S.detailMetrics.set(key,{diffPercent:item.diffPercent,shift:item.shift});
+  S.detailed.delete(key);S.detailed.set(key,item);
+  while(S.detailed.size>3){
+    const oldest=S.detailed.keys().next().value;
+    releaseDetail(S.detailed.get(oldest));S.detailed.delete(oldest);
+  }
+}
+async function detailed(index){
+  const scope=S.comparison;checkCurrent(scope);
+  const pair=S.pairs[index];if(!pairVisible(index))throw Error("cancelled");
+  const settings=detailSettings(),key=detailKey(index,settings);
+  if(S.detailed.has(key)){
+    const cached=S.detailed.get(key);cacheDetail(key,cached);return cached;
+  }
+  if(S.detailJobs.has(key))return S.detailJobs.get(key).promise;
+  const job={scope,index,pair,key,version:S.detailVersion,active:true,renders:new Set(),promise:null};
+  job.promise=(async()=>{
+    try{
+      const item=await computeDetail(job,settings);
+      if(!isDetailCurrent(job)){releaseDetail(item);throw Error("cancelled")}
+      cacheDetail(key,item);return item;
+    }finally{if(S.detailJobs.get(key)===job)S.detailJobs.delete(key)}
   })();
   S.detailJobs.set(key,job);return job.promise;
 }
-function cloneCanvas(c){if(!c)return null;const x=document.createElement("canvas");x.width=c.width;x.height=c.height;x.getContext("2d").drawImage(c,0,0);return x}
-function dims(c,max){const available=Math.max(280,Math.min(max,$("canvasArea").clientWidth-30)),scale=Math.min(1,available/c.width);return{w:Math.round(c.width*scale),h:Math.round(c.height*scale),scale}}
-function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
 
+    function updateRegionNav(detail){
+      const count=detail?.regions?.length||0;
+      $("changeNav").hidden=!count;
+      $("regionList").hidden=!count;
+      const position=S.regionIndex;
+      $("changeCounter").textContent=count?t("changeCounter",{count:(position>=0?position+1:"–")+" / "+count}):"";
+      $("changePrev").setAttribute("aria-disabled",String(!count||position===0));
+      $("changeNext").setAttribute("aria-disabled",String(!count||position===count-1));
+    }
     function renderRegions(detail){
-      $("regions").innerHTML="";
-      if(!detail.regions || !detail.regions.length) return;
-      const note=document.createElement("span");
-      note.className="page-sub";
-      note.textContent=t("regionCount",{n:detail.regions.length});
-      $("regions").appendChild(note);
-      detail.regions.slice(0,8).forEach((r,i)=>{
-        const b=document.createElement("button");
-        b.className="region-button"; b.type="button";
-        b.textContent=`${t("region")} ${i+1} · ${r.area.toFixed(2)}%`;
-        b.addEventListener("click",()=>focusRegion(r));
-        $("regions").appendChild(b);
+      const list=$("regions");list.innerHTML="";
+      if(!detail.regions.length||S.regionIndex>=detail.regions.length) S.regionIndex=-1;
+      detail.regions.forEach((region,i)=>{
+        const button=document.createElement("button");
+        button.className="region-button";button.type="button";
+        button.textContent=t("region")+" "+(i+1)+" · "+region.area.toFixed(2)+"%";
+        button.setAttribute("aria-current",String(i===S.regionIndex));
+        button.addEventListener("click",()=>focusRegion(i));
+        list.appendChild(button);
       });
+      updateRegionNav(detail);
     }
-
-    function focusRegion(region){
-      const canvas=$("stage").querySelector("canvas");
-      if(!canvas) return;
-      const rect=canvas.getBoundingClientRect();
-      const scale=rect.width/canvas.width;
-      $("canvasArea").scrollTo({
-        left:Math.max(0,region.x*scale-28),
-        top:Math.max(0,region.y*scale-28),
-        behavior:"smooth"
+    function setMode(mode){
+      S.mode=mode;
+      document.querySelectorAll(".mode").forEach(button=>{
+        const active=button.dataset.mode===mode;
+        button.classList.toggle("active",active);
+        button.setAttribute("aria-pressed",String(active));
       });
+      const detail=currentDetail();
+      if(detail)renderVisual(detail);
+      else selectPair(S.current);
     }
-
+    function focusRegion(index){
+      const detail=currentDetail();
+      if(!detail?.regions?.[index])return;
+      S.regionIndex=index;
+      if(S.mode!=="diff")setMode("diff");
+      for(const [i,box] of Array.from($("stage").querySelectorAll(".region-box")).entries())box.classList.toggle("is-active",i===index);
+      const target=$("stage").querySelector('.region-box[data-region="'+index+'"]');
+      if(!target)return;
+      updateRegionNav(detail);
+      for(const [i,button] of Array.from($("regions").children).entries())button.setAttribute("aria-current",String(i===index));
+      centerRegion(target);
+    }
+    function centerRegion(target){
+      const area=$("canvasArea"),view=area.getBoundingClientRect(),rect=target.getBoundingClientRect();
+      if(area.scrollWidth>area.clientWidth+1){
+        area.scrollTo({left:area.scrollLeft+rect.left+rect.width/2-view.left-area.clientWidth/2,behavior:"instant"});
+      }
+      if(area.scrollHeight>area.clientHeight+1){
+        area.scrollTo({top:area.scrollTop+rect.top+rect.height/2-view.top-area.clientHeight/2,behavior:"instant"});
+      }
+      const header=document.querySelector("header").getBoundingClientRect();
+      const toolbar=document.querySelector(".toolbar");
+      const toolbarStyle=getComputedStyle(toolbar);
+      const top=Math.max(header.bottom,toolbarStyle.position==="sticky"
+        ? parseFloat(toolbarStyle.top)+toolbar.getBoundingClientRect().height:0)+8;
+      const nav=$("mobileNav");
+      const bottom=(getComputedStyle(nav).display==="none"?innerHeight:nav.getBoundingClientRect().top)-10;
+      const current=target.getBoundingClientRect();
+      window.scrollBy({top:current.top+current.height/2-(top+Math.max(top,bottom))/2,behavior:"instant"});
+    }
+    function navigateRegion(delta){
+      const detail=currentDetail(),length=detail?.regions?.length||0;
+      if(!length)return;
+      const index=S.regionIndex<0?(delta<0?length-1:0):S.regionIndex+delta;
+      if(index>=0&&index<length)focusRegion(index);
+    }
     function cloneCanvas(source){
       if(!source) return null;
       const c=document.createElement("canvas");
@@ -748,13 +989,15 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
     }
 
     function addRegionBoxes(container,detail,dims){
-      for(const r of detail.regions || []){
+      for(const [i,r] of (detail.regions||[]).entries()){
         const box=document.createElement("div");
-        box.className="region-box";
-        box.style.left=(r.x*dims.scale)+"px";
-        box.style.top=(r.y*dims.scale)+"px";
-        box.style.width=(r.w*dims.scale)+"px";
-        box.style.height=(r.h*dims.scale)+"px";
+        box.className="region-box"+(S.regionIndex===i?" is-active":"");
+        box.dataset.region=String(i);
+        const x=dims.w/detail.diffCanvas.width,y=dims.h/detail.diffCanvas.height;
+        box.style.left=(r.x*x)+"px";
+        box.style.top=(r.y*y)+"px";
+        box.style.width=(r.w*x)+"px";
+        box.style.height=(r.h*y)+"px";
         container.appendChild(box);
       }
     }
@@ -780,6 +1023,10 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
       updateZoomUi();
       const detail=currentDetail();
       if(detail) renderVisual(detail);
+      if(detail&&S.mode==="diff"&&S.regionIndex>=0){
+        const selected=$("stage").querySelector(".region-box.is-active");
+        if(selected){centerRegion(selected);return}
+      }
       if(preserveCenter && detail){
         requestAnimationFrame(()=>{
           area.scrollLeft=Math.max(0,area.scrollWidth*centerX-area.clientWidth/2);
@@ -789,6 +1036,7 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
     }
 
     function renderVisual(detail){
+      const keepWipeFocus=document.activeElement?.id==="wipeHandle";
       clearBlink();
       clearStage();
       const oldC=detail.oldCanvas,newC=detail.newCanvas,diffC=detail.diffCanvas;
@@ -841,32 +1089,71 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
           newView.classList.toggle("hidden",!visible);
         },650);
       }else if(S.mode==="slider"){
-        const clip=document.createElement("div");
-        clip.className="slider-clip";
-        clip.style.width="50%";
-        clip.style.height=dims.h+"px";
-        const newView=cloneCanvas(newC);
-        sizeCanvas(newView,dims);
-        clip.appendChild(newView);
-        stage.appendChild(clip);
-
-        const line=document.createElement("div");
-        line.className="slider-line"; line.style.left="50%";
-        stage.appendChild(line);
-
-        const range=document.createElement("input");
-        range.type="range"; range.min="0"; range.max="100"; range.value="50";
-        range.setAttribute("aria-label",t("sliderAria"));
-        range.style.cssText="position:absolute;z-index:9;left:4%;bottom:10px;width:92%;accent-color:#16624f";
-        range.addEventListener("input",()=>{
-          clip.style.width=range.value+"%";
-          line.style.left=range.value+"%";
-        });
-        stage.appendChild(range);
+        makeWipe(stage,newC,dims);
       }
       $("stage").appendChild(stage);
+      if(keepWipeFocus) $("wipeHandle")?.focus({preventScroll:true});
     }
 
+    function makeWipe(stage,newCanvas,dims){
+      const clip=document.createElement("div");
+      clip.className="slider-clip";clip.style.height=dims.h+"px";
+      const view=cloneCanvas(newCanvas);
+      sizeCanvas(view,dims);clip.appendChild(view);stage.appendChild(clip);
+
+      const line=document.createElement("div");
+      line.className="slider-line";line.setAttribute("aria-hidden","true");stage.appendChild(line);
+      const handle=document.createElement("div");
+      handle.id="wipeHandle";handle.className="wipe-handle";
+      handle.tabIndex=0;handle.setAttribute("role","slider");
+      handle.setAttribute("aria-label",t("wipeLabel"));
+      handle.setAttribute("aria-orientation","horizontal");
+      handle.setAttribute("aria-valuemin","0");
+      handle.setAttribute("aria-valuemax","100");
+      handle.innerHTML='<span aria-hidden="true" class="wipe-grip"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span>';
+      stage.appendChild(handle);
+
+      const setSplit=value=>{
+        S.wipe=Math.max(0,Math.min(100,Math.round(value)));
+        const percent=S.wipe+"%";
+        stage.style.setProperty("--wipe",percent);clip.style.width=percent;
+        handle.setAttribute("aria-valuenow",String(S.wipe));
+        handle.setAttribute("aria-valuetext",t("wipeValue",{value:S.wipe}));
+      };
+      setSplit(S.wipe);
+      let drag=null;
+      handle.addEventListener("pointerdown",event=>{
+        if(!event.isPrimary||event.button!==0||drag)return;
+        const rect=stage.getBoundingClientRect();
+        if(!rect.width)return;
+        const mouse=event.pointerType==="mouse";
+        drag={id:event.pointerId,x:event.clientX,y:event.clientY,
+          offset:event.clientX-(rect.left+S.wipe/100*rect.width),moving:mouse,vertical:false};
+        handle.setPointerCapture(event.pointerId);
+        if(mouse)handle.focus({preventScroll:true});
+      });
+      handle.addEventListener("pointermove",event=>{
+        if(!drag||drag.id!==event.pointerId||drag.vertical)return;
+        if(!drag.moving){
+          const x=Math.abs(event.clientX-drag.x),y=Math.abs(event.clientY-drag.y);
+          if(y>6&&y>x){drag.vertical=true;return;}
+          if(x<=6||x<=y)return;
+          drag.moving=true;
+        }
+        const rect=stage.getBoundingClientRect();
+        if(rect.width)setSplit((event.clientX-rect.left-drag.offset)/rect.width*100);
+      });
+      for(const name of ["pointerup","pointercancel","lostpointercapture"]){
+        handle.addEventListener(name,event=>{if(drag?.id===event.pointerId)drag=null});
+      }
+      handle.addEventListener("keydown",event=>{
+        if(event.altKey||event.ctrlKey||event.metaKey||event.isComposing)return;
+        const value={ArrowLeft:S.wipe-1,ArrowDown:S.wipe-1,ArrowRight:S.wipe+1,ArrowUp:S.wipe+1,
+          PageDown:S.wipe-10,PageUp:S.wipe+10,Home:0,End:100};
+        if(!Object.hasOwn(value,event.key))return;
+        event.preventDefault();event.stopPropagation();setSplit(value[event.key]);
+      });
+    }
     function segmentText(text){
       const clean=(text||"").normalize("NFKC").replace(/\s+/g," ").trim();
       if(!clean) return [];
@@ -903,6 +1190,10 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
         $("textDiff").textContent=t("noText");
         return;
       }
+      if(pair.textStatus==="unavailable"){
+        $("textDiff").textContent=t("textUnavailable");
+        return;
+      }
       const oldText=S.oldPages[pair.oldIndex-1]?.text || "";
       const newText=S.newPages[pair.newIndex-1]?.text || "";
       if(!oldText.trim() && !newText.trim()){
@@ -925,6 +1216,7 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
       const indexes=visible();
       if(!indexes.length){showEmptySelection();return;}
       if(!indexes.includes(index))index=indexes[0];
+      if(S.current!==index)S.regionIndex=-1;
       S.current=index;
       const scope=S.comparison,version=S.detailVersion,key=detailKey(index),request=++S.viewRequest;
       for(const [key,job] of S.detailJobs){if(job.index!==index){cancelDetailJob(job);S.detailJobs.delete(key)}}
@@ -933,6 +1225,7 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
       renderList();updatePageActions();$("savePng").disabled=true;
 
       const pair=S.pairs[index];
+      updateRegionNav(null);
       $("viewerTitle").textContent=label(pair);
       $("viewerMeta").textContent=pstatus(pair)+(pair.status==="matched"?` · ${(pair.quickDiff*100).toFixed(1)}%`:"");
       $("mobilePage").textContent=`${index+1} / ${S.pairs.length}`;
@@ -940,7 +1233,7 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
       $("stage").hidden=false;
       $("stage").innerHTML=`<div class="canvas-empty">${esc(t("comparing"))}</div>`;
       $("metricVisual").textContent="-";
-      $("metricText").textContent=pair.status==="matched"?(pair.textSimilarity*100).toFixed(1)+"%":"-";
+      $("metricText").textContent=pair.textStatus==="unavailable"?t("unverified"):pair.textStatus==="no_text"?t("textAbsent"):pair.textSimilarity!=null?(pair.textSimilarity*100).toFixed(1)+"%":"-";
       $("metricShift").textContent="-";
       $("regions").innerHTML="";
       $("textDiff").innerHTML="";
@@ -948,8 +1241,8 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
       try{
         const detail=await detailed(index);
         if(!current()) return;
-        $("metricVisual").textContent=(detail.diffPercent*100).toFixed(2)+"%";
-        $("metricText").textContent=pair.status==="matched"?(pair.textSimilarity*100).toFixed(1)+"%":"-";
+        $("metricVisual").textContent=detail.diffPercent===null?"-":(detail.diffPercent*100).toFixed(2)+"%";
+        $("metricText").textContent=pair.textStatus==="unavailable"?t("unverified"):pair.textStatus==="no_text"?t("textAbsent"):pair.textSimilarity!=null?(pair.textSimilarity*100).toFixed(1)+"%":"-";
         $("metricShift").textContent=pair.status==="matched"
           ? `${detail.shift.dx>0?"+":""}${detail.shift.dx}, ${detail.shift.dy>0?"+":""}${detail.shift.dy}px`
           : "-";
@@ -1002,26 +1295,104 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
       const s=String(value??"");
       return `"${s.replaceAll('"','""')}"`;
     }
-    function exportCsv(){
-      const rows=[["pair","before_page","after_page","status","changed","quick_visual_diff_percent","text_similarity_percent","detailed_visual_diff_percent","alignment_dx","alignment_dy"]];
-      S.pairs.forEach((p,i)=>{
-        const detail=S.detailed.get(detailKey(i));
-        rows.push([
-          i+1,p.oldIndex??"",p.newIndex??"",p.status,p.changed,
-          (p.quickDiff*100).toFixed(3),(p.textSimilarity*100).toFixed(3),
-          detail?(detail.diffPercent*100).toFixed(3):"",
-          detail?.shift?.dx??"",detail?.shift?.dy??""
-        ]);
-      });
-      const csv="\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
-      downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"pdf-compare-report.csv");
+    const csvFields=["pair","before_page","after_page","status","changed","quick_visual_diff_percent","text_similarity_percent","detailed_visual_diff_percent","alignment_dx","alignment_dy","text_status","detail_status"];
+    function csvValue(pair,index,detail,status){
+      return [
+        index+1,pair.oldIndex??"",pair.newIndex??"",pair.status,pair.changed??"",
+        pair.status==="matched"?(pair.quickDiff*100).toFixed(3):"",
+        pair.textSimilarity!=null&&pair.status==="matched"?(pair.textSimilarity*100).toFixed(3):"",
+        detail?.diffPercent!=null?(detail.diffPercent*100).toFixed(3):"",
+        detail?.shift?.dx??"",detail?.shift?.dy??"",pair.textStatus??"not_applicable",status
+      ];
+    }
+    function saveCsvRows(rows,full=false){
+      const csv="\uFEFF"+[csvFields,...rows].map(r=>r.map(csvCell).join(",")).join("\r\n");
+      downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),full?"pdf-compare-report-full.csv":"pdf-compare-report.csv");
       toast(t("csvSaved"));
     }
-
+    function savedMetrics(pair,index,settings){
+      if(pair.status!=="matched")return null;
+      const key=detailKey(index,settings);
+      return S.detailMetrics.get(key)||S.detailed.get(key)||null;
+    }
+    function exportCsv(){
+      if(!S.pairs.length||!isCurrent(S.comparison))return;
+      saveCsvRows(S.pairs.map((p,i)=>{
+        const detail=savedMetrics(p,i);
+        return csvValue(p,i,detail,p.status!=="matched"?"not_applicable":detail?"calculated":"not_calculated");
+      }));
+      if($("csvDialog").open)$("csvDialog").close();
+    }
+    function cancelCsv(){
+      const job=S.csvJob;
+      if(job){
+        job.active=false;
+        for(const record of job.renders)cancelRender(record);
+        // Keep ownership until the old PDF.js render terminates. A subsequent
+        // export waits rather than calling cleanup on the same live page.
+        $("csvProgressText").textContent=t("csvStopped");
+      }
+      if($("csvDialog").open)$("csvDialog").close();
+    }
+    function showCsv(){
+      if(!isCurrent(S.comparison)||!S.pairs.length)return;
+      $("csvProgress").hidden=true;
+      $("csvProgressText").textContent="";
+      $("csvSummary").disabled=$("csvFull").disabled=!!S.csvJob;
+      $("csvDialog").showModal();
+    }
+    async function exportFullCsv(){
+      if(!isCurrent(S.comparison)||!S.pairs.length||S.csvJob)return;
+      const job={scope:S.comparison,pairs:S.pairs,version:S.detailVersion,settings:detailSettings(),
+        settingsKey:detailKey(0),active:true,renders:new Set()};
+      S.csvJob=job;
+      $("csvSummary").disabled=$("csvFull").disabled=true;
+      const matched=job.pairs.filter(p=>p.status==="matched").length;
+      $("csvProgress").max=matched||1;$("csvProgress").value=0;$("csvProgress").hidden=false;
+      let complete=0,failed=0;
+      const update=()=>{$("csvProgress").value=complete;$("csvProgressText").textContent=t("csvProgress",{done:complete,total:matched})};
+      const rows=[];
+      update();
+      try{
+        // Give the progress state a paint before starting even when everything
+        // is cached. Finish existing viewer renders before starting another one.
+        await new Promise(resolve=>setTimeout(resolve,0));
+        await Promise.allSettled(Array.from(S.detailJobs.values(),value=>value.promise));
+        for(let i=0;i<job.pairs.length;i++){
+          if(!isCsvCurrent(job))return;
+          const pair=job.pairs[i];
+          if(pair.status!=="matched"){rows.push(csvValue(pair,i,null,"not_applicable"));continue}
+          let detail=savedMetrics(pair,i,job.settings);
+          if(!detail){
+            try{
+              detail=await computeDetail({scope:job.scope,pair,csv:job,renders:job.renders},job.settings,true);
+              if(!isCsvCurrent(job))return;
+              S.detailMetrics.set(detailKey(i,job.settings),detail);
+            }catch{
+              if(!isCsvCurrent(job))return;
+              failed++;
+            }
+          }
+          rows.push(csvValue(pair,i,detail,detail?"calculated":"unavailable"));
+          complete++;update();
+          await new Promise(resolve=>setTimeout(resolve,0));
+        }
+        if(!isCsvCurrent(job))return;
+        saveCsvRows(rows,true);
+        if(failed)toast(t("csvPartial",{count:failed}));
+        if($("csvDialog").open)$("csvDialog").close();
+      }finally{
+        if(S.csvJob===job){
+          S.csvJob=null;
+          $("csvSummary").disabled=$("csvFull").disabled=false;
+          $("csvProgress").hidden=true;
+        }
+      }
+    }
     async function resetAll(){
       invalidateComparison();
       S.oldFile=null; S.newFile=null; S.oldDoc=null; S.newDoc=null;
-      S.oldPages=[]; S.newPages=[]; S.pairs=[]; S.current=0; S.zoom=1; updateZoomUi();
+      S.oldPages=[]; S.newPages=[]; S.pairs=[]; S.current=0; S.zoom=1; S.wipe=50; updateZoomUi();
       $("oldInput").value=""; $("newInput").value="";
       $("results").classList.remove("show");
       $("mobileNav").hidden=true;
@@ -1088,18 +1459,10 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
     }
 
     document.querySelectorAll(".mode").forEach(button=>{
-      button.addEventListener("click",()=>{
-        document.querySelectorAll(".mode").forEach(x=>{
-          x.classList.toggle("active",x===button);
-          x.setAttribute("aria-pressed",String(x===button));
-        });
-        S.mode=button.dataset.mode;
-        const detail=currentDetail();
-        if(detail) renderVisual(detail);
-        else selectPair(S.current);
-      });
+      button.addEventListener("click",()=>setMode(button.dataset.mode));
     });
-
+    $("changePrev").addEventListener("click",()=>navigateRegion(-1));
+    $("changeNext").addEventListener("click",()=>navigateRegion(1));
     $("prev").addEventListener("click",()=>navigate(-1));
     $("next").addEventListener("click",()=>navigate(1));
     $("mobilePrev").addEventListener("click",()=>navigate(-1));
@@ -1160,7 +1523,11 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
     });
 
     $("savePng").addEventListener("click",saveDiffPng);
-    $("saveCsv").addEventListener("click",exportCsv);
+    $("saveCsv").addEventListener("click",showCsv);
+    $("csvSummary").addEventListener("click",exportCsv);
+    $("csvFull").addEventListener("click",exportFullCsv);
+    $("csvCancel").addEventListener("click",cancelCsv);
+    $("csvDialog").addEventListener("cancel",e=>{e.preventDefault();cancelCsv()});
 
     $("passwordForm").addEventListener("submit",e=>{
       e.preventDefault();
@@ -1186,7 +1553,7 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
     document.addEventListener("keydown",e=>{
       if(e.defaultPrevented || e.isComposing || e.keyCode===229 || e.ctrlKey || e.metaKey || e.altKey) return;
       if(document.querySelectorAll("dialog[open]").length) return;
-      const editing=element=>["INPUT","SELECT","TEXTAREA"].includes(element?.tagName)||element?.isContentEditable;
+      const editing=element=>["INPUT","SELECT","TEXTAREA"].includes(element?.tagName)||element?.id==="wipeHandle"||element?.isContentEditable;
       if(editing(e.target)||editing(document.activeElement)) return;
       if(e.key==="ArrowLeft" && visible().length){e.preventDefault();navigate(-1)}
       if(e.key==="ArrowRight" && visible().length){e.preventDefault();navigate(1)}

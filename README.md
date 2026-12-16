@@ -68,10 +68,12 @@ Python, Node.js, and a local web server are not required. The builder uses Windo
 2. PDF Compare analyzes both files and automatically aligns pages using their appearance and extracted text.
 3. Review the summary for matched pages, changed pages, inserted pages, removed pages, and overall visual change.
 4. Select a page from the page list.
-5. Switch among **Diff, Side by side, Overlay, Slider, and Blink** views.
+5. Switch views to inspect the changes. Use the difference arrows to jump between changed areas on the current page.
 6. Adjust the difference threshold, tiny-region suppression, or render quality when needed.
 7. Open **Show text differences**. Deleted text is crossed out and new text is underlined.
-8. **Diff PNG** saves the current page if both versions are present. **CSV report** includes every page, even with **Changed only** on. Detailed differences and offsets are only populated where calculated at the current settings.
+8. **Diff PNG** saves the current page when both versions are present. **CSV report** includes all pages, even with the filter on.
+
+Choose **Use existing calculations** for a quick export, or **Calculate all page details** to measure every matched page. Long PDFs take longer. Cancel to stop without a full-report download. Pages without a counterpart and unavailable results have blank detail values and a status column.
 
 After choosing one PDF, use the center arrows to swap sides or **Reset** to clear it. On phones, tap **Before** or **After** to pick a file.
 
@@ -84,7 +86,7 @@ Open **?** and expand **About this app** at the end of Help to check the version
 | **Diff** | Highlighting changed pixels and locating edits quickly |
 | **Side by side** | Comparing both revisions in their natural appearance |
 | **Overlay** | Seeing shifts and shape changes by stacking both pages |
-| **Slider** | Moving a Before / After boundary across the page |
+| **Slider** | Drag the line directly on the page, or focus it and use the arrow keys or Home/End. |
 | **Blink** | Spotting subtle changes by alternating between revisions |
 
 ### Difference settings
@@ -211,6 +213,7 @@ For use with the network completely disconnected, open the generated `dist/index
 ## Limitations
 
 - OCR is not included. Scanned PDFs can be compared visually, but image-only text is not available to the text-diff feature.
+- If text extraction fails, text changes are marked unverified. A scan or a page with no text can still be compared visually.
 - This is not a forensic checker for internal PDF objects such as digital signatures, forms, annotations, or object structure.
 - Two PDFs with the same rendered appearance but different internal structure will generally be treated as visually identical.
 - PDFs containing unusual image formats or font configurations may render differently from another PDF viewer.
@@ -236,3 +239,7 @@ Bug reports and feature proposals are welcome through GitHub Issues. See [CONTRI
 Copyright © 2026 Tomohisa Takagi
 
 Licensed under the [MIT License](LICENSE).
+
+## GitHub Releases
+
+A version increase on main runs the build and release checks at the pushed commit, then creates the tag and Release. The downloadable assets are the ordinary HTML, self-extracting HTML, ZIP, and SHA256SUMS.txt. Pull requests run the checks without publishing. A push with no version change does not create a Release.
