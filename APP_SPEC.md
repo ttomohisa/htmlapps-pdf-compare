@@ -32,12 +32,12 @@ A user selects a before and after PDF, the app automatically pairs corresponding
 - Automatic inserted/deleted page-aware matching.
 - Visual and text similarity in matching.
 - Translation alignment before detailed pixel comparison.
-- Difference regions, visual percentage, text diff.
+- Difference regions, visual percentage, and a text diff with underlined additions and struck-through deletions. The inline comparison covers up to 900 tokens per side.
 - 50–400% viewer zoom with Fit to view and touch-friendly controls.
 - Password-protected PDF prompt.
 - Changed-only filtering and keyboard/mobile navigation. An empty filter clears the viewer and current-page PNG action; returning to all pages selects a valid page. Dialogs, editable controls, composition, and reserved keyboard modifiers keep their native behavior.
 - Reset comparison settings to threshold 28, tiny-region suppression 0.03%, and Standard quality without clearing PDFs, page matching, selection, filter, view mode, or zoom. Reset at defaults is a no-op; a real change cancels stale detailed work and recomputes the visible selection once.
-- CSV report (all page pairs, regardless of filter) and current visible diff PNG export.
+- CSV report (all pairs regardless of filter; detail columns only when computed at the active settings) and current matched pair’s diff PNG.
 - Light-only UI.
 - Responsive from 320px upward.
 - Runtime network blocked by CSP.
@@ -73,8 +73,10 @@ Current stable Chromium, Firefox, and Safari on desktop/mobile. Built `dist/inde
 
 - Narrow layouts retain PNG/CSV actions and constrain long filenames. Open dialogs lock background scrolling and allocate a shrinking internal body so headers and actions remain reachable.
 
-- The 完全ローカル処理 badge uses the shared English wording “Fully local processing”; existing Help build information stays at its end.
+## Header, Help and responsive layout
 
-## Header visibility
-
-Keep the header version visible on narrow smartphones without overlapping the app name or language/Help controls. Restore the Help dot and use the shared shield for the local-processing badge. Verify Japanese and English at 320px, 360px, 390px and desktop widths.
+- Show the localized app name and language/Help controls without a header version. Keep the question-mark dot and a single introductory sentence.
+- Desktop: show the shield and “完全ローカル処理” / “Fully local processing”, PDF drop hints, and a footer with the version, MIT License and repository link.
+- At 760px or narrower, keep both file pickers and selected file details. Hide the drop instructions, local badge and footer. A single selected PDF can be swapped or reset.
+- End Help with a collapsed “アプリ情報” / “About this app” disclosure. It includes the version, MIT license, build timestamp in UTC and PDF.js version and notices. All license text is available offline.
+- Verify Japanese and English at 320px, 360px, 390px, 393×252 and desktop widths. Short screens must allow access to text differences and the whole Help dialog.

@@ -11,35 +11,59 @@
 <style>
 :root{color-scheme:light;--bg:#f5f5f2;--surface:#fff;--surface-muted:#f0f0ed;--surface-hover:#e9e9e5;--text:#20211f;--muted:#666963;--line:#dadbd6;--line-strong:#bfc1ba;--accent:#16624f;--accent-hover:#0e503f;--accent-soft:#e1f0ea;--danger:#b3261e;--focus:#4d8bc7;--shadow-sm:0 1px 2px rgba(25,28,24,.08),0 1px 6px rgba(25,28,24,.04);--shadow-md:0 12px 34px rgba(25,28,24,.12);--header-height:66px}
 html:has(dialog[open]){overflow:hidden}
-*{box-sizing:border-box}html{min-height:100%;background:var(--bg);scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.drop:focus-visible{outline:3px solid color-mix(in srgb,var(--focus) 55%,transparent);outline-offset:2px}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg);scroll-behavior:smooth}body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.drop:focus-within{outline:3px solid color-mix(in srgb,var(--focus) 55%,transparent);outline-offset:2px}
 header{position:sticky;z-index:40;top:0;min-height:var(--header-height);border-bottom:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px)}
-.header-inner{width:min(1280px,100%);min-height:var(--header-height);margin:auto;padding:10px clamp(14px,2.8vw,30px);display:flex;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:var(--accent);color:white;box-shadow:var(--shadow-sm)}.mark svg{width:38px;height:38px;display:block}.brand-name{margin:0;font-size:17px;line-height:1.2;white-space:nowrap}.badge{display:inline-flex;align-items:center;flex:0 0 auto;margin-left:7px;padding:1px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface-muted);color:var(--muted);font-size:11px;font-weight:650;vertical-align:2px}.brand-meta{margin:2px 0 0;color:var(--muted);font-size:12px}.header-actions{margin-left:auto;display:flex;align-items:center;gap:14px}.header-button{padding:5px 1px;border:0;background:transparent;color:var(--muted);font-weight:750;font-size:12px}.header-button:hover{color:var(--text)}.header-button svg{width:20px;height:20px;display:block}
-main{width:min(1280px,100%);margin:auto;padding:22px clamp(14px,2.8vw,30px) 92px}footer{padding:18px 2px 0;color:var(--muted);font-size:12px;text-align:left}.dialog-close{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:9px;background:transparent;cursor:pointer;color:var(--muted)}.dialog-close svg{width:18px;height:18px}.intro{display:flex;justify-content:space-between;gap:20px;padding:0 2px 18px}.intro h2{margin:0;font-size:clamp(21px,3vw,27px);line-height:1.28;letter-spacing:-.025em}.intro p{margin:6px 0 0;max-width:780px;color:var(--muted);font-size:13px}.local{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;height:max-content;margin-top:3px;padding:7px 0;border:0;border-radius:0;background:transparent;color:var(--accent);font-size:12px;font-weight:500;white-space:nowrap}.local svg{width:15px;height:15px}.local svg{width:15px}
-.panel{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm)}.upload{padding:18px;margin-bottom:14px}.upload-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}.drop{min-width:0;position:relative;display:flex;min-height:138px;padding:17px;border:1px dashed var(--line-strong);border-radius:14px;background:#fbfbf9;cursor:pointer;transition:.15s}.drop.drag{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}.drop.loaded{border-style:solid}.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.drop-inner{display:flex;align-items:center;gap:13px;width:100%;min-width:0;pointer-events:none}.drop-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 auto;border-radius:12px;background:var(--surface-muted);color:var(--accent)}.drop-icon svg{width:22px}.drop-copy{min-width:0}.drop-label{font-size:11px;color:var(--muted);font-weight:750}.drop-title{display:block;margin:3px 0 2px;font-size:15px;font-weight:780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drop-sub{display:block;color:var(--muted);font-size:11px}.swap{display:grid;place-items:center}
+.header-inner{width:min(1280px,100%);min-height:var(--header-height);margin:auto;padding:10px clamp(14px,2.8vw,30px);display:flex;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:var(--accent);color:white;box-shadow:var(--shadow-sm)}.mark svg{width:100%;height:100%;display:block}.brand-name{margin:0;font-size:17px;line-height:1.4;white-space:nowrap}.brand-meta{margin:2px 0 0;color:var(--muted);font-size:12px}.header-actions{margin-left:auto;display:flex;align-items:center;gap:4px}.header-button{display:grid;place-items:center;min-width:42px;min-height:42px;padding:4px;border:0;background:transparent;color:var(--muted);font-weight:750;font-size:12px}.header-button:hover{color:var(--text)}.header-button svg{width:20px;height:20px;display:block}
+main{flex:1 0 auto;width:min(1280px,100%);margin:0 auto;padding:22px clamp(14px,2.8vw,30px) 30px}.dialog-close{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:9px;background:transparent;cursor:pointer;color:var(--muted)}.dialog-close svg{width:18px;height:18px}.intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 2px 18px}.intro p{margin:0;max-width:780px;color:var(--text);font-size:15px;line-height:1.6}.local{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:0;border:0;border-radius:0;background:transparent;color:var(--accent);font-size:12px;font-weight:500;white-space:nowrap}.local svg{width:15px;height:15px}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow-sm)}.upload{margin-bottom:18px}.upload-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}.drop{min-width:0;position:relative;display:flex;min-height:116px;padding:16px 20px;border:1px dashed var(--line-strong);border-radius:12px;background:var(--surface);cursor:pointer;transition:.15s}.drop.drag{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}.drop.loaded{min-height:88px;border-style:solid;border-color:var(--line)}.drop:hover,.drop:focus-within{border-color:var(--accent)}.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.drop-inner{display:flex;align-items:center;gap:13px;width:100%;min-width:0;pointer-events:none}.drop-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 auto;border-radius:12px;background:var(--surface-muted);color:var(--accent)}.drop-icon svg{width:22px;stroke-linejoin:round;stroke-linecap:round}.drop-copy{min-width:0}.drop-label{font-size:13px;color:var(--accent);font-weight:700}.drop-title{display:block;margin:3px 0 2px;font-size:15px;font-weight:780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drop-sub{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.swap{display:grid;place-items:center}
 .button,.icon-button{border:1px solid var(--line);background:var(--surface);border-radius:10px;font-weight:720;transition:.15s}.button{min-height:40px;padding:8px 13px}.button.compact{min-height:34px;padding:6px 10px;font-size:12px}.icon-button{display:grid;place-items:center;width:40px;height:40px;padding:0}.icon-button svg{width:18px}.button:hover,.icon-button:hover{border-color:var(--line-strong);background:var(--surface-hover)}.button.primary{border-color:var(--accent);background:var(--accent);color:white}.button.primary:hover{background:var(--accent-hover)}.button.danger{color:var(--danger)}
 .upload-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.status{min-height:20px;color:var(--muted);font-size:12px}.status.error{color:var(--danger)}.progress{display:none;height:5px;margin-top:9px;border-radius:999px;background:var(--surface-muted);overflow:hidden}.progress.show{display:block}.progress>div{height:100%;width:0;background:var(--accent);transition:width .15s}
-.results{display:none}.results.show{display:block}.summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}.summary-card{padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow-sm)}.summary-value{display:block;font-size:20px;font-weight:820}.summary-label{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.results{display:none}.results.show{display:block}.summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}.summary-card{padding:10px 13px;border-left:1px solid var(--line)}.summary-card:first-child{border-left:0}.summary-value{display:block;font-size:20px;font-weight:820}.summary-label{display:block;margin-top:2px;color:var(--muted);font-size:12px}
 .toolbar{position:sticky;z-index:25;top:calc(var(--header-height) + 8px);display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:9px}.modes,.actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.mode{min-height:34px;padding:6px 10px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:12px;font-weight:750}.mode:hover{background:var(--surface-muted);color:var(--text)}.mode.active{background:var(--accent-soft);color:var(--accent)}
 .workspace{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;align-items:start}.page-panel{position:sticky;top:calc(var(--header-height) + 62px);max-height:calc(100dvh - var(--header-height) - 84px);overflow:hidden}.page-head{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line);font-size:12px}.filter{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:10px}.filter input{accent-color:var(--accent)}.page-list{max-height:calc(100dvh - var(--header-height) - 132px);padding:7px;overflow:auto}.page-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:8px;border:0;border-radius:10px;background:transparent;text-align:left}.page-item:hover{background:var(--surface-muted)}.page-item.active{background:var(--accent-soft)}.page-num{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--surface-muted);font-size:11px;font-weight:780}.page-title{display:block;min-width:0;font-size:11px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.page-sub{display:block;margin-top:2px;color:var(--muted);font-size:9px}.dot{width:8px;height:8px;border-radius:50%;background:var(--line-strong)}.dot.changed{background:#c3483c}.dot.added{background:#32735e}.dot.deleted{background:#a15f19}
 .viewer{overflow:hidden}.viewer-head{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}.viewer-title{font-size:13px;font-weight:780}.viewer-meta{margin-top:3px;color:var(--muted);font-size:10px}.viewer-actions{display:flex;gap:6px}.zoom-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:5px;padding:7px 10px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,var(--surface-muted))}.zoom-button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:18px;font-weight:650;line-height:1}.zoom-button:hover{border-color:var(--line-strong);background:var(--surface-hover)}.zoom-button:disabled{opacity:.38;cursor:not-allowed}.zoom-value{min-width:58px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:11px;font-weight:780;font-variant-numeric:tabular-nums}.zoom-fit{min-height:34px;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:11px;font-weight:720}.zoom-fit:hover,.zoom-value:hover{border-color:var(--line-strong);background:var(--surface-hover)}.zoom-hint{margin-right:auto;color:var(--muted);font-size:10px}.canvas-area{position:relative;min-height:420px;padding:14px;background:#e9e9e5;overflow:auto;overscroll-behavior:contain}.stage{position:relative;width:max-content;min-width:100%;margin:auto;display:flex;justify-content:center;align-items:flex-start;gap:12px}.empty{display:grid;place-items:center;min-height:380px;color:var(--muted);font-size:12px;text-align:center}.paper,.overlay-stage{position:relative;flex:0 0 auto;background:white;box-shadow:0 4px 18px rgba(0,0,0,.13);overflow:hidden}.paper canvas,.overlay-stage canvas{display:block;max-width:none}.overlay-stage canvas{position:absolute;inset:0}.overlay-stage canvas:first-child{position:relative}.paper-label{position:absolute;z-index:8;left:8px;top:8px;padding:4px 7px;border-radius:7px;background:rgba(32,33,31,.76);color:white;font-size:9px;font-weight:750;pointer-events:none}.slider-clip{position:absolute;inset:0 auto 0 0;overflow:hidden;pointer-events:none}.slider-clip canvas{position:absolute;left:0;top:0}.slider-line{position:absolute;z-index:7;top:0;bottom:0;width:2px;background:white;box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}.region-box{position:absolute;z-index:6;border:2px solid rgba(195,72,60,.88);background:rgba(195,72,60,.06);border-radius:2px;pointer-events:none}.blink-new.hidden{opacity:0}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px;border-top:1px solid var(--line)}.control{padding:9px 10px;border-radius:10px;background:var(--surface-muted)}.control-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:10px;font-weight:750}.control-value{color:var(--muted);font-variant-numeric:tabular-nums}.control input[type=range]{width:100%;accent-color:var(--accent)}.control select{width:100%;min-height:30px;border:1px solid var(--line);border-radius:8px;background:white;font-size:11px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px;border-top:1px solid var(--line)}.control{padding:9px 10px;border-radius:10px;background:var(--surface-muted)}.control-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:12px;font-weight:750}.control-value{color:var(--muted);font-variant-numeric:tabular-nums}.control input[type=range]{width:100%;accent-color:var(--accent)}.control select{width:100%;min-height:30px;border:1px solid var(--line);border-radius:8px;background:white;font-size:11px}
 .settings-actions{display:flex;justify-content:flex-end;padding:0 14px 12px}.settings-actions .button{min-height:36px;white-space:normal;text-align:center}
-.details{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;margin-top:12px}.detail{padding:14px}.detail h3{margin:0 0 9px;font-size:13px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.metric{padding:9px;border-radius:9px;background:var(--surface-muted)}.metric strong{display:block;font-size:14px}.metric span{color:var(--muted);font-size:9px}.regions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.region-button{padding:5px 8px;border:1px solid var(--line);border-radius:999px;background:white;font-size:10px}.region-button:hover{background:var(--surface-hover)}details.text{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}details.text summary{cursor:pointer;font-size:11px;font-weight:750}.text-diff{margin-top:10px;max-height:260px;padding:11px;border-radius:10px;background:#fbfbf9;overflow:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.75;white-space:pre-wrap;word-break:break-word}.add{background:#dcefe7}.del{background:#f8dedd;text-decoration:line-through;color:#7c332d}.eq{color:var(--muted)}.privacy{color:var(--muted);font-size:10px;line-height:1.65}.privacy strong{color:var(--text)}
+.details{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;margin-top:12px}.detail{padding:14px}.detail h3{margin:0 0 9px;font-size:13px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.metric{padding:9px;border-radius:9px;background:var(--surface-muted)}.metric strong{display:block;font-size:14px}.metric span{color:var(--muted);font-size:11px}.regions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.region-button{padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:white;font-size:12px}.region-button:hover{background:var(--surface-hover)}details.text{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}details.text summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:750}.text-diff{margin-top:10px;max-height:260px;padding:11px;border-radius:10px;background:#fbfbf9;overflow:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.75;white-space:pre-wrap;word-break:break-word}.diff-add{background:#dcefe7;text-decoration:underline;color:#12513f}.diff-del{background:#f8dedd;text-decoration:line-through;color:#7c332d}.diff-eq{color:var(--muted)}.matching-copy{color:var(--muted);font-size:12px;line-height:1.65}
 .mobile-nav{display:none}.toast{position:fixed;right:18px;bottom:18px;z-index:70;max-width:min(360px,calc(100vw - 36px));padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:white;box-shadow:var(--shadow-md);opacity:0;transform:translateY(12px);pointer-events:none;transition:.18s}.toast.show{opacity:1;transform:none}
 dialog{width:min(640px,calc(100% - 28px));max-height:min(760px,calc(100dvh - 28px));padding:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:white;color:var(--text);box-shadow:var(--shadow-md)}dialog[open]{display:flex;flex-direction:column}#passwordForm{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}.dialog-head,.dialog-foot{flex:0 0 auto}#passwordMessage{overflow-wrap:anywhere}
-dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}.dialog-head h2{margin:0;font-size:17px}.dialog-body{min-height:0;flex:1 1 auto;padding:18px 20px 24px;overflow:auto;overscroll-behavior:contain}.dialog-body h3{margin:22px 0 7px;padding-top:17px;border-top:1px solid var(--line);font-size:13px}.dialog-body h3:first-child{margin-top:0;padding-top:0;border-top:0}.dialog-body p,.dialog-body li{color:var(--muted);font-size:12px;line-height:1.7}.dialog-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}.password{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.password-error{min-height:18px;margin-top:5px;color:var(--danger);font-size:11px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}
-@media(max-width:960px){.summary{grid-template-columns:repeat(3,1fr)}.workspace{grid-template-columns:190px minmax(0,1fr)}.details{grid-template-columns:1fr}.privacy-panel{display:none}}
-@media(max-width:760px){:root{--header-height:60px}footer{display:none}.header-inner{padding:8px 14px}.mark{width:36px;height:36px}.brand-meta{display:none}.header-actions{gap:10px}main{padding:14px 10px calc(84px + env(safe-area-inset-bottom))}.intro{padding:0 4px 12px}.intro h2{font-size:20px}.intro p{font-size:11px}.local{display:none}.upload{padding:10px}.upload-grid{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:6px}.drop{min-height:104px;padding:10px}.drop-inner{display:block}.drop-icon{width:30px;height:30px;margin-bottom:6px}.drop-icon svg{width:17px}.drop-title{font-size:11px}.drop-label,.drop-sub{font-size:9px}.swap .icon-button{width:34px;height:34px}.upload-foot{margin-top:8px}.status{font-size:10px}.summary{display:flex;overflow:auto;gap:6px;margin:0 -10px 8px;padding:0 10px 4px;scrollbar-width:none}.summary-card{min-width:105px;padding:9px}.summary-value{font-size:17px}.toolbar{top:calc(var(--header-height) + 4px);margin:0 -2px 8px;padding:5px;flex-wrap:wrap}.modes{flex-wrap:wrap}.mode{white-space:nowrap;padding:6px 8px}.actions{display:flex}.workspace{display:block}.page-panel{position:static;max-height:none;margin-bottom:8px}.page-head{padding:8px 10px}.page-list{display:flex;max-height:none;padding:5px;overflow-x:auto;overflow-y:hidden}.page-item{flex:0 0 auto;width:92px;grid-template-columns:28px 1fr;padding:6px;gap:5px}.page-item .dot{display:none}.page-num{width:27px;height:27px}.page-title{font-size:9px}.page-sub{font-size:8px}.viewer-head{padding:9px 10px}.viewer-actions{display:none}.zoom-toolbar{justify-content:center;padding:6px 7px;gap:4px}.zoom-hint{display:none}.zoom-button{width:36px;height:34px}.zoom-value{min-width:54px}.zoom-fit{padding-inline:8px}.canvas-area{min-height:300px;padding:7px}.stage{justify-content:flex-start;gap:6px}.controls{grid-template-columns:1fr 1fr;padding:8px;gap:6px}.controls .control:last-child{grid-column:1/-1}.detail{padding:10px}.details{margin-top:8px}.text-diff{max-height:180px}.mobile-nav{position:fixed;z-index:55;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:44px 1fr 44px;gap:7px;padding:7px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.94);box-shadow:var(--shadow-md);backdrop-filter:blur(14px)}.mobile-nav .icon-button{width:44px;height:42px}.mobile-page{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:white;font-size:11px;font-weight:750}.toast{right:10px;bottom:calc(76px + env(safe-area-inset-bottom))}.dialog-foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
-@media(max-width:430px){.upload-grid{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr)}.drop{min-height:94px}.drop-icon{display:none}.controls{grid-template-columns:1fr}.controls .control:last-child{grid-column:auto}}
+dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}.dialog-head h2{margin:0;font-size:17px}.dialog-body{min-height:0;flex:1 1 auto;padding:18px 20px 24px;overflow:auto;overscroll-behavior:contain}.dialog-body h3{margin:22px 0 7px;padding-top:17px;border-top:1px solid var(--line);font-size:13px}.dialog-body h3:first-child{margin-top:0;padding-top:0;border-top:0}.dialog-body p,.dialog-body li{color:var(--muted);font-size:14px;line-height:1.65}.dialog-body :is(ol,ul){padding-left:1.4em}.dialog-body li+li{margin-top:6px}.dialog-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}.password{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.password-error{min-height:18px;margin-top:5px;color:var(--danger);font-size:11px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}
+    .build-details { border:0;border-radius:0;background:transparent; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .build-details>summary::-webkit-details-marker { display:none; }
+    .build-details>summary:hover { color:var(--accent); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--accent); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .build-details[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#buildVersion { font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums; }
+    .about-row dd#builtAt { font-size:12px;font-variant-numeric:tabular-nums; }
+    .license-details { border:0;border-radius:0;background:transparent; border-top:1px solid var(--line); }
+    .license-details>summary { min-height:44px;padding:12px 2px;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600; }
+    .license-text, .dialog-body .license-text { margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }
+    footer { width:min(1280px,100%);margin:0 auto;padding:0 clamp(14px,2.8vw,30px) 32px;color:var(--muted);font-size:12px; }
+    .footer-inner { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px; }
+    .footer-meta { display:flex;align-items:center;gap:8px; }
+    .footer-link { display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none; }
+    .footer-link:hover { text-decoration:underline; }
+    .footer-link:focus-visible { outline:3px solid var(--focus);outline-offset:3px; }
+    .footer-link svg { width:15px;height:15px; }
+@media(max-width:960px){.summary{grid-template-columns:repeat(3,1fr)}.workspace{grid-template-columns:190px minmax(0,1fr)}.details{grid-template-columns:1fr}.matching-panel{display:none}}
+@media(max-width:760px){:root{--header-height:60px}footer{display:none}.header-inner{padding:8px 14px}.mark{width:36px;height:36px}.brand-meta{display:none}.header-actions{gap:2px}main{padding:14px 10px calc(84px + env(safe-area-inset-bottom))}.intro{padding:0 4px 12px}.intro p{font-size:13px}.local{display:none}.upload{margin-bottom:12px}.upload-grid{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:6px}.drop,.drop.loaded{min-height:90px;padding:10px}.drop-inner{gap:8px}.drop-icon{width:30px;height:30px}.drop-icon svg{width:17px}.drop-title{font-size:13px}.drop-label,.drop-sub{font-size:11px}.drop:not(.loaded) .drop-sub{display:none}.swap .icon-button{width:40px;height:44px}.upload-foot{margin-top:8px}.upload-foot .button{flex-shrink:0}.status{font-size:12px}.summary{display:flex;overflow:auto;gap:6px;margin:0 -10px 8px;padding:0 10px 4px;scrollbar-width:none}.summary-card{min-width:105px;padding:9px}.summary-value{font-size:17px}.toolbar{top:calc(var(--header-height) + 4px);margin:0 -2px 8px;padding:5px;flex-wrap:wrap}.modes{flex-wrap:wrap}.mode{white-space:nowrap;padding:6px 8px}.actions{display:flex}.workspace{display:block}.page-panel{position:static;max-height:none;margin-bottom:8px}.page-head{padding:8px 10px}.page-list{display:flex;max-height:none;padding:5px;overflow-x:auto;overflow-y:hidden}.page-item{flex:0 0 auto;width:124px;grid-template-columns:28px 1fr;padding:6px;gap:5px}.page-item .dot{display:none}.page-num{width:27px;height:27px}.page-title{font-size:11px}.page-sub{font-size:10px}.viewer-head{padding:9px 10px}.viewer-actions{display:none}.zoom-toolbar{justify-content:center;padding:6px 7px;gap:4px}.zoom-hint{display:none}.zoom-button{width:36px;height:34px}.zoom-value{min-width:54px}.zoom-fit{padding-inline:8px}.canvas-area{min-height:300px;padding:7px}.stage{justify-content:flex-start;gap:6px}.controls{grid-template-columns:1fr 1fr;padding:8px;gap:6px}.controls .control:last-child{grid-column:1/-1}.detail{padding:10px}.details{margin-top:8px}.text-diff{max-height:180px}.mobile-nav{position:fixed;z-index:55;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:44px 1fr 44px;gap:7px;padding:7px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.94);box-shadow:var(--shadow-md);backdrop-filter:blur(14px)}.mobile-nav .icon-button{width:44px;height:42px}.mobile-page{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:white;font-size:11px;font-weight:750}.toast{right:10px;bottom:calc(76px + env(safe-area-inset-bottom))}.dialog-foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media(max-width:430px){.drop,.drop.loaded{min-height:82px}.drop-icon{display:none}.drop-inner{justify-content:center;text-align:center}.controls{grid-template-columns:1fr}.controls .control:last-child{grid-column:auto}}
+@media(max-height:480px){
+  .toolbar,.page-panel{position:static}
+  .page-panel{max-height:none}
+  .page-list{max-height:180px}
+  .dialog-head{padding:6px 14px}
+  .dialog-body{padding:12px 16px 20px}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-    @media (max-width: 600px) {
-      .brand-name { display: flex; align-items: center; }
-      .brand-name > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-      .badge { flex: 0 0 auto; white-space: nowrap; }
-      .header-actions { flex: 0 0 auto; }
-      .brand > div { min-width: 0; }
-    }
   </style>
 </head>
 <body>
@@ -48,34 +72,34 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
   <div class="header-inner">
     <div class="brand">
       <div class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#16624f"/><rect x="11" y="9" width="26" height="31" rx="3" fill="none" stroke="#fff" stroke-width="3"/><rect x="27" y="14" width="26" height="31" rx="3" fill="#16624f" stroke="#fff" stroke-width="3"/><text x="31" y="32" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700">PDF</text><path d="M14 54h36M14 54l6-5M14 54l6 5M50 54l-6-5M50 54l-6 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><h1 class="brand-name"><span class="brand-title">PDF Compare</span><span class="badge" id="version">v1.0.4</span></h1><p class="brand-meta" data-i18n="brandMeta">PDFの変更点を端末内だけで比較</p></div>
+      <div><h1 class="brand-name"><span class="brand-title" id="brandTitle">PDF Compare</span></h1><p class="brand-meta" data-i18n="brandMeta">ページの自動照合</p></div>
     </div>
     <div class="header-actions">
-      <button class="header-button" id="lang" type="button" aria-label="Switch language">EN</button>
+      <button class="header-button" id="lang" type="button" data-i18n-aria="switchLanguage" aria-label="Switch to English">EN</button>
       <button class="header-button" id="help" type="button" data-i18n-aria="helpAria" aria-label="使い方と注意事項"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 0 1 4.55.8c0 1.8-2.35 2-2.35 4"/><path d="M12 17h.01"/></svg></button>
     </div>
   </div>
 </header>
 <main>
   <section class="intro">
-    <div><h2 data-i18n="introTitle">2つのPDFの「どこが変わった？」を見つける。</h2><p data-i18n="introText">ページ追加・削除にも追従して対応付け。見た目の差分とテキスト差分を、アップロードせずに確認できます。</p></div>
+    <p data-i18n="introText">2つのPDFの文字や図を比較します。</p>
     <div class="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg><span data-i18n="localOnly">完全ローカル処理</span></div>
   </section>
 
-  <section class="panel upload">
+  <section class="upload">
     <h2 class="sr" data-i18n="uploadHeading">比較するPDF</h2>
     <div class="upload-grid">
-      <label class="drop" id="oldDrop" tabindex="0">
+      <label class="drop" id="oldDrop">
         <input id="oldInput" type="file" accept="application/pdf,.pdf">
-        <span class="drop-inner"><span class="drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 12h6M9 16h4"/></svg></span><span class="drop-copy"><span class="drop-label" data-i18n="before">変更前</span><span class="drop-title" id="oldTitle">PDFを選択</span><span class="drop-sub" id="oldSub">タップ / ドロップ</span></span></span>
+        <span class="drop-inner"><span class="drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 2h9l5 5v15H5z"/><path d="M14 2v5h5M9 12h6M9 16h4"/></svg></span><span class="drop-copy"><span class="drop-label" data-i18n="before">変更前</span><span class="drop-title" id="oldTitle">PDFを選択</span><span class="drop-sub" id="oldSub">ここにドロップ</span></span></span>
       </label>
-      <div class="swap"><button class="icon-button" id="swap" type="button" data-i18n-aria="swapAria" aria-label="変更前と変更後を入れ替え"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 7-3 3 3 3"/><path d="M5 10h11a3 3 0 0 1 3 3v1"/><path d="m16 17 3-3-3-3"/></svg></button></div>
-      <label class="drop" id="newDrop" tabindex="0">
+      <div class="swap"><button class="icon-button" id="swap" disabled type="button" data-i18n-aria="swapAria" aria-label="変更前と変更後を入れ替え"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path stroke-linejoin="round" d="M4 7h16l-4-4m4 14H4l4 4"/></svg></button></div>
+      <label class="drop" id="newDrop">
         <input id="newInput" type="file" accept="application/pdf,.pdf">
-        <span class="drop-inner"><span class="drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></svg></span><span class="drop-copy"><span class="drop-label" data-i18n="after">変更後</span><span class="drop-title" id="newTitle">PDFを選択</span><span class="drop-sub" id="newSub">タップ / ドロップ</span></span></span>
+        <span class="drop-inner"><span class="drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 2h9l5 5v15H5z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></svg></span><span class="drop-copy"><span class="drop-label" data-i18n="after">変更後</span><span class="drop-title" id="newTitle">PDFを選択</span><span class="drop-sub" id="newSub">ここにドロップ</span></span></span>
       </label>
     </div>
-    <div class="upload-foot"><div class="status" id="status" aria-live="polite">2つのPDFを選択してください。</div><button class="button compact danger" id="reset" type="button" hidden data-i18n="reset">やり直す</button></div>
+    <div class="upload-foot" id="uploadFoot" hidden><div class="status" id="status" aria-live="polite">2つのPDFを選択してください。</div><button class="button compact danger" id="reset" type="button" hidden data-i18n="reset">やり直す</button></div>
     <div class="progress" id="progress"><div id="progressBar"></div></div>
   </section>
 
@@ -88,12 +112,12 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
       <div class="summary-card"><span class="summary-value" id="overall">-</span><span class="summary-label" data-i18n="summaryVisual">見た目の変更量</span></div>
     </div>
     <div class="panel toolbar">
-      <div class="modes" role="tablist">
-        <button class="mode active" data-mode="diff" type="button" data-i18n="modeDiff">差分</button>
-        <button class="mode" data-mode="side" type="button" data-i18n="modeSide">左右</button>
-        <button class="mode" data-mode="overlay" type="button" data-i18n="modeOverlay">重ねる</button>
-        <button class="mode" data-mode="slider" type="button" data-i18n="modeSlider">スライダー</button>
-        <button class="mode" data-mode="blink" type="button" data-i18n="modeBlink">点滅</button>
+      <div class="modes" role="group" data-i18n-aria="modeLabel" aria-label="表示方法">
+        <button class="mode active" aria-pressed="true" data-mode="diff" type="button" data-i18n="modeDiff">差分</button>
+        <button class="mode" aria-pressed="false" data-mode="side" type="button" data-i18n="modeSide">左右</button>
+        <button class="mode" aria-pressed="false" data-mode="overlay" type="button" data-i18n="modeOverlay">重ねる</button>
+        <button class="mode" aria-pressed="false" data-mode="slider" type="button" data-i18n="modeSlider">スライダー</button>
+        <button class="mode" aria-pressed="false" data-mode="blink" type="button" data-i18n="modeBlink">点滅</button>
       </div>
       <div class="actions"><button class="button compact" id="savePng" type="button" data-i18n="saveDiffPng">差分PNG</button><button class="button compact" id="saveCsv" type="button" data-i18n="exportCsv">レポートCSV</button></div>
     </div>
@@ -106,7 +130,7 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
       <div>
         <section class="panel viewer">
           <div class="viewer-head"><div><div class="viewer-title" id="viewerTitle">-</div><div class="viewer-meta" id="viewerMeta">-</div></div><div class="viewer-actions"><button class="button compact" id="prev" type="button" data-i18n="prev">前へ</button><button class="button compact" id="next" type="button" data-i18n="next">次へ</button></div></div>
-          <div class="zoom-toolbar" aria-label="Zoom controls"><span class="zoom-hint" data-i18n="zoomHint">拡大して細部を確認できます</span><button class="zoom-button" id="zoomOut" type="button" data-i18n-aria="zoomOut" aria-label="縮小">−</button><button class="zoom-value" id="zoomReset" type="button" data-i18n-aria="zoomReset" aria-label="100%に戻す"><span id="zoomValue">100%</span></button><button class="zoom-button" id="zoomIn" type="button" data-i18n-aria="zoomIn" aria-label="拡大">＋</button><button class="zoom-fit" id="zoomFit" type="button" data-i18n="zoomFit">画面に合わせる</button></div>
+          <div class="zoom-toolbar" role="group" data-i18n-aria="zoomControls" aria-label="表示倍率"><span class="zoom-hint" data-i18n="zoomHint">拡大して細部を確認できます</span><button class="zoom-button" id="zoomOut" type="button" data-i18n-aria="zoomOut" aria-label="縮小">−</button><button class="zoom-value" id="zoomReset" type="button" data-i18n-aria="zoomReset" aria-label="100%に戻す"><span id="zoomValue">100%</span></button><button class="zoom-button" id="zoomIn" type="button" data-i18n-aria="zoomIn" aria-label="拡大">＋</button><button class="zoom-fit" id="zoomFit" type="button" data-i18n="zoomFit">画面に合わせる</button></div>
           <div class="canvas-area" id="canvasArea"><div class="empty" id="empty" data-i18n="selectPage">ページを選択してください。</div><div class="stage" id="stage" hidden></div></div>
           <div class="controls">
             <div class="control"><div class="control-head"><span data-i18n="sensitivity">差分感度</span><span class="control-value" id="thresholdValue">28</span></div><input id="threshold" type="range" min="6" max="72" step="2" value="28"></div>
@@ -122,26 +146,59 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
             <div class="regions" id="regions"></div>
             <details class="text"><summary data-i18n="textDiff">テキスト差分を見る</summary><div class="text-diff" id="textDiff"></div></details>
           </section>
-          <aside class="panel detail privacy-panel"><h3 data-i18n="privacyTitle">端末の外に出しません</h3><p class="privacy" data-i18n-html="privacyText"><strong>PDFはアップロードされません。</strong><br>PDF.jsもHTML内に埋め込み、解析・描画・差分計算はこのブラウザ内で実行します。</p><p class="privacy" data-i18n="matchingNote">ページ番号だけでなく、見た目と抽出テキストを使って変更前後のページを自動対応付けします。</p></aside>
+          <aside class="panel detail matching-panel"><h3 data-i18n="matchingTitle">ページの照合</h3><p class="matching-copy" data-i18n="matchingText">見た目と文章をもとに、ページを自動で組み合わせます。</p><p class="matching-copy" data-i18n="matchingNote">似たページが続くときは、変更前後のページ番号も確認してください。</p></aside>
         </div>
       </div>
     </div>
   </section>
-<footer>PDF Compare · MIT License · <span data-i18n="footerNote">PDFの比較はブラウザー内で完結</span></footer>
 </main>
-<nav class="mobile-nav" id="mobileNav" hidden><button class="icon-button" id="mobilePrev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><div class="mobile-page" id="mobilePage">-</div><button class="icon-button" id="mobileNext" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button></nav>
+<footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">—</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-pdf-compare" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
+<nav class="mobile-nav" id="mobileNav" hidden><button class="icon-button" id="mobilePrev" type="button" data-i18n-aria="prev" aria-label="前へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><div class="mobile-page" id="mobilePage">-</div><button class="icon-button" id="mobileNext" type="button" data-i18n-aria="next" aria-label="次へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<dialog id="helpDialog"><div class="dialog-head"><h2 data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" data-close="helpDialog" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dialog-body">
-<h3 data-i18n="helpHowTitle">使い方</h3><ol><li data-i18n="help1">変更前と変更後のPDFを選びます。</li><li data-i18n="help2">ページの見た目と抽出テキストから、追加・削除を考慮してページを自動対応付けします。</li><li data-i18n="help3">差分・左右・重ねる・スライダー・点滅を切り替えて確認します。</li><li data-i18n="helpZoom">表示の − / ＋ で50〜400%まで拡大・縮小できます。「画面に合わせる」で元の表示倍率へ戻せます。</li><li data-i18n="help4">感度を上げたいときは「差分感度」の値を小さくします。</li></ol>
-<p data-i18n="helpSettings">「比較設定を初期値へ」は差分感度28・小さな差分0.03%・標準画質に戻します。PDF・選択ページ・変更のみ・表示方法・倍率は保持します。</p>
-<p data-i18n="helpFilter">「変更のみ」で該当ページがない場合は表示とPNG保存を空にします。CSVは常に全ページが対象です。ダイアログの表示中や文字入力中はページ移動・拡大縮小のショートカットを使いません。</p>
-<p data-i18n="helpLifecycle">PDFの選び直し・やり直しは進行中の処理を中止します。表示設定を変更すると詳細差分を再計算します。両方のPDFにパスワードがある場合は1つずつ入力します。言語を切り替えても比較結果を保持し、現在の処理状況も切り替えます。</p>
-<h3 data-i18n="helpPrivacyTitle">プライバシー</h3><p data-i18n="helpPrivacy">PDFや比較結果はサーバーへ送信しません。ランタイム通信はCSPで無効化されています。</p>
-<h3 data-i18n="helpDiffTitle">差分の見方</h3><p data-i18n="helpDiff">数pxの位置ずれを自動補正してからピクセル差分を計算します。テキスト差分はPDF内に文字情報がある場合のみ利用できます。</p>
-<h3 data-i18n="helpLimitsTitle">制限事項</h3><ul><li data-i18n="limit1">OCRは行いません。スキャンPDFも見た目は比較できますが、画像化された文字はテキスト差分の対象外です。</li><li data-i18n="limit2">巨大なPDFや高精細表示は端末のメモリを多く使用します。</li><li data-i18n="limit3">署名・フォーム・注釈などPDF内部構造そのものの監査用途ではありません。</li><li data-i18n="limit4">最新のブラウザを使用してください。</li></ul>
-<p data-i18n="helpResponsive">パスワード入力をキャンセルした場合は、同じPDFを選び直して再試行できます。</p>
-<h3 data-i18n="helpBuildTitle">ビルド情報</h3><p id="buildInfo">-</p></div></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" data-close="helpDialog" type="button" data-i18n-aria="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dialog-body">
+  <h3 data-i18n="helpHowTitle">使い方</h3>
+  <ol>
+    <li data-i18n="help1">変更前と変更後のPDFを選ぶと、比較が始まります。</li>
+    <li data-i18n="help2">「変更のみ」で、内容が変わったページや追加・削除されたページに絞れます。</li>
+    <li data-i18n="help3">ページを選び、「左右」で見比べたり、＋で拡大したりできます。</li>
+  </ol>
+  <h3 data-i18n="helpDiffTitle">差分の見方</h3>
+  <p data-i18n="helpDiff">ページの小さなずれは自動で補正します。テキスト差分では、削除した文字に取り消し線、追加した文字に下線が付きます。</p>
+  <p data-i18n="help4">薄い線や小さな違いを拾うには、「差分感度」の値を下げてください。</p>
+  <p data-i18n="helpSettings">「比較設定を初期値へ」で感度、無視する差分の大きさ、画質を元に戻せます。</p>
+  <h3 data-i18n="saveTitle">保存</h3>
+  <p data-i18n="helpFilter">「差分PNG」は表示中のページを保存します。追加・削除ページは対象外です。CSVは全ページ分で、詳細な差分率と補正量は現在の設定で計算した分だけ記録します。</p>
+  <h3 data-i18n="helpLimitsTitle">注意事項</h3>
+  <ul>
+    <li data-i18n="limit1">スキャンした画像は見た目だけを比べます。文字認識（OCR）は行いません。</li>
+    <li data-i18n="limit2">大きなPDFで動作が重いときは、画質を「標準」にしてください。</li>
+    <li data-i18n="limit3">電子署名の検証や、フォーム・注釈の内部データの比較はできません。</li>
+    <li data-i18n="helpResponsive">パスワード入力をキャンセルしたときは、同じPDFを選び直してください。</li>
+  </ul>
+  <p data-i18n="helpPrivacy">PDFや比較結果はサーバーに送信しません。</p>
+  <details class="build-details">
+    <summary>
+      <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+      <span data-i18n="buildInfo">アプリ情報</span>
+      <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <dl class="about-list">
+      <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
+      <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+      <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
+    </dl>
+    <details class="license-details">
+      <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
+      <pre class="license-text" id="appLicenseText"></pre>
+    </details>
+    <details class="license-details">
+      <summary data-i18n="thirdPartyTitle">使用ライブラリ・ライセンス</summary>
+      <p id="pdfjsVersion"></p>
+      <pre class="license-text" id="pdfjsLicenseText"></pre>
+    </details>
+  </details>
+</div></dialog>
 
 <dialog id="resetDialog"><div class="dialog-head"><h2 data-i18n="resetTitle">比較をやり直しますか？</h2></div><div class="dialog-body"><p data-i18n="resetText">選択したPDFと解析結果をこの画面から消去します。元のPDFファイルは変更されません。</p></div><div class="dialog-foot"><button class="button" data-close="resetDialog" type="button" data-i18n="cancel">キャンセル</button><button class="button danger" id="confirmReset" type="button" data-i18n="reset">やり直す</button></div></dialog>
 
@@ -156,23 +213,242 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
 "use strict";
 const $=id=>document.getElementById(id);
 const app=JSON.parse($("app-config").textContent),manifest=JSON.parse($("build-manifest").textContent);
-$("version").textContent="v"+app.version;
 
 const I={
 ja:{
-brandMeta:"PDFの変更点を端末内だけで比較",helpAria:"使い方と注意事項",introTitle:"2つのPDFの「どこが変わった？」を見つける。",introText:"ページ追加・削除にも追従して対応付け。見た目の差分とテキスト差分を、アップロードせずに確認できます。",localOnly:"完全ローカル処理",footerNote:"PDFの比較はブラウザー内で完結",uploadHeading:"比較するPDF",before:"変更前",after:"変更後",choosePdf:"PDFを選択",dropHint:"タップ / ドロップ",swapAria:"変更前と変更後を入れ替え",ready:"2つのPDFを選択してください。",reset:"やり直す",summaryPairs:"対応ページ",summaryChanged:"変更あり",summaryAdded:"追加ページ",summaryDeleted:"削除ページ",summaryVisual:"見た目の変更量",modeDiff:"差分",modeSide:"左右",modeOverlay:"重ねる",modeSlider:"スライダー",modeBlink:"点滅",saveDiffPng:"差分PNG",exportCsv:"レポートCSV",pages:"ページ",changedOnly:"変更のみ",prev:"前へ",next:"次へ",selectPage:"ページを選択してください。",sensitivity:"差分感度",regionSize:"小さな差分を無視",quality:"表示品質",resetSettings:"比較設定を初期値へ",resetSettingsHint:"差分感度28・小さな差分0.03%・表示品質を標準に戻します。",noChangedPages:"変更のあるページはありません。",helpSettings:"「比較設定を初期値へ」は差分感度28・小さな差分0.03%・標準画質に戻します。PDF・選択ページ・変更のみ・表示方法・倍率は保持します。",helpFilter:"「変更のみ」で該当ページがない場合は表示とPNG保存を空にします。CSVは常に全ページが対象です。ダイアログの表示中や文字入力中はページ移動・拡大縮小のショートカットを使いません。",qualityStandard:"標準",qualityHigh:"高精細",pageAnalysis:"このページの分析",metricVisual:"視覚差分",metricText:"テキスト類似度",metricShift:"位置ずれ補正",textDiff:"テキスト差分を見る",privacyTitle:"端末の外に出しません",privacyText:"<strong>PDFはアップロードされません。</strong><br>PDF.jsもHTML内に埋め込み、解析・描画・差分計算はこのブラウザ内で実行します。",matchingNote:"ページ番号だけでなく、見た目と抽出テキストを使って変更前後のページを自動対応付けします。",helpTitle:"使い方と注意事項",helpHowTitle:"使い方",help1:"変更前と変更後のPDFを選びます。",help2:"ページの見た目と抽出テキストから、追加・削除を考慮してページを自動対応付けします。",help3:"差分・左右・重ねる・スライダー・点滅を切り替えて確認します。",help4:"感度を上げたいときは「差分感度」の値を小さくします。",helpLifecycle:"PDFの選び直し・やり直しは進行中の処理を中止します。表示設定を変更すると詳細差分を再計算します。両方のPDFにパスワードがある場合は1つずつ入力します。言語を切り替えても比較結果を保持し、現在の処理状況も切り替えます。",helpPrivacyTitle:"プライバシー",helpPrivacy:"PDFや比較結果はサーバーへ送信しません。ランタイム通信はCSPで無効化されています。",helpDiffTitle:"差分の見方",helpDiff:"数pxの位置ずれを自動補正してからピクセル差分を計算します。テキスト差分はPDF内に文字情報がある場合のみ利用できます。",helpLimitsTitle:"制限事項",limit1:"OCRは行いません。スキャンPDFも見た目は比較できますが、画像化された文字はテキスト差分の対象外です。",limit2:"巨大なPDFや高精細表示は端末のメモリを多く使用します。",limit3:"署名・フォーム・注釈などPDF内部構造そのものの監査用途ではありません。",limit4: "最新のブラウザを使用してください。",helpResponsive: "パスワード入力をキャンセルした場合は、同じPDFを選び直して再試行できます。",helpBuildTitle:"ビルド情報",resetTitle:"比較をやり直しますか？",resetText:"選択したPDFと解析結果をこの画面から消去します。元のPDFファイルは変更されません。",cancel:"キャンセル",passwordTitle:"PDFのパスワード",passwordPlaceholder:"パスワード",openPdf:"開く",passwordText:"このPDFはパスワードで保護されています。",wrongPassword:"パスワードが正しくありません。",loadingEngine:"PDFエンジンを準備しています…",reading:"PDFを読み込んでいます…",analyzing:"ページを解析しています…",matching:"ページの対応を探しています…",done:"比較の準備ができました。ページを選ぶと詳細差分を計算します。",invalidPdf:"PDFファイルを選択してください。",tooLarge:"ファイルが大きいため、端末によっては処理できない場合があります。",openFailed:"PDFを開けませんでした。",cancelled:"処理をキャンセルしました。",page:"ページ",added:"追加",deleted:"削除",changed:"変更あり",unchanged:"ほぼ同じ",comparing:"詳細差分を計算中…",noText:"抽出できるテキストがありません。",noTextChange:"抽出テキストに大きな差はありません。",region:"差分",regionCount:"{n}か所の変更領域",saved:"保存しました。",csvSaved:"CSVレポートを保存しました。",noDiffPng:"差分表示を準備してから保存してください。",zoomHint:"拡大して細部を確認できます",zoomIn:"拡大",zoomOut:"縮小",zoomReset:"100%に戻す",zoomFit:"画面に合わせる",helpZoom:"表示の − / ＋ で50〜400%まで拡大・縮小できます。「画面に合わせる」で元の表示倍率へ戻せます。",engineFailed:"埋め込みPDFエンジンの初期化に失敗しました。ビルド済みHTMLを使用してください。"
+  brandMeta:"ページの自動照合",
+  helpAria:"使い方と注意事項",
+  introText:"2つのPDFの文字や図を比較します。",
+  localOnly:"完全ローカル処理",
+  uploadHeading:"比較するPDF",
+  before:"変更前",
+  after:"変更後",
+  choosePdf:"PDFを選択",
+  dropHint:"ここにドロップ",
+  swapAria:"変更前と変更後を入れ替え",
+  ready:"2つのPDFを選択してください。",
+  reset:"やり直す",
+  summaryPairs:"対応ページ",
+  summaryChanged:"変更あり",
+  summaryAdded:"追加ページ",
+  summaryDeleted:"削除ページ",
+  summaryVisual:"見た目の変更量",
+  modeLabel:"表示方法",
+  modeDiff:"差分",
+  modeSide:"左右",
+  modeOverlay:"重ねる",
+  modeSlider:"スライダー",
+  modeBlink:"点滅",
+  saveDiffPng:"差分PNG",
+  exportCsv:"レポートCSV",
+  pages:"ページ",
+  changedOnly:"変更のみ",
+  prev:"前へ",
+  next:"次へ",
+  selectPage:"ページを選択してください。",
+  sensitivity:"差分感度",
+  regionSize:"小さな差分を無視",
+  quality:"表示品質",
+  resetSettings:"比較設定を初期値へ",
+  resetSettingsHint:"差分感度28・小さな差分0.03%・表示品質を標準に戻します。",
+  noChangedPages:"変更のあるページはありません。",
+  helpSettings:"「比較設定を初期値へ」で感度、無視する差分の大きさ、画質を元に戻せます。",
+  helpFilter:"「差分PNG」は表示中のページを保存します。追加・削除ページは対象外です。CSVは全ページ分で、詳細な差分率と補正量は現在の設定で計算した分だけ記録します。",
+  qualityStandard:"標準",
+  qualityHigh:"高精細",
+  pageAnalysis:"このページの分析",
+  metricVisual:"視覚差分",
+  metricText:"テキスト類似度",
+  metricShift:"位置ずれ補正",
+  textDiff:"テキスト差分を見る",
+  matchingTitle:"ページの照合",
+  matchingText:"見た目と文章をもとに、ページを自動で組み合わせます。",
+  matchingNote:"似たページが続くときは、変更前後のページ番号も確認してください。",
+  helpTitle:"使い方と注意事項",
+  helpHowTitle:"使い方",
+  help1:"変更前と変更後のPDFを選ぶと、比較が始まります。",
+  help2:"「変更のみ」で、内容が変わったページや追加・削除されたページに絞れます。",
+  help3:"ページを選び、「左右」で見比べたり、＋で拡大したりできます。",
+  help4:"薄い線や小さな違いを拾うには、「差分感度」の値を下げてください。",
+  helpPrivacy:"PDFや比較結果はサーバーに送信しません。",
+  helpDiffTitle:"差分の見方",
+  helpDiff:"ページの小さなずれは自動で補正します。テキスト差分では、削除した文字に取り消し線、追加した文字に下線が付きます。",
+  helpLimitsTitle:"注意事項",
+  limit1:"スキャンした画像は見た目だけを比べます。文字認識（OCR）は行いません。",
+  limit2:"大きなPDFで動作が重いときは、画質を「標準」にしてください。",
+  limit3:"電子署名の検証や、フォーム・注釈の内部データの比較はできません。",
+  helpResponsive:"パスワード入力をキャンセルしたときは、同じPDFを選び直してください。",
+  resetTitle:"比較をやり直しますか？",
+  resetText:"選択したPDFと解析結果をこの画面から消去します。元のPDFファイルは変更されません。",
+  cancel:"キャンセル",
+  passwordTitle:"PDFのパスワード",
+  passwordPlaceholder:"パスワード",
+  openPdf:"開く",
+  passwordText:"このPDFはパスワードで保護されています。",
+  wrongPassword:"パスワードが正しくありません。",
+  loadingEngine:"PDFエンジンを準備しています…",
+  reading:"PDFを読み込んでいます…",
+  analyzing:"ページを解析しています…",
+  matching:"ページの対応を探しています…",
+  done:"比較の準備ができました。ページを選ぶと詳細差分を計算します。",
+  invalidPdf:"PDFファイルを選択してください。",
+  tooLarge:"ファイルが大きいため、端末によっては処理できない場合があります。",
+  openFailed:"PDFを開けませんでした。",
+  cancelled:"処理をキャンセルしました。",
+  page:"ページ",
+  added:"追加",
+  deleted:"削除",
+  changed:"変更あり",
+  unchanged:"ほぼ同じ",
+  comparing:"詳細差分を計算中…",
+  noText:"抽出できるテキストがありません。",
+  noTextChange:"抽出テキストに大きな差はありません。",
+  region:"差分",
+  regionCount:"{n}か所の変更領域",
+  saved:"保存しました。",
+  csvSaved:"CSVレポートを保存しました。",
+  noDiffPng:"差分表示を準備してから保存してください。",
+  zoomHint:"拡大して細部を確認できます",
+  zoomIn:"拡大",
+  zoomOut:"縮小",
+  zoomReset:"100%に戻す",
+  zoomFit:"画面に合わせる",
+  engineFailed:"埋め込みPDFエンジンの初期化に失敗しました。ビルド済みHTMLを使用してください。",
+  chooseBefore:"変更前のPDFを選んでください。",
+  chooseAfter:"変更後のPDFを選んでください。",
+  switchLanguage:"Switch to English",
+  close:"閉じる",
+  zoomControls:"表示倍率",
+  sliderAria:"変更前と変更後の境界",
+  saveTitle:"保存",
+  buildInfo:"アプリ情報",
+  appVersion:"バージョン",
+  appLicense:"ライセンス",
+  builtAt:"生成日時",
+  licenseTextTitle:"ライセンス全文",
+  thirdPartyTitle:"使用ライブラリ・ライセンス"
 },
 en:{
-brandMeta:"Compare PDF changes entirely on your device",helpAria:"How to use and notes",introTitle:"Find exactly what changed between two PDFs.",introText:"Pages are matched even when pages are inserted or removed. Review visual and text differences without uploading either file.",localOnly:"Fully local processing",footerNote:"PDF comparison stays in the browser",uploadHeading:"PDFs to compare",before:"Before",after:"After",choosePdf:"Choose PDF",dropHint:"Tap / drop",swapAria:"Swap before and after",ready:"Choose two PDF files.",reset:"Reset",summaryPairs:"Matched pages",summaryChanged:"Changed",summaryAdded:"Added pages",summaryDeleted:"Removed pages",summaryVisual:"Visual change",modeDiff:"Diff",modeSide:"Side by side",modeOverlay:"Overlay",modeSlider:"Slider",modeBlink:"Blink",saveDiffPng:"Diff PNG",exportCsv:"CSV report",pages:"Pages",changedOnly:"Changed only",prev:"Previous",next:"Next",selectPage:"Select a page.",sensitivity:"Difference threshold",regionSize:"Ignore tiny regions",quality:"Render quality",resetSettings:"Reset comparison settings",resetSettingsHint:"Restore threshold 28, tiny regions 0.03%, and Standard quality.",noChangedPages:"No changed pages.",helpSettings:"Reset comparison settings restores threshold 28, tiny regions 0.03%, and Standard quality. It keeps the PDFs, selected page, Changed only filter, view mode, and zoom.",helpFilter:"When Changed only has no matching pages, the viewer is empty and PNG saving is disabled. CSV always includes all pages. Page and zoom shortcuts stay inactive in dialogs and while editing text.",qualityStandard:"Standard",qualityHigh:"High",pageAnalysis:"Page analysis",metricVisual:"Visual difference",metricText:"Text similarity",metricShift:"Auto alignment",textDiff:"Show text differences",privacyTitle:"Your PDFs stay on this device",privacyText:"<strong>Your PDFs are never uploaded.</strong><br>PDF.js is embedded in the HTML; parsing, rendering, and comparison all run in this browser.",matchingNote:"Pages are matched using both appearance and extracted text instead of assuming page numbers are unchanged.",helpTitle:"How to use & notes",helpHowTitle:"How to use",help1:"Choose the before and after PDF files.",help2:"Pages are automatically aligned using appearance and extracted text, including inserted and deleted pages.",help3:"Switch among Diff, Side by side, Overlay, Slider, and Blink views.",help4:"Lower the difference threshold to detect subtler changes.",helpLifecycle:"Replacing a PDF or resetting cancels work in progress. Changing comparison settings recalculates detailed differences. If both PDFs require passwords, enter them one at a time. Switching language keeps the comparison results and updates the current status message.",helpPrivacyTitle:"Privacy",helpPrivacy:"PDFs and comparison results are never sent to a server. Runtime networking is disabled by CSP.",helpDiffTitle:"Understanding the diff",helpDiff:"A few pixels of translation are automatically corrected before pixel differences are calculated. Text diff is available only when the PDF contains extractable text.",helpLimitsTitle:"Limitations",limit1:"OCR is not included. Scanned PDFs can still be visually compared, but image-only text is excluded from text diff.",limit2:"Very large PDFs and high-quality rendering use significant device memory.",limit3:"This is not a forensic checker for signatures, forms, annotations, or other internal PDF objects.",limit4: "Use an up-to-date browser.",helpResponsive: "After cancelling a password prompt, choose the same PDF again to retry.",helpBuildTitle:"Build info",resetTitle:"Reset this comparison?",resetText:"This clears selected PDFs and analysis from the page. Original files are not modified.",cancel:"Cancel",passwordTitle:"PDF password",passwordPlaceholder:"Password",openPdf:"Open",passwordText:"This PDF is password protected.",wrongPassword:"The password is incorrect.",loadingEngine:"Preparing the PDF engine…",reading:"Reading PDFs…",analyzing:"Analyzing pages…",matching:"Matching pages…",done:"Comparison is ready. Detailed differences are calculated when you open a page.",invalidPdf:"Choose a PDF file.",tooLarge:"This file is large and may exceed the memory available on this device.",openFailed:"Could not open the PDF.",cancelled:"Operation cancelled.",page:"Page",added:"Added",deleted:"Removed",changed:"Changed",unchanged:"Nearly identical",comparing:"Calculating detailed differences…",noText:"No extractable text is available.",noTextChange:"No substantial extracted-text change was found.",region:"Change",regionCount:"{n} change regions",saved:"Saved.",csvSaved:"CSV report saved.",noDiffPng:"Open Diff view before saving the PNG.",zoomHint:"Zoom in to inspect fine details",zoomIn:"Zoom in",zoomOut:"Zoom out",zoomReset:"Reset to 100%",zoomFit:"Fit to view",helpZoom:"Use − / + to zoom from 50% to 400%. Choose Fit to view to return to the default fitted size.",engineFailed:"The embedded PDF engine could not be initialized. Use a built standalone HTML file."
+  brandMeta:"Automatic page matching",
+  helpAria:"How to use and notes",
+  introText:"Compare text and graphics in two PDFs.",
+  localOnly:"Fully local processing",
+  uploadHeading:"PDFs to compare",
+  before:"Before",
+  after:"After",
+  choosePdf:"Choose PDF",
+  dropHint:"or drop a PDF here",
+  swapAria:"Swap before and after",
+  ready:"Choose two PDF files.",
+  reset:"Reset",
+  summaryPairs:"Matched pages",
+  summaryChanged:"Changed",
+  summaryAdded:"Added pages",
+  summaryDeleted:"Removed pages",
+  summaryVisual:"Visual change",
+  modeLabel:"View mode",
+  modeDiff:"Diff",
+  modeSide:"Side by side",
+  modeOverlay:"Overlay",
+  modeSlider:"Slider",
+  modeBlink:"Blink",
+  saveDiffPng:"Diff PNG",
+  exportCsv:"CSV report",
+  pages:"Pages",
+  changedOnly:"Changed only",
+  prev:"Previous",
+  next:"Next",
+  selectPage:"Select a page.",
+  sensitivity:"Difference threshold",
+  regionSize:"Ignore tiny regions",
+  quality:"Render quality",
+  resetSettings:"Reset comparison settings",
+  resetSettingsHint:"Restore threshold 28, tiny regions 0.03%, and Standard quality.",
+  noChangedPages:"No changed pages.",
+  helpSettings:"Reset comparison settings restores just the threshold, minimum region size and render quality.",
+  helpFilter:"Diff PNG saves the current page if it has a match. The CSV includes every page. Detailed differences and offsets appear only where calculated with the current settings.",
+  qualityStandard:"Standard",
+  qualityHigh:"High",
+  pageAnalysis:"Page analysis",
+  metricVisual:"Visual difference",
+  metricText:"Text similarity",
+  metricShift:"Auto alignment",
+  textDiff:"Show text differences",
+  matchingTitle:"Page matching",
+  matchingText:"Pages are matched by layout and text.",
+  matchingNote:"If several pages look alike, check the page numbers in each pair.",
+  helpTitle:"How to use & notes",
+  helpHowTitle:"How to use",
+  help1:"Choose the original and revised PDFs to start comparing.",
+  help2:"Select Changed only to see edits, additions and deletions.",
+  help3:"Select a page. Use Side by side to compare the originals or + to zoom in.",
+  help4:"Lower the difference threshold to pick up fainter marks.",
+  helpPrivacy:"Your PDFs and results stay in this browser.",
+  helpDiffTitle:"Understanding the diff",
+  helpDiff:"Small shifts are corrected automatically. In the text comparison, deleted text is crossed out and new text is underlined.",
+  helpLimitsTitle:"Notes",
+  limit1:"Scanned images are compared visually only. There is no OCR.",
+  limit2:"If a large PDF slows down the browser, use Standard quality.",
+  limit3:"The app does not verify signatures or compare internal form and annotation data.",
+  helpResponsive:"If you cancel a password prompt, select the same PDF again to retry.",
+  resetTitle:"Reset this comparison?",
+  resetText:"This clears selected PDFs and analysis from the page. Original files are not modified.",
+  cancel:"Cancel",
+  passwordTitle:"PDF password",
+  passwordPlaceholder:"Password",
+  openPdf:"Open",
+  passwordText:"This PDF is password protected.",
+  wrongPassword:"The password is incorrect.",
+  loadingEngine:"Preparing the PDF engine…",
+  reading:"Reading PDFs…",
+  analyzing:"Analyzing pages…",
+  matching:"Matching pages…",
+  done:"Comparison is ready. Detailed differences are calculated when you open a page.",
+  invalidPdf:"Choose a PDF file.",
+  tooLarge:"This file is large and may exceed the memory available on this device.",
+  openFailed:"Could not open the PDF.",
+  cancelled:"Operation cancelled.",
+  page:"Page",
+  added:"Added",
+  deleted:"Removed",
+  changed:"Changed",
+  unchanged:"Nearly identical",
+  comparing:"Calculating detailed differences…",
+  noText:"No extractable text is available.",
+  noTextChange:"No substantial extracted-text change was found.",
+  region:"Change",
+  regionCount:"{n} change regions",
+  saved:"Saved.",
+  csvSaved:"CSV report saved.",
+  noDiffPng:"Open Diff view before saving the PNG.",
+  zoomHint:"Zoom in to inspect fine details",
+  zoomIn:"Zoom in",
+  zoomOut:"Zoom out",
+  zoomReset:"Reset to 100%",
+  zoomFit:"Fit to view",
+  engineFailed:"The embedded PDF engine could not be initialized. Use a built standalone HTML file.",
+  chooseBefore:"Choose the original PDF.",
+  chooseAfter:"Choose the revised PDF.",
+  switchLanguage:"日本語に切り替える",
+  close:"Close",
+  zoomControls:"Zoom controls",
+  sliderAria:"Compare slider",
+  saveTitle:"Saving results",
+  buildInfo:"About this app",
+  appVersion:"Version",
+  appLicense:"License",
+  builtAt:"Built at",
+  licenseTextTitle:"Full license text",
+  thirdPartyTitle:"Third-party library & license"
 }};
 let lang=(navigator.language||"").toLowerCase().startsWith("ja")?"ja":"en";
 const S={pdfjs:null,pdfWorker:null,workerUrl:null,workerPort:null,assetBase:null,enginePromise:null,oldFile:null,newFile:null,oldDoc:null,newDoc:null,oldPages:[],newPages:[],pairs:[],current:0,mode:"diff",zoom:1,detailed:new Map(),session:0,comparison:null,detailVersion:0,viewRequest:0,detailJobs:new Map(),password:null,blink:null,status:{key:"ready",error:false}};
 const t=(k,v={})=>{let s=(I[lang]&&I[lang][k])||I.ja[k]||k;for(const [a,b] of Object.entries(v))s=s.replaceAll("{"+a+"}",b);return s};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function applyLang(){
+$("brandTitle").textContent=document.title=(lang==="ja"&&app.nameJa)||app.name;
 document.documentElement.lang=lang;$("lang").textContent=lang==="ja"?"EN":"JA";
 document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.dataset.i18n;if(I[lang][k]!=null)e.textContent=I[lang][k]});
-document.querySelectorAll("[data-i18n-html]").forEach(e=>{const k=e.dataset.i18nHtml;if(I[lang][k]!=null)e.innerHTML=I[lang][k]});
 document.querySelectorAll("[data-i18n-aria]").forEach(e=>{const k=e.dataset.i18nAria;if(I[lang][k]!=null)e.setAttribute("aria-label",I[lang][k])});
 document.querySelectorAll("[data-i18n-placeholder]").forEach(e=>{const k=e.dataset.i18nPlaceholder;if(I[lang][k]!=null)e.placeholder=I[lang][k]});
 document.querySelectorAll("[data-i18n-title]").forEach(e=>{e.title=t(e.dataset.i18nTitle)});
@@ -181,7 +457,9 @@ renderStatus();updateFiles();if(S.pairs.length){renderList();selectPair(S.curren
 // comparison results or replaces a newer progress/error message with "done".
 function renderStatus(){
   const {key,error,labelKey,page,total,detail}=S.status;
-  let message=t(key);
+  const empty=key==="ready"&&!S.oldFile&&!S.newFile;
+  $("uploadFoot").hidden=empty;
+  let message=key==="ready"&&!empty?t(S.oldFile?"chooseAfter":"chooseBefore"):t(key);
   if(labelKey)message+=` ${t(labelKey)} ${page}/${total}`;
   if(detail)message+=" "+detail;
   $("status").textContent=message;$("status").classList.toggle("error",error);
@@ -256,7 +534,9 @@ function passwordDialog(scope,name,wrong=false){
 async function loadPdf(file,scope){
   const pdfjs=await initEngine();checkCurrent(scope);
   const data=new Uint8Array(await file.arrayBuffer());checkCurrent(scope);
-  const task=pdfjs.getDocument({data,worker:S.pdfWorker,cMapUrl:S.assetBase+"cmaps/",cMapPacked:true,standardFontDataUrl:S.assetBase+"standard_fonts/",wasmUrl:S.assetBase+"wasm/",iccUrl:S.assetBase+"iccs/",useWorkerFetch:true,useWasm:true,useSystemFonts:true,isEvalSupported:false,enableXfa:false,verbosity:0});
+  // Resolve standard fonts through the embedded PDF.js worker, not a CSS URL
+  // pointing at our virtual, non-network asset base.
+  const task=pdfjs.getDocument({data,worker:S.pdfWorker,cMapUrl:S.assetBase+"cmaps/",cMapPacked:true,standardFontDataUrl:S.assetBase+"standard_fonts/",wasmUrl:S.assetBase+"wasm/",iccUrl:S.assetBase+"iccs/",useWorkerFetch:true,useWasm:true,useSystemFonts:false,isEvalSupported:false,enableXfa:false,verbosity:0});
   scope.loads.add(task);
   task.onPassword=(update,reason)=>{
     // Two encrypted inputs may ask at once. Present one prompt at a time.
@@ -311,7 +591,7 @@ async function compare(){
   if(!S.oldFile||!S.newFile)return;
   invalidateComparison();
   const scope={active:true,id:S.session,oldFile:S.oldFile,newFile:S.newFile,loads:new Set(),renders:new Set(),passwordQueue:Promise.resolve(),cancelled:false};
-  S.comparison=scope;$("reset").hidden=false;
+  S.comparison=scope;
   try{
     status("reading");progress(2);
     const [oldDoc,newDoc]=await Promise.all([loadPdf(scope.oldFile,scope),loadPdf(scope.newFile,scope)]);checkCurrent(scope);
@@ -330,7 +610,17 @@ async function compare(){
     console.error(error);status("openFailed",true,{detail:error.message||""});
   }
 }
-function updateFiles(){for(const side of["old","new"]){const f=S[side+"File"],doc=S[side+"Doc"],drop=$(side+"Drop"),title=$(side+"Title"),sub=$(side+"Sub");drop.classList.toggle("loaded",!!f);title.textContent=f?f.name:t("choosePdf");sub.textContent=f?bytes(f.size)+(doc?` · ${doc.numPages} ${t("pages")}`:""):t("dropHint")}}
+function updateFiles(){
+  const empty=!S.oldFile&&!S.newFile;
+  $("swap").disabled=empty;
+  $("reset").hidden=empty;
+  for(const side of ["old","new"]){
+    const f=S[side+"File"],doc=S[side+"Doc"];
+    $(side+"Drop").classList.toggle("loaded",!!f);
+    $(side+"Title").textContent=f?f.name:t("choosePdf");
+    $(side+"Sub").textContent=f?bytes(f.size)+(doc?" · "+doc.numPages+" "+t("pages"):""):t("dropHint");
+  }
+}
 function summary(){const matched=S.pairs.filter(p=>p.status==="matched"),changed=matched.filter(p=>p.changed).length,added=S.pairs.filter(p=>p.status==="added").length,deleted=S.pairs.filter(p=>p.status==="deleted").length,overall=matched.length?matched.reduce((x,p)=>x+p.quickDiff,0)/matched.length:0;$("pairs").textContent=matched.length;$("changed").textContent=changed;$("added").textContent=added;$("deleted").textContent=deleted;$("overall").textContent=(overall*100).toFixed(1)+"%"}
 function label(p){return p.status==="added"?`${t("added")} · ${t("page")} ${p.newIndex}`:p.status==="deleted"?`${t("deleted")} · ${t("page")} ${p.oldIndex}`:`${t("page")} ${p.oldIndex} → ${p.newIndex}`}
 function pstatus(p){return p.status==="added"?t("added"):p.status==="deleted"?t("deleted"):p.changed?t("changed"):t("unchanged")}
@@ -566,7 +856,7 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
 
         const range=document.createElement("input");
         range.type="range"; range.min="0"; range.max="100"; range.value="50";
-        range.setAttribute("aria-label","Compare slider");
+        range.setAttribute("aria-label",t("sliderAria"));
         range.style.cssText="position:absolute;z-index:9;left:4%;bottom:10px;width:92%;accent-color:#16624f";
         range.addEventListener("input",()=>{
           clip.style.width=range.value+"%";
@@ -735,7 +1025,6 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
       $("oldInput").value=""; $("newInput").value="";
       $("results").classList.remove("show");
       $("mobileNav").hidden=true;
-      $("reset").hidden=true;
       $("pageList").innerHTML="";
       $("stage").innerHTML="";
       progress(null);
@@ -771,17 +1060,13 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
         drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("drag")});
       }
       drop.addEventListener("drop",e=>acceptFile(side,e.dataTransfer.files[0]));
-      drop.addEventListener("keydown",e=>{
-        if((e.key==="Enter"||e.key===" ") && e.target===drop){
-          e.preventDefault(); input.click();
-        }
-      });
     }
 
     $("swap").addEventListener("click",async()=>{
       [S.oldFile,S.newFile]=[S.newFile,S.oldFile];
       updateFiles();
       if(S.oldFile && S.newFile) await compare();
+      else renderStatus();
     });
     $("reset").addEventListener("click",()=>$("resetDialog").showModal());
     $("confirmReset").addEventListener("click",resetAll);
@@ -804,7 +1089,10 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
 
     document.querySelectorAll(".mode").forEach(button=>{
       button.addEventListener("click",()=>{
-        document.querySelectorAll(".mode").forEach(x=>x.classList.toggle("active",x===button));
+        document.querySelectorAll(".mode").forEach(x=>{
+          x.classList.toggle("active",x===button);
+          x.setAttribute("aria-pressed",String(x===button));
+        });
         S.mode=button.dataset.mode;
         const detail=currentDetail();
         if(detail) renderVisual(detail);
@@ -907,7 +1195,15 @@ function cssCanvas(c,d){c.style.width=d.w+"px";c.style.height=d.h+"px"}
       if(e.key==="0"){e.preventDefault();setZoom(1)}
     });
 
-    $("buildInfo").textContent=`${app.name} v${app.version} / ${(manifest.dependencies||[]).map(d=>d.package+"@"+d.version).join(", ")||"embedded"} / ${manifest.generatedAtUtc?new Date(manifest.generatedAtUtc).toLocaleString():"-"}`;
+    const buildTime=new Date(manifest.generatedAtUtc);
+    $("buildVersion").textContent=$("footerVersion").textContent="v"+app.version;
+    $("builtAt").textContent=Number.isFinite(buildTime.getTime())?buildTime.toISOString().slice(0,16).replace("T"," ")+" UTC":"—";
+    $("appLicenseText").textContent=manifest.app?.licenseText||"";
+    const pdfjs=manifest.dependencies?.find(d=>d.id==="pdfjs");
+    if(pdfjs){
+      $("pdfjsVersion").textContent="PDF.js ("+pdfjs.package+" "+pdfjs.version+") · "+pdfjs.license;
+      $("pdfjsLicenseText").textContent=pdfjs.notices.map(n=>n.path+"\n\n"+n.text.trim()).join("\n\n");
+    }
     applyLang();
     updateFiles();
     updateZoomUi();

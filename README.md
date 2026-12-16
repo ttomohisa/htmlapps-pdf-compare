@@ -34,7 +34,7 @@ GitHub Pages delivers the initial HTML. After it loads, PDF parsing, page analys
 - **50–400% viewer zoom** plus Fit to view
 - Zoom with `Ctrl` / `⌘` + mouse wheel
 - Open password-protected PDFs
-- Export the current visual diff as PNG
+- Export the current matched pair’s visual diff as PNG
 - Export a document-wide comparison report as CSV
 - Japanese and English UI in the same HTML
 - Responsive desktop and mobile layout
@@ -70,8 +70,12 @@ Python, Node.js, and a local web server are not required. The builder uses Windo
 4. Select a page from the page list.
 5. Switch among **Diff, Side by side, Overlay, Slider, and Blink** views.
 6. Adjust the difference threshold, tiny-region suppression, or render quality when needed.
-7. Zoom in for fine details and use a change-region button to jump to a detected area.
-8. Export a Diff PNG or CSV report when useful.
+7. Open **Show text differences**. Deleted text is crossed out and new text is underlined.
+8. **Diff PNG** saves the current page if both versions are present. **CSV report** includes every page, even with **Changed only** on. Detailed differences and offsets are only populated where calculated at the current settings.
+
+After choosing one PDF, use the center arrows to swap sides or **Reset** to clear it. On phones, tap **Before** or **After** to pick a file.
+
+Open **?** and expand **About this app** at the end of Help to check the version, UTC build time and licenses. The desktop footer also shows the version, MIT License and a GitHub link.
 
 ### Comparison views
 
@@ -211,7 +215,8 @@ For use with the network completely disconnected, open the generated `dist/index
 - Two PDFs with the same rendered appearance but different internal structure will generally be treated as visually identical.
 - PDFs containing unusual image formats or font configurations may render differently from another PDF viewer.
 - Large, image-heavy documents and High-quality rendering can consume substantial device memory.
-- Text diff works only when PDF.js can extract text from the document.
+- The inline text diff compares up to the first 900 extracted tokens per side on each page. For long pages, check the visual diff as well.
+- PDF.js uses bundled standard fonts. With non-embedded fonts, typefaces and visual difference percentages may vary between viewers.
 - The standard HTML also uses `DecompressionStream` to unpack the compressed embedded assets; current Chrome, Edge, Firefox, and Safari are recommended.
 
 ## Dependencies
@@ -228,8 +233,6 @@ Bug reports and feature proposals are welcome through GitHub Issues. See [CONTRI
 
 ## License
 
-Copyright © 2026 ttomohisa
+Copyright © 2026 Tomohisa Takagi
 
 Licensed under the [MIT License](LICENSE).
-
-PNG and CSV exports stay available on narrow screens. Long filenames stay within their controls. In short windows, scroll inside dialogs while the background page stays still.

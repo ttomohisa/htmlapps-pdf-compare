@@ -31,3 +31,21 @@ test('generated standalone and self-extract match the tracked runtime',()=>{
  assert.deepEqual(bundle(html),bundle(tracked));
  assert.equal(gunzipSync(Buffer.from(data(wrapper,'self-extract-payload'),'base64')).toString('utf8').replace(/\r\n/g,'\n'),html);
 });
+
+test('Help shows the app license and the PDF.js notices from the pinned package',()=>{
+ const expected=JSON.parse(read('dependencies.json')).dependencies.find(d=>d.id==='pdfjs');
+ const files=['LICENSE','cmaps/LICENSE','iccs/LICENSE','standard_fonts/LICENSE_FOXIT',
+  'standard_fonts/LICENSE_LIBERATION','wasm/LICENSE_JBIG2','wasm/LICENSE_OPENJPEG',
+  'wasm/LICENSE_PDFJS_JBIG2','wasm/LICENSE_PDFJS_OPENJPEG','wasm/LICENSE_PDFJS_QCMS','wasm/LICENSE_QCMS'];
+ for(const name of ['pdf-compare.html','dist/index.html']){
+  const manifest=JSON.parse(data(read(name),'build-manifest'));
+  assert.equal(manifest.app.licenseText.replace(/\r\n/g,'\n'),read('LICENSE'));
+  const pdfjs=manifest.dependencies.find(d=>d.id==='pdfjs');
+  assert.equal(pdfjs.version,expected.version);
+  assert.deepEqual(pdfjs.notices.map(n=>n.path).sort(),files);
+  for(const notice of pdfjs.notices){
+   const sourcePath='.cache/'+expected.package+'-'+expected.version+'/extracted/package/'+notice.path;
+   assert.equal(notice.text.replace(/\r\n/g,'\n'),read(sourcePath),name+': '+notice.path);
+  }
+ }
+});
