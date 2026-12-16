@@ -1,10 +1,21 @@
-## 1.0.3 - 2026-10-10
+# Changelog
+
+## 1.1.0
+
+- Move the version from the header to Help and the desktop footer. Include the build time and licenses offline.
+- Simplify the bilingual file selectors, show which PDF is missing, and allow a reset with only one file.
+- Keep the toolbar clear of short screens. Restore visible text changes using strikethrough and underline.
+- Use bundled standard fonts instead of sending virtual PDF.js paths to the browser’s CSS font loader.
+- Fall back to reading the PDF text stream directly, and distinguish a failed extraction from a page with no text.
+- Center each detected area when browsing differences. Drag the vertical divider on the page in Slider view.
+- Offer a quick CSV report and a cancellable full calculation. Leave unavailable details blank and record their status.
+- On a main-branch version bump, verify the build inputs, then publish the GitHub tag and Release with both HTML variants, a ZIP, and SHA-256 checksums.
 
 ## 1.0.4 - 2026-10-27
 
 - Keep the header version visible on narrow smartphones without overlapping the app name or language/Help controls. Restore the Help dot and use the shared shield for the local-processing badge.
 
-## Unreleased
+## 1.0.3 - 2026-10-10
 
 - Standardize the English local-processing badge without changing PDF comparison or existing Help layout.
 
@@ -27,10 +38,6 @@
 ## 1.0.0
 
 - Fixed the build placeholder verifier to avoid false positives from internal PDF.js worker identifiers.
-
-# Changelog
-
-## Unreleased
 
 - Add bilingual Reset comparison settings, keeping loaded PDFs and view choices while restoring threshold 28, tiny-region suppression 0.03%, and Standard quality.
 - Clear empty Changed-only selections and disable current PNG export; cancel stale detailed rendering and late PNG callbacks.

@@ -201,6 +201,12 @@ foreach ($dependency in $dependencies) {
   $ids[$id] = $true
 
   $package = Get-NpmPackage ([string]$dependency.package) ([string]$dependency.version)
+  # Collect notices next to the libraries, fonts and WASM we ship. These are
+  # plain text in the manifest, not executable entries in the PDF.js bundle.
+  $notices = @([ordered]@{
+    path = "LICENSE"
+    text = [IO.File]::ReadAllText((Join-Path $package.Root "LICENSE"), [Text.Encoding]::UTF8)
+  })
   $excludedAssets = @{}
   if ($dependency.PSObject.Properties.Name -contains "excludeAssets") {
     foreach ($configuredExclude in @($dependency.excludeAssets)) {
@@ -261,6 +267,13 @@ foreach ($dependency in $dependencies) {
         continue
       }
 
+      foreach ($notice in (Get-ChildItem -LiteralPath $directoryPath -File -Filter "LICENSE*" | Sort-Object Name)) {
+        $notices += [ordered]@{
+          path = "$directoryName/$($notice.Name)"
+          text = [IO.File]::ReadAllText($notice.FullName, [Text.Encoding]::UTF8)
+        }
+      }
+
       $rootFull = [System.IO.Path]::GetFullPath($package.Root).TrimEnd([char[]]@([char]92, [char]47))
       Get-ChildItem -Path $directoryPath -File -Recurse |
         Where-Object { $_.Extension -notin @(".map", ".md", ".txt") -and $_.Name -notmatch "^LICENSE" } |
@@ -315,6 +328,7 @@ foreach ($dependency in $dependencies) {
     package = [string]$dependency.package
     version = [string]$dependency.version
     license = $license
+    notices = $notices
     homepage = $homepage
     tarballSha256 = $package.ArchiveSha256
     assets = $manifestAssets
@@ -329,6 +343,7 @@ $manifest = [ordered]@{
     name = [string]$appConfig.name
     slug = [string]$appConfig.slug
     version = [string]$appConfig.version
+    licenseText = [IO.File]::ReadAllText((Join-Path $Root "LICENSE"), [Text.Encoding]::UTF8)
   }
   dependencies = $manifestDependencies
 }

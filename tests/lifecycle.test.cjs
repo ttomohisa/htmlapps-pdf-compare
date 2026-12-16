@@ -6,7 +6,7 @@ const path=require('node:path');
 const sourcePath=process.env.PDF_COMPARE_HTML || path.join(__dirname,'../src/index.template.html');
 const html=fs.readFileSync(sourcePath,'utf8');
 const source=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
-const exposed=source.replace(/\}\)\(\);\s*$/,'globalThis.probe={S,loadPdf,compare,resetAll,acceptFile,detailed,selectPair,currentDetail,renderPage,analyze,navigate,saveDiffPng,exportCsv,visible,detailSettings};})();');
+const exposed=source.replace(/\}\)\(\);\s*$/,'globalThis.probe={S,loadPdf,compare,resetAll,acceptFile,detailed,selectPair,currentDetail,renderPage,analyze,navigate,saveDiffPng,exportCsv,visible,detailSettings,readPageText,match,exportFullCsv};})();');
 function deferred(){let resolve,reject;let promise=new Promise((a,b)=>{resolve=a;reject=b});return {promise,resolve,reject};}
 async function flush(n=12){for(let i=0;i<n;i++)await new Promise(r=>setImmediate(r));}
 function harness(language='en'){
@@ -107,7 +107,7 @@ test('min-region change invalidates pending detail before debounce',async()=>{
  const {h}=await readyAdded(),gate=deferred(),slow=page(gate);h.S.newDoc.getPage=async()=>slow;const pending=h.selectPair(0);await flush();h.$('minRegion').value='20';await h.$('minRegion').fire('input');gate.resolve();await pending;assert.equal(h.S.detailed.size,0);assert.equal(slow.cancelCalls,1);
 });
 test('CSV and current detail use only the exact active settings key',async()=>{
- const {h}=await readyAdded();const old={diffPercent:.91,shift:{dx:99,dy:99}},current={diffPercent:.12,shift:{dx:1,dy:2}};h.S.detailed.set('0:standard:24:8',old);h.$('quality').value='high';h.S.detailed.set('0:high:24:8',current);assert.equal(h.currentDetail(),current);h.exportCsv();const csv=await h.downloads[0].text();assert.match(csv,/"12.000","1","2"/);assert.doesNotMatch(csv,/91.000/);
+ const {h}=await readyAdded();h.S.pairs[0].status='matched';h.S.detailMetrics.clear();const old={diffPercent:.91,shift:{dx:99,dy:99}},current={diffPercent:.12,shift:{dx:1,dy:2}};h.S.detailed.set('0:standard:24:8',old);h.$('quality').value='high';h.S.detailed.set('0:high:24:8',current);assert.equal(h.currentDetail(),current);h.exportCsv();const csv=await h.downloads[0].text();assert.match(csv,/"12.000","1","2"/);assert.doesNotMatch(csv,/91.000/);
 });
 test('PNG callback cannot export after settings, reset, navigation, or replacement',async()=>{
  for(const change of ['quality','reset','navigation','replacement']){
@@ -138,7 +138,7 @@ test('a settings value changed before its input event cannot show a stale cancel
 function defaults(h){h.$('threshold').value='28';h.$('minRegion').value='3';h.$('quality').value='standard';}
 function settingsAreDefault(h){assert.deepEqual(JSON.parse(JSON.stringify(h.detailSettings())),{threshold:28,minRegion:3,quality:'standard'});assert.equal(h.$('thresholdValue').textContent,'28');assert.equal(h.$('regionValue').textContent,'0.03%');}
 function assertEmptyView(h){
- assert.deepEqual([...h.visible()],[]);assert.equal(h.S.current,-1);assert.equal(h.currentDetail(),null);assert.equal(h.S.detailed.size,0);assert.equal(h.$('stage').querySelectorAll('canvas').length,0);assert.equal(h.$('stage').hidden,true);assert.equal(h.$('empty').hidden,false);assert.match(h.$('empty').textContent,/No changed pages|変更のあるページはありません/);assert.equal(h.$('viewerMeta').textContent,'');assert.equal(h.$('mobilePage').textContent,'0 / 0');assert.equal(h.$('savePng').disabled,true);
+ assert.deepEqual([...h.visible()],[]);assert.equal(h.S.current,-1);assert.equal(h.currentDetail(),null);assert.equal(h.S.detailed.size,0);assert.equal(h.$('stage').querySelectorAll('canvas').length,0);assert.equal(h.$('stage').hidden,true);assert.equal(h.$('empty').hidden,false);assert.match(h.$('empty').textContent,/No changed or unverified pages|変更や未確認のページはありません/);assert.equal(h.$('viewerMeta').textContent,'');assert.equal(h.$('mobilePage').textContent,'0 / 0');assert.equal(h.$('savePng').disabled,true);
  for(const id of ['prev','next','mobilePrev','mobileNext'])assert.equal(h.$(id).disabled,true);
  for(const id of ['metricVisual','metricText','metricShift','shiftValue'])assert.equal(h.$(id).textContent,'-');
  assert.equal(h.$('regions').children.length,0);assert.equal(h.$('textDiff').innerHTML,'');
@@ -257,4 +257,52 @@ test('cancellation status retranslates without reviving disposed loads',async()=
 test('language switches after reset cannot restore status from an obsolete comparison',async()=>{
  const h=harness(),a=deferred(),b=deferred();h.S.oldFile=file('a.pdf');h.S.newFile=file('b.pdf');engine(h,[a,b]);const pending=h.compare();await flush();await h.resetAll();await h.$('lang').fire('click');assert.equal(h.$('status').textContent,'2つのPDFを選択してください。');a.reject(Error('obsolete failure'));b.resolve(doc('late'));await pending;
  await h.$('lang').fire('click');assert.equal(h.$('status').textContent,'Choose two PDF files.');assert.equal(h.$('status').classList.contains('error'),false);assert.equal(h.S.pairs.length,0);assert.equal(h.errors.length,0);
+});
+
+
+test('text extraction retries through the stream reader and distinguishes empty from unavailable',async()=>{
+ const h=harness();
+ const make=chunks=>new ReadableStream({start(c){for(const chunk of chunks)c.enqueue({items:chunk.map(str=>({str}))});c.close()}});
+ const bad=async()=>{throw Error('ReadableStream async iteration unavailable')};
+ const extracted=await h.readPageText({getTextContent:bad,streamTextContent:()=>make([['価格'],['750','円']])});
+ assert.equal(extracted.text,'価格 750 円');assert.equal(extracted.textState,'ok');
+ const empty=await h.readPageText({getTextContent:async()=>({items:[{str:'  '}]}),streamTextContent:()=>{throw Error('Do not reread a successful extraction')}});
+ assert.equal(empty.textState,'empty');
+ const failure=await h.readPageText({getTextContent:bad,streamTextContent:()=>{throw Error('read failed')}});
+ assert.equal(failure.textState,'failed');
+ assert.equal(failure.text,'');
+});
+
+test('failed text comparison stays unknown while scans are labeled visual-only',()=>{
+ const h=harness();
+ const make=(text,textState)=>({text,textState,shingles:new Set(text?[text]:[]),signature:new Uint8Array([255]),aspect:1});
+ const one=(a,b)=>h.match([a],[b])[0];
+ for(const [x,y] of [[make('','failed'),make('','empty')],[make('価格','ok'),make('','failed')]]){
+  const pair=one(x,y);assert.equal(pair.textStatus,'unavailable');assert.equal(pair.textSimilarity,null);
+  assert.equal(pair.changed,null,'Never imply unchanged when text extraction failed');
+ }
+ const scan=one(make('','empty'),make('','empty'));
+ assert.equal(scan.textStatus,'no_text');assert.equal(scan.changed,false);assert.equal(scan.textSimilarity,null);
+ const short=one(make('600','ok'),make('750','ok'));assert.equal(short.changed,true);assert.equal(short.textStatus,'compared');
+});
+
+test('full CSV reports matched details even on pages not in the viewer filter',async()=>{
+ const {h}=await setup([doc('a'),doc('b')]);h.S.pairs=[{status:'matched',oldIndex:1,newIndex:1,textStatus:'unavailable',textSimilarity:null,quickDiff:0,changed:null},{status:'matched',oldIndex:2,newIndex:2,textStatus:'no_text',textSimilarity:null,quickDiff:0,changed:false},{status:'added',newIndex:3,textStatus:'not_applicable',textSimilarity:null,quickDiff:1,changed:true}];
+ h.$('changedOnly').checked=true;h.$('csvDialog').showModal();
+ await h.exportFullCsv();
+ const csv=(await h.downloads.at(-1).text()).split(/\r?\n/).slice(1).map(r=>r.split('","'));
+ assert.equal(csv.length,3);
+ assert.deepEqual(csv.map(r=>r[7]),['0.000','0.000','']);
+ assert.deepEqual(csv.map(r=>r[6]),['','','']);
+ assert.equal(csv[0][4],'');
+ assert.equal(h.S.detailed.size<=2,true,'Full CSV may not retain canvases per page');
+});
+
+test('cancelling or changing settings during the full CSV saves no incomplete download',async()=>{
+ for(const cancel of [h=>h.$('csvCancel').fire('click'),h=>{h.$('threshold').value='42';return h.$('threshold').fire('input')},h=>h.resetAll()]){
+ const {h}=await setup([doc('a'),doc('b')]);h.S.detailed.clear();h.S.detailMetrics?.clear();h.S.pairs=[{status:'matched',oldIndex:1,newIndex:1,textStatus:'compared',textSimilarity:1,quickDiff:0,changed:false}];
+ const gate=deferred(),slow=page(gate);h.S.oldDoc.getPage=async()=>slow;h.$('csvDialog').showModal();
+ const pending=h.exportFullCsv();await flush();await cancel(h);gate.resolve();await pending;
+ assert.equal(h.downloads.length,0);assert.equal(slow.cancelCalls,1);
+ }
 });

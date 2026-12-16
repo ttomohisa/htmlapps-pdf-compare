@@ -38,7 +38,7 @@ jobs:
     - name: Build and verify standalone HTML
       shell: pwsh
       run: ./scripts/check-repository.ps1
-    - name: Verify mobile label in Chromium
+    - name: Verify responsive shell and comparison in Chromium
       shell: pwsh
       run: |
         $testTools = Join-Path $env:RUNNER_TEMP "mobile-label-tests"
@@ -49,7 +49,9 @@ jobs:
         if ($LASTEXITCODE -ne 0) { throw "Chromium installation failed." }
         New-Item -ItemType Directory -Force -Path test-results/mobile-label | Out-Null
         node scripts/mobile-label.browser.cjs 2>&1 | Tee-Object -FilePath test-results/mobile-label/results.log
-        if ($LASTEXITCODE -ne 0) { throw "Mobile label browser regression failed." }
+        if ($LASTEXITCODE -ne 0) { throw "Responsive shell regression failed." }
+        node scripts/compare-workflow.browser.cjs 2>&1 | Tee-Object -FilePath test-results/mobile-label/compare-workflow.log
+        if ($LASTEXITCODE -ne 0) { throw "Comparison workflow browser regression failed." }
     - name: Upload mobile label browser evidence
       if: always()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
