@@ -119,7 +119,58 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
   .control+.control{padding-top:5px}.control{padding-bottom:5px}
   .metric{padding-inline:6px}
 }
-</style>
+
+    /* Browser Kitty header controls. Keep the touch targets on both layouts. */
+    [data-bk-actions] {
+      --bk-control-color: #666963;
+      --bk-control-hover: #20211f;
+      justify-content: flex-end;
+      align-items: center;
+      column-gap: 16px;
+    }
+    [data-bk-actions] > button[data-bk-action] {
+      box-sizing: border-box;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      box-shadow: none;
+      color: var(--bk-control-color);
+      font: 750 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: normal;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [data-bk-actions] > [data-bk-action="help"] svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+    [data-bk-actions] > button[data-bk-action]:hover {
+      color: var(--bk-control-hover);
+      background: transparent;
+      box-shadow: none;
+    }
+    [data-bk-actions] > button[data-bk-action]:active { transform: none; opacity: .65; }
+    [data-bk-actions] > button[data-bk-action]:focus:not(:focus-visible) { outline: none; }
+    [data-bk-actions] > button[data-bk-action]:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
+    @media (max-width: 680px), (pointer: coarse) {
+      [data-bk-actions] { column-gap: 8px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -129,9 +180,9 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
       <div class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#16624f"/><rect x="11" y="9" width="26" height="31" rx="3" fill="none" stroke="#fff" stroke-width="3"/><rect x="27" y="14" width="26" height="31" rx="3" fill="#16624f" stroke="#fff" stroke-width="3"/><text x="31" y="32" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700">PDF</text><path d="M14 54h36M14 54l6-5M14 54l6 5M50 54l-6-5M50 54l-6 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div><h1 class="brand-name"><span class="brand-title" id="brandTitle">PDF Compare</span></h1><p class="brand-meta" data-i18n="brandMeta">ページの自動照合</p></div>
     </div>
-    <div class="header-actions">
-      <button class="header-button" id="lang" type="button" data-i18n-aria="switchLanguage" aria-label="Switch to English">EN</button>
-      <button class="header-button" id="help" type="button" data-i18n-aria="helpAria" aria-label="使い方と注意事項"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 0 1 4.55.8c0 1.8-2.35 2-2.35 4"/><path d="M12 17h.01"/></svg></button>
+    <div class="header-actions" data-bk-actions>
+      <button class="header-button" id="lang" type="button" data-i18n-aria="switchLanguage" aria-label="英語に切り替え" title="英語に切り替え" data-bk-action="language" data-i18n-title="switchLanguage">EN</button>
+      <button class="header-button" id="help" type="button" data-i18n-aria="helpAria" aria-label="使い方と注意事項" title="使い方と注意事項" data-bk-action="help" aria-haspopup="dialog" aria-controls="helpDialog" data-i18n-title="helpAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg></button>
     </div>
   </div>
 </header>
@@ -218,7 +269,7 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
 <nav class="mobile-nav" id="mobileNav" hidden><button class="icon-button" id="mobilePrev" type="button" data-i18n-aria="prev" aria-label="前へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><div class="mobile-page" id="mobilePage">-</div><button class="icon-button" id="mobileNext" type="button" data-i18n-aria="next" aria-label="次へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" data-close="helpDialog" type="button" data-i18n-aria="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dialog-body">
+<dialog id="helpDialog" aria-labelledby="helpTitle" data-bk-panel="help"><div class="dialog-head"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" data-close="helpDialog" type="button" data-i18n-aria="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dialog-body">
   <h3 data-i18n="helpHowTitle">使い方</h3>
   <ol>
     <li data-i18n="help1">変更前と変更後のPDFを選ぶと、比較が始まります。</li>
@@ -414,7 +465,7 @@ ja:{
   engineFailed:"埋め込みPDFエンジンの初期化に失敗しました。ビルド済みHTMLを使用してください。",
   chooseBefore:"変更前のPDFを選んでください。",
   chooseAfter:"変更後のPDFを選んでください。",
-  switchLanguage:"Switch to English",
+  switchLanguage:"英語に切り替え",
   close:"閉じる",
   zoomControls:"表示倍率",
   sliderAria:"変更前と変更後の境界",
@@ -448,7 +499,7 @@ en:{
   csvStopped:"Detailed calculation cancelled.",
   csvPartial:"CSV saved. Details were unavailable for {count} page pairs.",
   brandMeta:"Automatic page matching",
-  helpAria:"How to use and notes",
+  helpAria:"How to use & notes",
   introText:"Compare text and graphics in two PDFs.",
   localOnly:"Fully local processing",
   uploadHeading:"PDFs to compare",
@@ -548,7 +599,7 @@ en:{
   engineFailed:"The embedded PDF engine could not be initialized. Use a built standalone HTML file.",
   chooseBefore:"Choose the original PDF.",
   chooseAfter:"Choose the revised PDF.",
-  switchLanguage:"日本語に切り替える",
+  switchLanguage:"Switch to Japanese",
   close:"Close",
   zoomControls:"Zoom controls",
   sliderAria:"Compare slider",
