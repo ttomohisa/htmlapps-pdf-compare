@@ -1,3 +1,18 @@
+function expandAboutSource() {
+  const script = "$t=[IO.File]::ReadAllText((Join-Path $PWD 'src/index.template.html'));" +
+    "$s=& ./scripts/expand-app-info.ps1 -Template $t;" +
+    "[Console]::Write([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($s)))";
+  const bytes = require('node:child_process').execFileSync('pwsh', ['-NoProfile','-Command',script],
+    {cwd: root, encoding:'utf8', maxBuffer: 12 * 1024 * 1024});
+  return Buffer.from(bytes, 'base64').toString('utf8');
+}
+
+function normalizeAboutBuild(value) {
+  return value.replace(/ data-built="\d{4}-\d\d-\d\d \d\d:\d\d UTC" data-revision="(?:[a-f0-9]{40})?"/g, ' data-built="BUILD_TIME" data-revision=""')
+    .replace(/(https:\/\/github\.com\/ttomohisa\/htmlapps-pdf-compare)\/tree\/[0-9a-f]{40}(?=["<])/g, '$1')
+    .replace(/(<span data-bk-en>Built<\/span><\/dt><dd>)\d{4}-\d\d-\d\d \d\d:\d\d UTC<\/dd>/g, '$1BUILD_TIME</dd>');
+}
+
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -8,8 +23,9 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8').replace(/\r\n/g,'\
 const appScript=html=>html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const stylesheet=html=>html.match(/<style>([\s\S]*?)<\/style>/)[1];
 const data=(html,id)=>html.match(new RegExp(`<script[^>]*id="${id}"[^>]*>([\\s\\S]*?)<\\/script>`))[1];
-const source=read('src/index.template.html');
+const source=normalizeAboutBuild(expandAboutSource()).replace(/\r\n/g,'\n');
 function templateShape(html){
+ html=normalizeAboutBuild(html);
  for(const [id,placeholder] of [['app-config','__APP_CONFIG_JSON__'],['build-manifest','__BUILD_MANIFEST_JSON__'],['embedded-assets','__EMBEDDED_ASSET_BUNDLE_GZIP_BASE64__']]){
   html=html.replace(new RegExp(`(<script[^>]*id="${id}"[^>]*>)[\\s\\S]*?(<\\/script>)`),`$1${placeholder}$2`);
  }

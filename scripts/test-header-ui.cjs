@@ -23,8 +23,8 @@ for (const target of targets) {
   const header = html.match(/<header>([\s\S]*?)<\/header>/)[1];
   assert.doesNotMatch(header, /id="version"|class="badge"|v\d+\.\d+\.\d+/, target + ': no header version');
   assert.doesNotMatch(html, /data-i18n="introTitle"/, target + ': no second title');
-  assert.match(html, /<details class="build-details">[\s\S]*?class="about-icon"[\s\S]*?id="buildVersion"[\s\S]*?id="builtAt"/, target + ': app details in Help');
-  assert.match(html, /<footer>[\s\S]*?id="footerVersion"[\s\S]*?MIT License/, target + ': footer source');
+  assert.match(html, /<details data-bk-about class="build-details">[\s\S]*?class="about-icon"[\s\S]*?id="buildVersion"[\s\S]*?id="builtAt"/, target + ': app details in Help');
+  assert.match(html, /<footer data-bk-footer>[\s\S]*?id="footerVersion"[\s\S]*?MIT License/, target + ': footer source');
   assert.ok(html.includes('href="https://github.com/' + config.repository.owner + '/' + config.repository.name + '"'), target + ': repository link');
   const local = html.match(/<div class="local">([\s\S]*?)<\/div>/)[1];
   assert.match(local, /M12 3 5 6v5/, target + ': local-processing badge uses the shared shield');

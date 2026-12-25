@@ -29,7 +29,7 @@ async function verifyPage(page, language, width, label) {
   assert.equal(await badge.isVisible(), desktop, label + ': local badge');
   assert.equal(await at('.drop-sub:visible').count(), desktop ? 2 : 0, label + ': desktop-only drop instructions');
   assert.equal(await at('footer').count(), 1);
-  assert.equal(await at('footer').isVisible(), desktop);
+  assert.equal(await at('footer').isVisible(), page.viewportSize().width > 820);
   assert.equal(await at('#footerVersion').textContent(), 'v' + config.version);
   assert.match(await at('footer').textContent(), /MIT License/);
   assert.equal(await at('footer a').getAttribute('href'), 'https://github.com/' + config.repository.owner + '/' + config.repository.name);

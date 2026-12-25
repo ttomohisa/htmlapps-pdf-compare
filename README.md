@@ -243,3 +243,7 @@ Licensed under the [MIT License](LICENSE).
 ## GitHub Releases
 
 A version increase on main runs the build and release checks at the pushed commit, then creates the tag and Release. The downloadable assets are the ordinary HTML, self-extracting HTML, ZIP, and SHA256SUMS.txt. Pull requests run the checks without publishing. A push with no version change does not create a Release.
+
+## Version and licensing
+
+In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.
