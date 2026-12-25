@@ -51,7 +51,27 @@ def stable_metadata(manifest):
     return cloned
 
 
-def checked(html, config, template):
+def expanded_template(template, stamp, revision):
+    # Replay the build's About expansion with this file's own manifest time.
+    # A checked-in HTML file predates its commit. The CI build must link to it.
+    command = r"""
+        $ErrorActionPreference = 'Stop'
+        [Console]::InputEncoding = [Text.UTF8Encoding]::new($false)
+        [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+        $template = [Console]::In.ReadToEnd()
+        $html = & ./scripts/expand-app-info.ps1 -Template $template -Timestamp $env:PDF_BUILD_STAMP -TrackedHtml:($env:PDF_TRACKED -eq '1')
+        [Console]::Write($html)
+    """
+    expanded = subprocess.check_output(
+        ["pwsh", "-NoProfile", "-NonInteractive", "-Command", command],
+        input=template, cwd=ROOT,
+        env={**os.environ, "PDF_BUILD_STAMP":stamp, "PDF_TRACKED":"0" if revision else "1"})
+    require(expanded.count(f'data-revision="{revision}"'.encode()) == 1,
+            "Expected the checked build revision in app information")
+    return expanded
+
+
+def checked(html, config, template, revision=""):
     shape = html
     payload = {}
     for name, token in [(b'embedded-assets', b'__EMBEDDED_ASSET_BUNDLE_GZIP_BASE64__'),
@@ -60,12 +80,13 @@ def checked(html, config, template):
         match = block(shape, name)
         payload[name] = match[1].strip()
         shape = shape[:match.start(1)] + token + shape[match.end(1):]
-    require(shape.replace(b"\r\n", b"\n") == template.replace(b"\r\n", b"\n"),
-            "Application source differs from the validated template")
     require(json.loads(payload[b'app-config']) == config, "Embedded app config differs")
     manifest = json.loads(payload[b'build-manifest'])
     stamp = manifest["generatedAtUtc"]
     require(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{7}Z", stamp), "Invalid UTC build time")
+    expected = expanded_template(template, stamp, revision)
+    require(shape.replace(b"\r\n", b"\n") == expected.replace(b"\r\n", b"\n"),
+            "Application source differs from the validated template")
     require(manifest["app"]["version"] == config["version"] and
             manifest["app"]["slug"] == config["slug"], "Release version or slug differs")
     compressed = base64.b64decode(payload[b'embedded-assets'], validate=True)
@@ -98,10 +119,23 @@ def package(commit, validated, output):
     require(re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", version), "Invalid release version")
     tag = "v" + version
     template = git_file("src/index.template.html")
+    # The expander reads these files from disk. Compare them to the exact
+    # commit before trusting its output, including each bundled license.
+    settings = json.loads(git_file("src/app-info.json"))
+    inputs = ["scripts/expand-app-info.ps1", "app.config.json", "src/app-info.json",
+              "LICENSE", "THIRD_PARTY_NOTICES.md"]
+    for entry in settings["bundled"]:
+        path = entry["file"]
+        require(re.fullmatch(r"licenses/[A-Za-z0-9_./-]+", path) and ".." not in path,
+                "Invalid license path")
+        inputs.append(path)
+    for name in inputs:
+        require((ROOT/name).read_bytes().replace(b"\r\n", b"\n") ==
+                git_file(name).replace(b"\r\n", b"\n"), "Uncommitted About input: " + name)
     committed = git_file("pdf-compare.html")
     fresh, fresh_wrapper = ((validated / name).read_bytes() for name in ASSETS[:2])
     built, bundle = checked(committed, config, template)
-    fresh_built, fresh_bundle = checked(fresh, config, template)
+    fresh_built, fresh_bundle = checked(fresh, config, template, commit)
     require(fresh_built == json.loads((validated / ASSETS[2]).read_bytes()), "Fresh dependency manifest differs")
     require(bundle == fresh_bundle and stable_metadata(built) == stable_metadata(fresh_built),
             "Tracked HTML uses different dependencies than the checked build")
