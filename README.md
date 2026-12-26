@@ -247,3 +247,7 @@ A version increase on main runs the build and release checks at the pushed commi
 ## Version and licensing
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.
+
+## v1.1.1
+
+Report empty PDFs immediately, explain how to retry and label the three comparison controls.

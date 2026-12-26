@@ -282,9 +282,9 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
           <div class="zoom-toolbar" role="group" data-i18n-aria="zoomControls" aria-label="表示倍率"><span class="zoom-hint" data-i18n="zoomHint">拡大して細部を確認できます</span><button class="zoom-button" id="zoomOut" type="button" data-i18n-aria="zoomOut" aria-label="縮小">−</button><button class="zoom-value" id="zoomReset" type="button" data-i18n-aria="zoomReset" aria-label="100%に戻す"><span id="zoomValue">100%</span></button><button class="zoom-button" id="zoomIn" type="button" data-i18n-aria="zoomIn" aria-label="拡大">＋</button><button class="zoom-fit" id="zoomFit" type="button" data-i18n="zoomFit">画面に合わせる</button></div>
           <div class="canvas-area" id="canvasArea"><div class="empty" id="empty" data-i18n="selectPage">ページを選択してください。</div><div class="stage" id="stage" hidden></div></div>
           <div class="controls">
-            <div class="control"><div class="control-head"><span data-i18n="sensitivity">差分感度</span><span class="control-value" id="thresholdValue">28</span></div><input id="threshold" type="range" min="6" max="72" step="2" value="28"></div>
-            <div class="control"><div class="control-head"><span data-i18n="regionSize">小さな差分を無視</span><span class="control-value" id="regionValue">0.03%</span></div><input id="minRegion" type="range" min="0" max="20" step="1" value="3"></div>
-            <div class="control"><div class="control-head"><span data-i18n="quality">表示品質</span><span class="control-value" id="shiftValue">AUTO</span></div><select id="quality"><option value="standard" data-i18n="qualityStandard">標準</option><option value="high" data-i18n="qualityHigh">高精細</option></select></div>
+            <div class="control"><div class="control-head"><span id="thresholdCaption" data-i18n="sensitivity">差分感度</span><span class="control-value" id="thresholdValue">28</span></div><input id="threshold" aria-labelledby="thresholdCaption" type="range" min="6" max="72" step="2" value="28"></div>
+            <div class="control"><div class="control-head"><span id="minRegionCaption" data-i18n="regionSize">小さな差分を無視</span><span class="control-value" id="regionValue">0.03%</span></div><input id="minRegion" aria-labelledby="minRegionCaption" type="range" min="0" max="20" step="1" value="3"></div>
+            <div class="control"><div class="control-head"><span id="qualityCaption" data-i18n="quality">表示品質</span><span class="control-value" id="shiftValue">AUTO</span></div><select id="quality" aria-labelledby="qualityCaption"><option value="standard" data-i18n="qualityStandard">標準</option><option value="high" data-i18n="qualityHigh">高精細</option></select></div>
           </div>
           <div class="settings-actions"><button class="button compact" id="resetSettings" type="button" data-i18n="resetSettings" data-i18n-title="resetSettingsHint" title="差分感度28・小さな差分0.03%・表示品質を標準に戻します。">比較設定を初期値へ</button></div>
         </section>
@@ -492,7 +492,8 @@ ja:{
   analyzing:"ページを解析しています…",
   matching:"ページの対応を探しています…",
   done:"比較の準備ができました。ページを選ぶと詳細差分を計算します。",
-  invalidPdf:"PDFファイルを選択してください。",
+  emptyPdf:"PDFが空です（0バイト）。内容のあるPDFを選び直してください。",
+      invalidPdf:"PDFファイルを選択してください。",
   tooLarge:"ファイルが大きいため、端末によっては処理できない場合があります。",
   openFailed:"PDFを開けませんでした。",
   cancelled:"処理をキャンセルしました。",
@@ -626,7 +627,8 @@ en:{
   analyzing:"Analyzing pages…",
   matching:"Matching pages…",
   done:"Comparison is ready. Detailed differences are calculated when you open a page.",
-  invalidPdf:"Choose a PDF file.",
+  emptyPdf:"This PDF is empty (0 bytes). Choose a PDF with content.",
+      invalidPdf:"Choose a PDF file.",
   tooLarge:"This file is large and may exceed the memory available on this device.",
   openFailed:"Could not open the PDF.",
   cancelled:"Operation cancelled.",
@@ -1513,7 +1515,8 @@ async function detailed(index){
         status("invalidPdf",true);
         return;
       }
-      S[side+"File"]=file;
+      if(file.size===0){status("emptyPdf",true);return;}
+    S[side+"File"]=file;
       updateFiles();
       if(file.size>180*1024*1024) toast(t("tooLarge"));
       if(S.oldFile && S.newFile) compare();
