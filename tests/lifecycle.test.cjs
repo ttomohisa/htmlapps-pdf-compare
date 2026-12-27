@@ -197,6 +197,23 @@ test('editing, composition, modifiers and prevented keys retain native keyboard 
  for(const guard of guards){h.context.document.activeElement=guard.target||{tagName:'BODY'};for(const key of ['ArrowRight','+'])await h.fireDocument('keydown',{key,preventDefault(){prevented++},...guard});}
  assert.equal(h.S.current,0);assert.equal(h.S.zoom,1);assert.equal(prevented,0);
 });
+test('horizontal arrows scroll overflowing results or canvas before changing pages',async()=>{
+ const {h}=await readyAdded();h.S.pairs.push({...h.S.pairs[0],newIndex:2});
+ let prevented=0;
+ for(const id of ['canvasArea','resultsSummary']){
+  const target={id,tagName:'DIV',clientWidth:300,scrollWidth:480};
+  h.context.document.activeElement=target;
+  for(const key of ['ArrowRight','ArrowLeft']){
+   await h.fireDocument('keydown',{target,key,preventDefault(){prevented++}});await flush();
+   assert.equal(h.S.current,0);
+   assert.equal(prevented,0);
+  }
+ }
+ const target={id:'canvasArea',tagName:'DIV',clientWidth:300,scrollWidth:300};
+ h.context.document.activeElement=target;
+ await h.fireDocument('keydown',{target,key:'ArrowRight',preventDefault(){prevented++}});await flush();
+ assert.equal(h.S.current,1);assert.equal(prevented,1);
+});
 test('unmodified comparison shortcuts work after Help closes and prevent only handled defaults',async()=>{
  const {h}=await readyAdded();h.S.pairs.push({...h.S.pairs[0],newIndex:2});h.$('helpDialog').open=false;h.context.document.activeElement={tagName:'BUTTON'};let prevented=0;
  for(const key of ['ArrowRight','+']){await h.fireDocument('keydown',{key,preventDefault(){prevented++}});await flush();}assert.equal(h.S.current,1);assert.equal(h.S.zoom,1.25);assert.equal(prevented,2);
