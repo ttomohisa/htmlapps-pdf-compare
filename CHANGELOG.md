@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 - 2026-12-27
+
+- Pages and matching settings now have distinct names for assistive technology. Press Tab to focus the comparison summary and PDF preview and scroll with the keyboard.
+
 ## 1.1.1 - 2026-12-26
 
 - Report empty PDFs immediately, explain how to retry and label the three comparison controls.

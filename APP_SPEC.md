@@ -98,3 +98,7 @@ Current stable Chromium, Firefox, and Safari on desktop/mobile. Built `dist/inde
 ## v1.1.1 — Interaction requirements
 
 Report empty PDFs immediately, explain how to retry and label the three comparison controls.
+
+## v1.1.2 — Interaction requirements
+
+Pages and matching settings now have distinct names for assistive technology. Press Tab to focus the comparison summary and PDF preview and scroll with the keyboard.
