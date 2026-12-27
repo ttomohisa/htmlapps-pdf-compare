@@ -255,3 +255,7 @@ Report empty PDFs immediately, explain how to retry and label the three comparis
 ## v1.1.2
 
 Pages and matching settings now have distinct names for assistive technology. Press Tab to focus the comparison summary and PDF preview and scroll with the keyboard.
+
+## v1.1.3
+
+With focus on a wide summary or zoomed preview, the arrow keys scroll horizontally. Outside these regions, left and right still switch pages.

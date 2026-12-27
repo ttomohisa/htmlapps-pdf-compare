@@ -247,7 +247,7 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
   </section>
 
   <section class="results" id="results">
-    <div class="summary" role="region" data-i18n-aria="resultsSummary" aria-label="比較結果の概要" tabindex="0">
+    <div class="summary" id="resultsSummary" role="region" data-i18n-aria="resultsSummary" aria-label="比較結果の概要" tabindex="0">
       <div class="summary-card"><span class="summary-value" id="pairs">-</span><span class="summary-label" data-i18n="summaryPairs">対応ページ</span></div>
       <div class="summary-card"><span class="summary-value" id="changed">-</span><span class="summary-label" data-i18n="summaryChanged">変更あり</span></div>
       <div class="summary-card" id="unknownCard" hidden><span class="summary-value" id="unknown">0</span><span class="summary-label" data-i18n="unverified">未確認</span></div>
@@ -1662,6 +1662,10 @@ async function detailed(index){
       if(document.querySelectorAll("dialog[open]").length) return;
       const editing=element=>["INPUT","SELECT","TEXTAREA"].includes(element?.tagName)||element?.id==="wipeHandle"||element?.isContentEditable;
       if(editing(e.target)||editing(document.activeElement)) return;
+  if(e.key==="ArrowLeft" || e.key==="ArrowRight"){
+    const region=document.activeElement;
+    if((region?.id==="canvasArea" || region?.id==="resultsSummary") && region.scrollWidth>region.clientWidth) return;
+  }
       if(e.key==="ArrowLeft" && visible().length){e.preventDefault();navigate(-1)}
       if(e.key==="ArrowRight" && visible().length){e.preventDefault();navigate(1)}
       if(e.key==="+" || e.key==="="){e.preventDefault();setZoom(S.zoom+.25)}
