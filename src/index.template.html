@@ -206,6 +206,7 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
     [data-bk-panel="help"] .dialog-body,[data-bk-panel="help"] .help-body{flex:1 1 auto;min-height:0;overscroll-behavior:contain}
     [data-bk-panel="help"] [data-bk-about] pre{tab-size:2}
     @media(max-width:820px){.local-badge,.local-processing-badge,.app-overview .privacy-chip,#localBadge,[data-i18n=localBadge]{display:none!important}}
+    :is(#canvasArea,.summary):focus-visible { outline: 3px solid var(--accent, #176b59); outline-offset: -3px; }
   </style>
 </head>
 <body>
@@ -246,7 +247,7 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
   </section>
 
   <section class="results" id="results">
-    <div class="summary">
+    <div class="summary" role="region" data-i18n-aria="resultsSummary" aria-label="比較結果の概要" tabindex="0">
       <div class="summary-card"><span class="summary-value" id="pairs">-</span><span class="summary-label" data-i18n="summaryPairs">対応ページ</span></div>
       <div class="summary-card"><span class="summary-value" id="changed">-</span><span class="summary-label" data-i18n="summaryChanged">変更あり</span></div>
       <div class="summary-card" id="unknownCard" hidden><span class="summary-value" id="unknown">0</span><span class="summary-label" data-i18n="unverified">未確認</span></div>
@@ -272,15 +273,15 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
     </div>
 
     <div class="workspace">
-      <aside class="panel page-panel">
-        <div class="page-head"><strong data-i18n="pages">ページ</strong><label class="filter"><input id="changedOnly" type="checkbox"><span data-i18n="changedOnly">変更・未確認のみ</span></label></div>
+      <div role="group" class="panel page-panel" aria-labelledby="pagesGroupTitle">
+        <div class="page-head"><strong data-i18n="pages" id="pagesGroupTitle">ページ</strong><label class="filter"><input id="changedOnly" type="checkbox"><span data-i18n="changedOnly">変更・未確認のみ</span></label></div>
         <div class="page-list" id="pageList"></div>
-      </aside>
+      </div>
       <div>
         <section class="panel viewer">
           <div class="viewer-head"><div><div class="viewer-title" id="viewerTitle">-</div><div class="viewer-meta" id="viewerMeta">-</div></div><div class="viewer-actions"><button class="button compact" id="prev" type="button" data-i18n="prev">前へ</button><button class="button compact" id="next" type="button" data-i18n="next">次へ</button></div></div>
           <div class="zoom-toolbar" role="group" data-i18n-aria="zoomControls" aria-label="表示倍率"><span class="zoom-hint" data-i18n="zoomHint">拡大して細部を確認できます</span><button class="zoom-button" id="zoomOut" type="button" data-i18n-aria="zoomOut" aria-label="縮小">−</button><button class="zoom-value" id="zoomReset" type="button" data-i18n-aria="zoomReset" aria-label="100%に戻す"><span id="zoomValue">100%</span></button><button class="zoom-button" id="zoomIn" type="button" data-i18n-aria="zoomIn" aria-label="拡大">＋</button><button class="zoom-fit" id="zoomFit" type="button" data-i18n="zoomFit">画面に合わせる</button></div>
-          <div class="canvas-area" id="canvasArea"><div class="empty" id="empty" data-i18n="selectPage">ページを選択してください。</div><div class="stage" id="stage" hidden></div></div>
+          <div class="canvas-area" id="canvasArea" role="region" aria-labelledby="viewerTitle" tabindex="0"><div class="empty" id="empty" data-i18n="selectPage">ページを選択してください。</div><div class="stage" id="stage" hidden></div></div>
           <div class="controls">
             <div class="control"><div class="control-head"><span id="thresholdCaption" data-i18n="sensitivity">差分感度</span><span class="control-value" id="thresholdValue">28</span></div><input id="threshold" aria-labelledby="thresholdCaption" type="range" min="6" max="72" step="2" value="28"></div>
             <div class="control"><div class="control-head"><span id="minRegionCaption" data-i18n="regionSize">小さな差分を無視</span><span class="control-value" id="regionValue">0.03%</span></div><input id="minRegion" aria-labelledby="minRegionCaption" type="range" min="0" max="20" step="1" value="3"></div>
@@ -295,7 +296,7 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
             <details id="regionList" class="region-list" hidden><summary data-i18n="regionList">差分箇所の一覧</summary><div class="regions" id="regions"></div></details>
             <details class="text"><summary data-i18n="textDiff">テキスト差分を見る</summary><div class="text-diff" id="textDiff"></div></details>
           </section>
-          <aside class="panel detail matching-panel"><h3 data-i18n="matchingTitle">ページの照合</h3><p class="matching-copy" data-i18n="matchingText">見た目と文章をもとに、ページを自動で組み合わせます。</p><p class="matching-copy" data-i18n="matchingNote">似たページが続くときは、変更前後のページ番号も確認してください。</p></aside>
+          <div role="group" class="panel detail matching-panel" aria-labelledby="matchingTitleGroupTitle"><h3 data-i18n="matchingTitle" id="matchingTitleGroupTitle">ページの照合</h3><p class="matching-copy" data-i18n="matchingText">見た目と文章をもとに、ページを自動で組み合わせます。</p><p class="matching-copy" data-i18n="matchingNote">似たページが続くときは、変更前後のページ番号も確認してください。</p></div>
         </div>
       </div>
     </div>
@@ -428,7 +429,7 @@ ja:{
   swapAria:"変更前と変更後を入れ替え",
   ready:"2つのPDFを選択してください。",
   reset:"やり直す",
-  summaryPairs:"対応ページ",
+  resultsSummary:"比較結果の概要",summaryPairs:"対応ページ",
   summaryChanged:"変更あり",
   summaryAdded:"追加ページ",
   summaryDeleted:"削除ページ",
@@ -563,7 +564,7 @@ en:{
   swapAria:"Swap before and after",
   ready:"Choose two PDF files.",
   reset:"Reset",
-  summaryPairs:"Matched pages",
+  resultsSummary:"Comparison summary",summaryPairs:"Matched pages",
   summaryChanged:"Changed",
   summaryAdded:"Added pages",
   summaryDeleted:"Removed pages",

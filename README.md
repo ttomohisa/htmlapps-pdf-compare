@@ -251,3 +251,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.1.1
 
 Report empty PDFs immediately, explain how to retry and label the three comparison controls.
+
+## v1.1.2
+
+Pages and matching settings now have distinct names for assistive technology. Press Tab to focus the comparison summary and PDF preview and scroll with the keyboard.
