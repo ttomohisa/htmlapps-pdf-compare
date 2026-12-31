@@ -91,18 +91,86 @@ async function checkTouch(ctx,page){
  }finally{await session.detach()}
 }
 
+async function checkPageControls(p,locale){
+ const at=selector=>p.locator(selector),ja=locale==='ja';
+ const current=at('.page-item[aria-current="page"]');
+ assert.equal(await current.count(),1);
+ assert.equal(await current.locator('.page-title').textContent(),await at('#viewerTitle').textContent());
+ assert.equal(await at('#qualityValue').textContent(),ja?'標準':'Standard');
+ assert.match(await at('#metricShift').textContent(),/px$/);
+
+ await at('#help').click();
+ const filter=await at('[data-i18n="changedOnly"]').textContent();
+ assert.ok((await at('[data-i18n="help2"]').textContent()).includes(filter));
+ const keys=await at('[data-i18n="helpKeyboard"]').textContent();
+ assert.match(keys,/Tab/);
+ assert.match(keys,ja?/左右キー.*スクロール/:/arrow keys to scroll/);
+ await p.keyboard.press('Escape');
+ await at('#reset').click();
+ assert.ok(await p.getByRole('dialog',{name:ja?'比較をやり直しますか？':'Reset this comparison?'}).isVisible());
+ await p.keyboard.press('Escape');
+ assert.equal(await p.getByLabel(ja?'PDFのパスワード':'PDF password',{exact:true}).getAttribute('id'),'passwordDialog');
+ assert.equal(await p.getByLabel(ja?'パスワード':'Password',{exact:true}).getAttribute('id'),'passwordInput');
+
+ await at('[data-mode=side]').click();
+ await at('#zoomFit').click();
+ assert.equal(await at('#zoomFit').getAttribute('aria-pressed'),'true');
+ assert.ok(await at('#canvasArea').evaluate(el=>el.scrollWidth<=el.clientWidth),'both pages fit horizontally');
+ if(p.viewportSize().width<761)assert.ok(parseInt(await at('#zoomValue').textContent())<100);
+ await at('#zoomReset').click();
+ assert.equal(await at('#zoomFit').getAttribute('aria-pressed'),'false');
+ assert.equal(await at('#zoomValue').textContent(),'100%');
+ await at('[data-mode=diff]').click();
+ await at('#zoomFit').click();
+ const paper=await at('#stage .paper').boundingBox(),zoom=await at('#zoomFit').boundingBox();
+ const toolbar=await at('.toolbar').boundingBox(),mobileNav=await at('#mobileNav').boundingBox();
+ assert.ok(zoom.y>=toolbar.y+toolbar.height,'zoom controls clear the sticky toolbar');
+ assert.ok(paper.y>=zoom.y+zoom.height && paper.y+paper.height<=(mobileNav?.y??p.viewportSize().height),'whole page fits between controls');
+ assert.ok((await at('#zoomReset').getAttribute('aria-label')).includes(await at('#zoomValue').textContent()));
+ if(p.viewportSize().width>760)assert.ok(parseInt(await at('#zoomValue').textContent())<100);
+ await p.keyboard.press('+');
+ assert.equal(await at('#zoomFit').getAttribute('aria-pressed'),'false');
+ await p.keyboard.press('0');
+ assert.equal(await at('#zoomValue').textContent(),'100%');
+ assert.equal(await at('#zoomFit').getAttribute('aria-pressed'),'false');
+
+ await current.focus();
+ await p.keyboard.press('ArrowRight');
+ assert.equal(await current.count(),1);
+ assert.equal(await current.locator('.page-title').textContent(),await at('#viewerTitle').textContent());
+ assert.ok(await current.evaluate(el=>document.activeElement===el),'page navigation retains focus');
+ assert.match(await at('#viewerTitle').textContent(),ja?/追加/:/Added/);
+ await at('#quality').selectOption('high');
+ await at('#stage canvas').first().waitFor();
+ assert.equal(await at('#qualityValue').textContent(),ja?'高精細':'High');
+ assert.equal(await at('#metricShift').textContent(),'-');
+ await at('#lang').click();
+ assert.equal(await at('#qualityValue').textContent(),ja?'High':'高精細');
+ await at('#resetSettings').click();
+ assert.equal(await at('#qualityValue').textContent(),ja?'Standard':'標準');
+}
+
 async function run(browser,viewport,locale,variant,base=''){
  const ctx=await browser.newContext({viewport,locale,reducedMotion:'reduce',hasTouch:viewport.width<761&&(process.env.PDF_COMPARE_ENGINE||'chromium')!=='firefox',acceptDownloads:true});
  const p=await ctx.newPage();
  const messages=[],requests=[];
  p.on('console',m=>{if(m.type()==='error')messages.push(m.text());});p.on('pageerror',e=>messages.push(e.message));
- p.on('request',r=>{if(/^https?:/.test(r.url())&&r.resourceType()!=='document')requests.push(r.url())});
+ p.on('request',r=>{if(/^https?:/.test(r.url())&&(!base||r.resourceType()!=='document'))requests.push(r.url())});
  p.setDefaultTimeout(16000);
  const at=s=>p.locator(s);
  try{
   await p.goto(base?base+'/'+variant:urlOf(variant));
-  if(!base)await ctx.setOffline(true);
+  if(!base){
+   // Playwright WebKit's offline emulation also rejects local File and Blob
+   // reads. Block network requests explicitly and still fail on any attempt.
+   if(browser.browserType().name()==='webkit')await ctx.route(/^https?:/i,route=>route.abort('internetdisconnected'));
+   else await ctx.setOffline(true);
+  }
+  // The self-extracting loader starts in Japanese and replaces the document.
+  // Wait for the app to initialize before reading or switching its language.
+  await p.waitForFunction(()=>document.querySelector('#footerVersion')?.textContent.startsWith('v'));
   if(await at('html').getAttribute('lang')!==locale)await at('#lang').click();
+  assert.equal(await at('html').getAttribute('lang'),locale);
   await fixture(p);await waitForPage(p);
   assert.match(await at('#viewerTitle').textContent(),/2 → 2/);
   assert.equal(await at('#changed').textContent(),'1');
@@ -156,6 +224,7 @@ async function run(browser,viewport,locale,variant,base=''){
   assert.equal(full[2][7],snapshot[2][7]);
   assert.equal(full[4][10],'no_text');assert.equal(full[4][6],'');
   assert.equal(full[3][10],'not_applicable');assert.deepEqual(full[3].slice(7,10),['','','']);
+  await checkPageControls(p,locale);
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(messages,[]);assert.deepEqual(requests,[]);
   console.log('PASS',locale,viewport.width,variant,'direct separator, zoom and region navigation, both CSV modes');

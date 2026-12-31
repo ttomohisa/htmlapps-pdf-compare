@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.4 - 2026-12-31
+
+- Show the selected render quality beside its label and keep the alignment offset in Page analysis.
+- Explain which pages the Changed / unverified filter includes and when the arrow keys scroll or switch pages.
+- Name the reset and password dialogs and the password field for screen readers. Mark the current page and keep keyboard focus in the list when navigating.
+- Fit the whole page or both side-by-side pages in the available space. Click the percentage or press 0 to return to 100%.
+- Keep the interface responsive while matching long documents and reduce the memory used for page matching.
+
 ## 1.1.3 - 2026-12-27
 
 - With focus on a wide summary or zoomed preview, the arrow keys scroll horizontally. Outside these regions, left and right still switch pages.
@@ -11,11 +19,7 @@
 ## 1.1.1 - 2026-12-26
 
 - Report empty PDFs immediately, explain how to retry and label the three comparison controls.
-
-## Unreleased
-
-- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
-- Add a version-only copy action with a manual fallback when clipboard access is denied.
+- Include the source address and bundled credits in offline Help. Allow copying version details, with a manual fallback when clipboard access is denied.
 
 ## 1.1.0
 
