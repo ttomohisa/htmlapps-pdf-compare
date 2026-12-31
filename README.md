@@ -28,7 +28,7 @@ GitHub Pages delivers the initial HTML. After it loads, PDF parsing, page analys
 - Show visual-difference percentage, text similarity, and alignment offset per page
 - Group nearby changed pixels into clickable change regions
 - Show extracted-text differences when text is available in the PDF
-- Filter the page list to changed pages only
+- Use **Changed / unverified** to show edited, added and removed pages, plus pages where text changes could not be verified
 - Tune the visual difference threshold and ignore tiny change regions
 - Switch between Standard and High render quality
 - **50–400% viewer zoom** plus Fit to view
@@ -102,20 +102,22 @@ Before the detailed pixel comparison, PDF Compare searches for a small translati
 | Control | Action |
 | --- | --- |
 | `−` / `+` | Zoom out / in by 25% |
-| `100%` | Reset viewer zoom to 100% |
-| `Fit to view` | Return to the normal fitted layout |
+| Current percentage | Return to the default page width (100%) |
+| `Fit to view` | Fit the whole page in the available width and height. In Side by side, fit both pages. |
 | `Ctrl` / `⌘` + mouse wheel | Zoom under normal desktop pointer use |
 | `+` / `=` | Zoom in |
 | `-` | Zoom out |
 | `0` | Reset to 100% |
 
-Viewer zoom ranges from 50% to 400%. Zoom changes only the presentation size; it does not change the calculated comparison result.
+Manual zoom ranges from 50% to 400%. **Fit to view** can shrink pages further on a short screen. It adjusts as you resize the window or change pages until you zoom manually or return to 100%. Zoom does not affect the comparison results.
 
 ### Keyboard shortcuts
 
 | Shortcut | Action |
 | --- | --- |
-| `←` / `→` | Previous / next comparison page |
+| `Tab` | Move focus to the comparison summary, PDF preview and other controls |
+| `←` / `→` | Scroll horizontally when the focused summary or preview is wider than its frame. Otherwise, go to the previous or next page. |
+| `←` / `→` on the slider handle | Move the divider. Use `Home` or `End` to jump to either edge. |
 | `+` / `=` | Zoom in |
 | `-` | Zoom out |
 | `0` | Reset zoom to 100% |

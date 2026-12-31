@@ -34,8 +34,10 @@ A user selects a before and after PDF, the app automatically pairs corresponding
 - Translation alignment before detailed pixel comparison.
 - Difference regions, visual percentage, and a text diff with underlined additions and struck-through deletions. The inline comparison covers up to 900 tokens per side.
 - The difference arrows step through the current page’s detected areas in reading order; the numbered list jumps to any region. Selection switches to the Diff view, highlights the region and centers it within the available viewport and scroll bounds. Maintain the selection through zoom.
-- 50–400% viewer zoom with Fit to view and touch-friendly controls. Slider mode has a directly draggable vertical divider with a 44px hit area and keyboard controls (arrows, Page Up/Down, Home/End). Touch gestures outside the handle and vertical gestures on it still scroll.
-- Password-protected PDF prompt.
+- Provide touch-friendly controls for 50–400% manual zoom. Click the percentage or press 0 to restore the default width at 100%. Fit to view uses the available width and height, including both pages in Side by side, and can go below 50%. Refit on page, mode and window size changes until manual zoom resumes.
+- Slider mode has a directly draggable vertical divider with a 44px hit area and keyboard controls (arrows, Page Up/Down, Home/End). Touch gestures outside the handle and vertical gestures on it still scroll.
+- Prompt for a password when opening a protected PDF. Give the reset and password dialogs and password input accessible names. Mark the current page in the list and retain keyboard focus during page navigation.
+- The render quality readout follows the selected setting and language even when the filtered list is empty. Show the alignment offset in Page analysis.
 - Changed/unverified filtering and keyboard/mobile navigation. An empty filter clears the viewer and current-page PNG action; returning to all pages selects a valid page. Dialogs, editable controls, composition, and reserved keyboard modifiers keep their native behavior.
 - Reset comparison settings to threshold 28, tiny-region suppression 0.03%, and Standard quality without clearing PDFs, page matching, selection, filter, view mode, or zoom. Reset at defaults is a no-op; a real change cancels stale detailed work and recomputes the visible selection once.
 - Both CSV modes include all rows regardless of filter; the fast mode uses details already computed under the active settings, the full mode computes all matched rows with progress and cancellation. Added/removed, uncalculated and unavailable details have blank numeric fields with an explicit status, never a false zero. Cache numeric details separately from a maximum of three page image sets; release each temporary canvas after a full-report page. Changing PDFs or settings invalidates pending downloads. A diff PNG is available for the current matched pair only.
@@ -62,7 +64,7 @@ PDF bytes remain in browser memory. No analytics, telemetry, upload API, or runt
 
 ## 7. Performance
 
-Page matching uses compact thumbnails/text fingerprints. Full-resolution difference calculation is lazy and only runs for the selected page. High-quality rendering is user-selectable.
+Page matching uses compact thumbnails and text fingerprints. Keep only two rows of alignment scores and a byte per page combination for backtracking. Yield during long comparisons so reset and file replacement can interrupt matching. Full-resolution difference calculation is lazy and only runs for the selected page. High-quality rendering is user-selectable.
 
 ## 8. Browser target
 

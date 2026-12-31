@@ -35,7 +35,7 @@ function harness(language='en'){
   if(selector==='[data-i18n-title]')return [...elements.values()].filter(e=>e.dataset.i18nTitle);
   return [];
  },createElement(tag){const e=new Element(tag);if(tag==='canvas'){e.width=300;e.height=150;canvases.push(e);}return e;},addEventListener(type,fn){(docListeners[type]??=[]).push(fn)},body:new Element('body')};
- const context={document,navigator:{language},console:{error(e){errors.push(String(e));},warn(){}},window:{addEventListener(){}},innerWidth:1000,location:{protocol:'https:'},setTimeout(fn,ms){if(ms<=5)return setImmediate(fn);timerCallbacks.push(fn);return timerCallbacks.length;},clearTimeout(){},setInterval(){return 1;},clearInterval(){},requestAnimationFrame(fn){fn();},URL:{createObjectURL(blob){downloads.push(blob);return "blob:test"},revokeObjectURL(){}},Blob,Response,Uint8Array,Uint8ClampedArray,ImageData:class {constructor(w,h){this.data=new Uint8ClampedArray(w*h*4);}},Intl};
+ const context={document,performance,getComputedStyle:()=>({paddingLeft:'14px',paddingRight:'14px',columnGap:'12px'}),navigator:{language},console:{error(e){errors.push(String(e));},warn(){}},window:{addEventListener(){}},innerWidth:1000,location:{protocol:'https:'},setTimeout(fn,ms){if(ms<=5)return setImmediate(fn);timerCallbacks.push(fn);return timerCallbacks.length;},clearTimeout(){},setInterval(){return 1;},clearInterval(){},requestAnimationFrame(fn){fn();},URL:{createObjectURL(blob){downloads.push(blob);return "blob:test"},revokeObjectURL(){}},Blob,Response,Uint8Array,Uint8ClampedArray,ImageData:class {constructor(w,h){this.data=new Uint8ClampedArray(w*h*4);}},Intl};
  vm.createContext(context);vm.runInContext(exposed,context,{filename:sourcePath});return {...context.probe,$,errors,canvases,context,timerCallbacks,downloads,fireDocument:(type,event)=>Promise.all((docListeners[type]||[]).map(fn=>fn(event)))};
 }
 function file(name){return {name,type:'application/pdf',size:12,arrayBuffer:async()=>new ArrayBuffer(8)};}
@@ -71,6 +71,25 @@ test('new quality wins over an older same-page render and cancels it',async()=>{
  const {h}=await readyAdded(),gate=deferred(),slow=page(gate),fast=page();let n=0;h.S.newDoc.getPage=async()=>++n===1?slow:fast;
  const pending=h.selectPair(0);await flush();h.$('quality').value='high';await h.$('quality').fire('change');await flush();assert.equal(h.$('stage').querySelector('canvas').width,1500);gate.resolve();await pending;assert.equal(h.$('stage').querySelector('canvas').width,1500);assert.equal(h.S.detailed.size,1);assert.equal(slow.cancelCalls,1);assert.equal(slow.cleanupCalls,1);
 });
+test('quality follows the setting and language even without a visible page',async()=>{
+ const {h}=await setup([doc('a'),doc('b')]);
+ assert.equal(h.$('qualityValue').textContent,'Standard');
+ assert.match(h.$('metricShift').textContent,/px$/);
+ h.$('quality').value='high';
+ const rendering=h.$('quality').fire('change');
+ assert.equal(h.$('qualityValue').textContent,'High');
+ await rendering;
+ assert.equal(h.$('qualityValue').textContent,'High');
+ h.$('changedOnly').checked=true;await h.$('changedOnly').fire('change');
+ assertEmptyView(h);
+ assert.equal(h.$('qualityValue').textContent,'High');
+ await h.$('lang').fire('click');
+ assert.equal(h.$('qualityValue').textContent,'高精細');
+ await h.$('resetSettings').fire('click');
+ assert.equal(h.$('qualityValue').textContent,'標準');
+ assertEmptyView(h);
+});
+
 test('reset during rendering keeps cache and viewer empty after late result',async()=>{
  const {h}=await readyAdded(),gate=deferred(),slow=page(gate);h.S.newDoc.getPage=async()=>slow;const pending=h.selectPair(0);await flush();await h.resetAll();gate.resolve();await pending;assert.equal(h.S.detailed.size,0);assert.equal(h.$('stage').querySelectorAll('canvas').length,0);assert.equal(slow.cancelCalls,1);assert.equal(slow.cleanupCalls,1);
 });
@@ -140,7 +159,7 @@ function settingsAreDefault(h){assert.deepEqual(JSON.parse(JSON.stringify(h.deta
 function assertEmptyView(h){
  assert.deepEqual([...h.visible()],[]);assert.equal(h.S.current,-1);assert.equal(h.currentDetail(),null);assert.equal(h.S.detailed.size,0);assert.equal(h.$('stage').querySelectorAll('canvas').length,0);assert.equal(h.$('stage').hidden,true);assert.equal(h.$('empty').hidden,false);assert.match(h.$('empty').textContent,/No changed or unverified pages|変更や未確認のページはありません/);assert.equal(h.$('viewerMeta').textContent,'');assert.equal(h.$('mobilePage').textContent,'0 / 0');assert.equal(h.$('savePng').disabled,true);
  for(const id of ['prev','next','mobilePrev','mobileNext'])assert.equal(h.$(id).disabled,true);
- for(const id of ['metricVisual','metricText','metricShift','shiftValue'])assert.equal(h.$(id).textContent,'-');
+ for(const id of ['metricVisual','metricText','metricShift'])assert.equal(h.$(id).textContent,'-');
  assert.equal(h.$('regions').children.length,0);assert.equal(h.$('textDiff').innerHTML,'');
 }
 test('reset comparison settings restores all controls and keeps the comparison and view choices',async()=>{
@@ -290,17 +309,76 @@ test('text extraction retries through the stream reader and distinguishes empty 
  assert.equal(failure.text,'');
 });
 
-test('failed text comparison stays unknown while scans are labeled visual-only',()=>{
- const h=harness();
+test('failed text comparison stays unknown while scans are labeled visual-only',async()=>{
+ const h=harness(),scope=h.S.comparison={active:true};
  const make=(text,textState)=>({text,textState,shingles:new Set(text?[text]:[]),signature:new Uint8Array([255]),aspect:1});
- const one=(a,b)=>h.match([a],[b])[0];
+ const one=async(a,b)=>(await h.match([a],[b],scope))[0];
  for(const [x,y] of [[make('','failed'),make('','empty')],[make('価格','ok'),make('','failed')]]){
-  const pair=one(x,y);assert.equal(pair.textStatus,'unavailable');assert.equal(pair.textSimilarity,null);
+  const pair=await one(x,y);assert.equal(pair.textStatus,'unavailable');assert.equal(pair.textSimilarity,null);
   assert.equal(pair.changed,null,'Never imply unchanged when text extraction failed');
  }
- const scan=one(make('','empty'),make('','empty'));
+ const scan=await one(make('','empty'),make('','empty'));
  assert.equal(scan.textStatus,'no_text');assert.equal(scan.changed,false);assert.equal(scan.textSimilarity,null);
- const short=one(make('600','ok'),make('750','ok'));assert.equal(short.changed,true);assert.equal(short.textStatus,'compared');
+ const short=await one(make('600','ok'),make('750','ok'));assert.equal(short.changed,true);assert.equal(short.textStatus,'compared');
+});
+
+test('matching across time slices preserves insertions, deletions and scores',async()=>{
+ const h=harness(),scope=h.S.comparison={active:true};
+ let clock=0;
+ h.context.performance={now:()=>clock+=20};
+ const make=i=>({text:String(i),textState:'ok',signature:new Uint8Array([i*20]),shingles:new Set([i]),aspect:1});
+ const pages=Array.from({length:8},(_,i)=>make(i)),extra=make(10);
+ const revised=[extra,...pages.slice(0,3),extra,...pages.slice(3),extra];
+ const pairs=await h.match(pages,revised,scope);
+ assert.deepEqual(Array.from(pairs,p=>p.oldIndex),[null,1,2,3,null,4,5,6,7,8,null]);
+ const reverse=await h.match(revised,pages,scope);
+ assert.deepEqual(Array.from(reverse,p=>p.newIndex),Array.from(pairs,p=>p.oldIndex));
+ for(const pair of [...pairs,...reverse]){
+  if(pair.status==='matched'){
+   assert.equal(pair.similarity,1);assert.equal(pair.textSimilarity,1);
+   assert.equal(pair.quickDiff,0);assert.equal(pair.changed,false);
+  }else{
+   assert.equal(pair.status,pair.newIndex===null?'deleted':'added');
+   assert.equal(pair.textSimilarity,null);assert.equal(pair.changed,true);
+  }
+ }
+});
+
+for(const action of ['reset','replacement'])test(action+' during matching discards the previous result',async()=>{
+ const h=harness(),paused=deferred(),resume=deferred();
+ let clock=0;
+ h.context.performance={now:()=>clock+=20};
+ const schedule=h.context.setTimeout;
+ h.context.setTimeout=(fn,ms)=>{
+  if(ms===0 && h.S.status.key==='matching'){
+   paused.resolve();
+   return resume.promise.then(fn);
+  }
+  return schedule(fn,ms);
+ };
+ h.S.oldFile=file('first.pdf');h.S.newFile=file('second.pdf');
+ const tasks=engine(h,[doc('old'),{...doc('new'),numPages:64},doc('replacement'),doc('new')]);
+ const pending=h.compare();
+ await paused.promise;
+ assert.ok(parseFloat(h.$('progressBar').style.width)>84);
+ assert.equal(h.S.pairs.length,0);
+ await h.$('lang').fire('click');
+ assert.equal(h.$('status').textContent,'ページの対応を探しています…');
+ if(action==='reset')await h.resetAll();
+ else{
+  h.acceptFile('old',file('replacement.pdf'));
+  await flush();
+  assert.equal(h.S.oldDoc.name,'replacement');
+  assert.equal(h.S.pairs.length,1);
+ }
+ const pairs=h.S.pairs;
+ resume.resolve();
+ await pending;
+ assert.equal(h.S.pairs,pairs);
+ assert.equal(h.$('results').classList.contains('show'),action==='replacement');
+ assert.equal(h.S.status.key,action==='reset'?'ready':'done');
+ assert.deepEqual(tasks.slice(0,2).map(t=>t.destroyCalls),[1,1]);
+ assert.deepEqual(h.errors,[]);
 });
 
 test('full CSV reports matched details even on pages not in the viewer filter',async()=>{
