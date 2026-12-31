@@ -166,7 +166,11 @@ async function run(browser,viewport,locale,variant,base=''){
    if(browser.browserType().name()==='webkit')await ctx.route(/^https?:/i,route=>route.abort('internetdisconnected'));
    else await ctx.setOffline(true);
   }
+  // The self-extracting loader starts in Japanese and replaces the document.
+  // Wait for the app to initialize before reading or switching its language.
+  await p.waitForFunction(()=>document.querySelector('#footerVersion')?.textContent.startsWith('v'));
   if(await at('html').getAttribute('lang')!==locale)await at('#lang').click();
+  assert.equal(await at('html').getAttribute('lang'),locale);
   await fixture(p);await waitForPage(p);
   assert.match(await at('#viewerTitle').textContent(),/2 → 2/);
   assert.equal(await at('#changed').textContent(),'1');
