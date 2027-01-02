@@ -228,7 +228,7 @@ For use with the network completely disconnected, open the generated `dist/index
 
 | Library | Version | License | Purpose |
 | --- | ---: | --- | --- |
-| PDF.js (`pdfjs-dist`) | 6.2.108 | Apache-2.0 | PDF loading, text extraction, rendering, CMaps, fonts, and related support assets |
+| PDF.js (`pdfjs-dist`) | 6.5.438 | Apache-2.0 | PDF loading, text extraction, rendering, CMaps, fonts, and related support assets |
 
 Page matching, alignment correction, pixel diffing, change-region detection, text diff presentation, and viewer zoom are implemented by the app. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dependency details.
 

@@ -3,7 +3,7 @@
 ## Mozilla PDF.js / pdfjs-dist
 
 - Package: `pdfjs-dist`
-- Version: `6.2.108`
+- Version: `6.5.438`
 - Project: Mozilla PDF.js
 - License: Apache License 2.0
 

@@ -227,7 +227,7 @@ HTML内の `pdf-compare.invalid` は埋め込みPDF.jsアセットを識別す�
 
 | ライブラリ | バージョン | ライセンス | 用途 |
 | --- | ---: | --- | --- |
-| PDF.js (`pdfjs-dist`) | 6.2.108 | Apache-2.0 | PDF読み込み、文字抽出、描画、CMap・フォント等の処理 |
+| PDF.js (`pdfjs-dist`) | 6.5.438 | Apache-2.0 | PDF読み込み、文字抽出、描画、CMap・フォント等の処理 |
 
 ページ対応付け、位置ずれ補正、ピクセル差分、変更領域抽出、テキスト差分、ズームUIはアプリ側で実装しています。詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を確認してください。
 

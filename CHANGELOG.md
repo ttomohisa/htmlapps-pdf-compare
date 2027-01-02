@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.5 - 2027-01-02
+
+- Update the embedded PDF.js engine from 6.2.108 to 6.5.438. The worker, fonts, CMaps and decoder assets are still loaded locally from the same HTML. Refresh the bundled license notices.
+- Update preview-only tools to Playwright 1.66.1 and Wrangler 4.177.0. Neither tool is included in the app.
+
 ## 1.1.4 - 2026-12-31
 
 - Show the selected render quality beside its label and keep the alignment offset in Page analysis.

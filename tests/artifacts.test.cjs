@@ -52,7 +52,7 @@ test('Help shows the app license and the PDF.js notices from the pinned package'
  const expected=JSON.parse(read('dependencies.json')).dependencies.find(d=>d.id==='pdfjs');
  const files=['LICENSE','cmaps/LICENSE','iccs/LICENSE','standard_fonts/LICENSE_FOXIT',
   'standard_fonts/LICENSE_LIBERATION','wasm/LICENSE_JBIG2','wasm/LICENSE_OPENJPEG',
-  'wasm/LICENSE_PDFJS_JBIG2','wasm/LICENSE_PDFJS_OPENJPEG','wasm/LICENSE_PDFJS_QCMS','wasm/LICENSE_QCMS'];
+  'wasm/LICENSE_PDFJS_JBIG2','wasm/LICENSE_PDFJS_OPENJPEG','wasm/LICENSE_PDFJS_QCMS','wasm/LICENSE_PDFJS_QUICKJS','wasm/LICENSE_QCMS','wasm/LICENSE_QUICKJS'];
  for(const name of ['pdf-compare.html','dist/index.html']){
   const manifest=JSON.parse(data(read(name),'build-manifest'));
   assert.equal(manifest.app.licenseText.replace(/\r\n/g,'\n'),read('LICENSE'));

@@ -6,65 +6,75 @@
   "includeNotices": true,
   "bundled": [
     {
-      "name": "pdfjs-dist 6.2.108 · cmaps/LICENSE",
+      "name": "pdfjs-dist 6.5.438 · cmaps/LICENSE",
       "file": "licenses/bundled/pdfjs-dist-cmaps-LICENSE.txt",
       "sha256": "8f49ad6978ee143a3f754a3e1c0804a7af54da8a5279f171be19dd124a444d72"
     },
     {
-      "name": "pdfjs-dist 6.2.108 · iccs/LICENSE",
+      "name": "pdfjs-dist 6.5.438 · iccs/LICENSE",
       "file": "licenses/bundled/pdfjs-dist-iccs-LICENSE.txt",
       "sha256": "469d87b5fa48f8aaf69e25f4fcac3a309c97dbb7d561b917638abdb640e004d9"
     },
     {
-      "name": "pdfjs-dist 6.2.108",
+      "name": "pdfjs-dist 6.5.438",
       "file": "licenses/bundled/pdfjs-dist-LICENSE.txt",
       "sha256": "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe"
     },
     {
-      "name": "pdfjs-dist 6.2.108 · standard_fonts/LICENSE_FOXIT",
+      "name": "pdfjs-dist 6.5.438 · standard_fonts/LICENSE_FOXIT",
       "file": "licenses/bundled/pdfjs-dist-standard_fonts-LICENSE_FOXIT.txt",
       "sha256": "3d5ba113337fdca0cc5805f78dc41e5dd700aafb77e68bb37e54a1c0b16f4e00"
     },
     {
-      "name": "pdfjs-dist 6.2.108 · wasm/LICENSE_JBIG2",
+      "name": "pdfjs-dist 6.5.438 · wasm/LICENSE_JBIG2",
       "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_JBIG2.txt",
       "sha256": "a09def2a0a251705320a5eaf16ea8fc0ea4fc2a654d6a3eeac01c5c5ce97afd1"
     },
     {
-      "name": "pdfjs-dist 6.2.108 · standard_fonts/LICENSE_LIBERATION",
+      "name": "pdfjs-dist 6.5.438 · standard_fonts/LICENSE_LIBERATION",
       "file": "licenses/bundled/pdfjs-dist-standard_fonts-LICENSE_LIBERATION.txt",
-      "sha256": "f2aa74b82c7ba53b13366293c46d01972d4fa6fcfc3f895a08e94c85053537db"
+      "sha256": "baaac5562d66bafe791dd71207447a721a6f2eddd44a8622f7eabdd3dbac864a"
     },
     {
-      "name": "pdfjs-dist 6.2.108 · wasm/LICENSE_OPENJPEG",
+      "name": "pdfjs-dist 6.5.438 · wasm/LICENSE_OPENJPEG",
       "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_OPENJPEG.txt",
       "sha256": "c6eabdaa28c0bf5e77d7b6cce35bff0a1a0397448a8facbe33e6297bbf4a0c05"
     },
     {
-      "name": "pdfjs-dist 6.2.108 · wasm/LICENSE_PDFJS_JBIG2",
+      "name": "pdfjs-dist 6.5.438 · wasm/LICENSE_PDFJS_JBIG2",
       "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_PDFJS_JBIG2.txt",
       "sha256": "e56959853f2b7763bc22e521184717965e7164ffb439ca63c2b0689a3eaf76bd"
     },
     {
-      "name": "pdfjs-dist 6.2.108 · wasm/LICENSE_PDFJS_OPENJPEG",
+      "name": "pdfjs-dist 6.5.438 · wasm/LICENSE_PDFJS_OPENJPEG",
       "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_PDFJS_OPENJPEG.txt",
       "sha256": "5b8278280548d21c84c86195843a1dee213884e72e9be62649ec60d28f239f9a"
     },
     {
-      "name": "pdfjs-dist 6.2.108 · wasm/LICENSE_PDFJS_QCMS",
+      "name": "pdfjs-dist 6.5.438 · wasm/LICENSE_PDFJS_QCMS",
       "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_PDFJS_QCMS.txt",
-      "sha256": "957ebc64fd79b5acc520911a759242315ddb176384d5203739559fb78e4e4c9c"
+      "sha256": "1847e0e0698142ed4347c1441a9fa81c8fbddd44b1d8bbcd5e3647f991759d7f"
     },
     {
-      "name": "pdfjs-dist 6.2.108 · wasm/LICENSE_QCMS",
+      "name": "pdfjs-dist 6.5.438 · wasm/LICENSE_QCMS",
       "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_QCMS.txt",
       "sha256": "15ded6b861790e9ebffe2092617ef711e08ebaead94232394dbd972546beabe4"
+    },
+    {
+      "name": "pdfjs-dist 6.5.438 · wasm/LICENSE_PDFJS_QUICKJS",
+      "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_PDFJS_QUICKJS.txt",
+      "sha256": "680a6c9ef5da06b32e475cbe15f6034cee5bf65a9d236c07c40c2484c1ff5767"
+    },
+    {
+      "name": "pdfjs-dist 6.5.438 · wasm/LICENSE_QUICKJS",
+      "file": "licenses/bundled/pdfjs-dist-wasm-LICENSE_QUICKJS.txt",
+      "sha256": "75d2f533e9cbb5349967e066c2fb79f9a5a9b29edb06eabc84e1d00af8709c4a"
     }
   ],
   "sources": [
     {
-      "component": "pdfjs-dist 6.2.108",
-      "sha256": "b3e68d5cda70551a90b3f771419d379e20fc788ce056fa32de73608e01df47f4"
+      "component": "pdfjs-dist 6.5.438",
+      "sha256": "7461aefcd27c4ef0dd76f9ca5760f09466eb6b3f934432670c12132e7b3d6faa"
     }
   ]
 }
