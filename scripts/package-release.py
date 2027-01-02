@@ -1,4 +1,4 @@
-"""Build a repeatable release archive from the exact checked-in PDF Compare HTML."""
+"""Package one verified publication for Pages and Release from the exact checkout."""
 import argparse
 import base64
 import gzip
@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = "ttomohisa/htmlapps-pdf-compare"
 ASSETS = ("index.html", "index.self-extract.html", "dependency-manifest.json",
           "self-extract-manifest.json")
+SITE_FILES = ASSETS + (".nojekyll",)
 
 
 def require(ok, reason):
@@ -153,31 +154,21 @@ def package(commit, validated, output):
         for dest in re.findall(r"\]\(([^)]+)\)",entries[doc].decode()):
             if not dest.startswith(("https:","http:","#")):
                 require(dest.partition("#")[0] in entries,"Missing ZIP link: " + dest)
-    # The fresh wrapper contains its new build time. Wrap the checked-in HTML
-    # instead so retries for the same SHA produce identical downloads.
-    with tempfile.TemporaryDirectory(prefix="pdf-compare-release-") as temp:
-        temp = Path(temp)
-        source, wrapper = temp/"index.html", temp/"index.self-extract.html"
-        source.write_bytes(committed)
-        subprocess.run(["pwsh","-NoProfile","-File",str(ROOT/"scripts"/"build-self-extract.ps1"),
-                        "-InputPath",str(source),"-OutputPath",str(wrapper),
-                        "-AppName",config["name"],"-AppNameJa",config["nameJa"]],cwd=ROOT,check=True)
-        packed = wrapper.read_bytes().replace(b"\r\n", b"\n")
-        self_manifest = json.loads((temp/ASSETS[3]).read_bytes())
-        self_manifest["output"].update(bytes=len(packed),sha256=sha(packed))
-        check_wrapper(committed, packed, self_manifest)
-        self_manifest["generatedAtUtc"] = built["generatedAtUtc"]
-    entries.update({"dist/"+name:data for name,data in zip(ASSETS,(committed,packed,json_bytes(built),json_bytes(self_manifest)))})
-    entries["RELEASE.json"] = json_bytes({"repository":REPO,"tag":tag,"commit":commit,"htmlSha256":sha(committed)})
+    # Preserve the actual validated build time, exact revision and manifest bytes.
+    # Pages and Release share these files; retry verification uses the retained
+    # artifact, not a newly generated HTML from the same commit.
+    require((validated / ".nojekyll").read_bytes() == b"", "Missing or nonempty .nojekyll")
+    entries.update({"dist/" + name: (validated / name).read_bytes() for name in ASSETS})
+    entries["RELEASE.json"] = json_bytes({"repository":REPO,"tag":tag,"commit":commit,"htmlSha256":sha(fresh)})
     require(all(entries.values()),"Empty release entry")
     output.mkdir(exist_ok=True,parents=True)
     prefix = "htmlapps-pdf-compare-" + tag
     files = [output/(prefix+suffix) for suffix in (".html",".self-extract.html",".zip")]
     checksums = output/"SHA256SUMS.txt"
     require(set(output.iterdir()) <= set(files+[checksums]),"Unexpected files in release output")
-    files[0].write_bytes(committed)
-    files[1].write_bytes(packed)
-    date = datetime.fromisoformat(built["generatedAtUtc"][:19]).timetuple()[:6]
+    files[0].write_bytes(fresh)
+    files[1].write_bytes(fresh_wrapper)
+    date = datetime.fromisoformat(fresh_built["generatedAtUtc"][:19]).timetuple()[:6]
     with ZipFile(files[2],"w") as archive:
         for name,content in entries.items():
             info = ZipInfo(name,date);info.create_system=3;info.external_attr=0o100644<<16
@@ -187,10 +178,24 @@ def package(commit, validated, output):
                 all(archive.read(name)==value for name,value in entries.items()),"ZIP failed verification")
     checksums.write_bytes("".join(f"{sha(file.read_bytes())}  {file.name}\n" for file in files).encode("ascii"))
     digest=sha(checksums.read_bytes())
-    if os.getenv("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as handle:
-            print("digest="+digest,file=handle)
     print(f"Verified {tag} from {commit}: {len(entries)} ZIP entries; SHA256SUMS.txt {digest}")
+    return digest
+
+
+def verify_package(commit, validated, output):
+    require(set(path.name for path in validated.iterdir()) == set(SITE_FILES),
+            "Expected exactly the verified flat site files")
+    require(all(path.is_file() and not path.is_symlink() for path in validated.iterdir()),
+            "Unexpected site file type")
+    with tempfile.TemporaryDirectory(prefix="pdf-compare-package-") as directory:
+        expected = Path(directory)
+        digest = package(commit, validated, expected)
+        require(set(path.name for path in output.iterdir()) == set(path.name for path in expected.iterdir()),
+                "Unexpected release file names")
+        require(all(path.is_file() and not path.is_symlink() and
+                    path.read_bytes() == (expected / path.name).read_bytes() for path in output.iterdir()),
+                "Artifact Release files differ from the validated site")
+        return digest
 
 
 if __name__ == "__main__":
@@ -198,5 +203,10 @@ if __name__ == "__main__":
     args.add_argument("--commit",required=True)
     args.add_argument("--validated",type=Path,default=ROOT/"dist")
     args.add_argument("--output",type=Path,default=ROOT/"dist"/"release")
-    package(**vars(args.parse_args()))
-
+    args.add_argument("--verify", action="store_true", help="Verify retained site and Release bytes without rewriting them")
+    options = vars(args.parse_args())
+    run = verify_package if options.pop("verify") else package
+    digest = run(**options)
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as handle:
+            print("digest="+digest,file=handle)

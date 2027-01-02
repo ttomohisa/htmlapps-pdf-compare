@@ -140,6 +140,11 @@ async function checkPageControls(p,locale){
  assert.equal(await current.locator('.page-title').textContent(),await at('#viewerTitle').textContent());
  assert.ok(await current.evaluate(el=>document.activeElement===el),'page navigation retains focus');
  assert.match(await at('#viewerTitle').textContent(),ja?/追加/:/Added/);
+ await at('#stage canvas').first().waitFor();
+ assert.match(await at('#textDiff').textContent(),ja?/追加ページの抽出テキスト/:/Text from the added page/);
+ assert.match(await at('#textDiff .diff-add').textContent(),/Additional page for the example Supplementary item/);
+ assert.equal(await at('#textDiff .diff-del').count(),0);
+
  await at('#quality').selectOption('high');
  await at('#stage canvas').first().waitFor();
  assert.equal(await at('#qualityValue').textContent(),ja?'高精細':'High');
@@ -197,6 +202,9 @@ async function run(browser,viewport,locale,variant,base=''){
   await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+move,y,{steps:6});await p.mouse.up();
   const value=Number(await slider.getAttribute('aria-valuenow'));
   assert.ok(Math.abs(value-(10+move/scene.width*100))<=2,'drag maps to zoomed PDF: '+value);
+  await p.mouse.move(x+move/2,y);
+  assert.equal(Number(await slider.getAttribute('aria-valuenow')),value,'released pointer no longer moves the divider');
+
   await at('#zoomFit').click();assert.equal(Number(await slider.getAttribute('aria-valuenow')),value,'zoom keeps split');
   if((process.env.PDF_COMPARE_ENGINE||'chromium')==='chromium'&&viewport.width<=390&&variant==='index.html')await checkTouch(ctx,p);
   await at('#changeNext').click();
