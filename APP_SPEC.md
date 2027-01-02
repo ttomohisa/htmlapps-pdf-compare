@@ -25,18 +25,19 @@ A user selects a before and after PDF, the app automatically pairs corresponding
 
 ## 4. Functional requirements
 
-- Local-only PDF parsing/rendering.
-- Embed PDF.js support assets required for Japanese/CID fonts (CMaps, standard fonts, required WASM, ICC profiles) in a gzip-compressed asset bundle.
+- Local-only PDF parsing/rendering. A page with a failed render or unresolved/null image dependency is unverified, never assumed visually identical. The text comparison and confirmed text changes remain available. CSV records visual_status independently of text_status and detailed calculation status.
+- Embed PDF.js support assets required for Japanese/CID fonts and image decoding (CMaps, standard fonts, required WASM, JPEG 2000/JBIG2 JavaScript fallbacks, ICC profiles) in a gzip-compressed asset bundle. Native WebAssembly compilation is allowed; external connections remain forbidden, and only the two bundled decoder fallbacks are resolved to Blob module URLs.
 - Exclude PDF.js `image_decoders` and QuickJS evaluator assets because this app does not import or use them.
 - Bilingual Japanese/English UI.
 - Automatic inserted/deleted page-aware matching.
 - Visual and text similarity in matching. Read PDF.js text streams directly if async iteration is unavailable or standard extraction fails. Successful extraction with nothing to read is distinct from a failed extraction. Failed text extraction leaves similarity unknown, does not prevent visual comparison, and never produces a “nearly identical” assessment by itself.
 - Translation alignment before detailed pixel comparison.
-- Difference regions, visual percentage, and a text diff with underlined additions and struck-through deletions. The inline comparison covers up to 900 tokens per side.
+- Difference regions, visual percentage, and a text diff with underlined additions and struck-through deletions. Extracted-text change detection is case-sensitive; tolerant fingerprints are for pairing only. The inline comparison removes common prefix and suffix before comparing at most 900 tokens per side in the remaining section. Mark omitted unresolved text explicitly.
 - The difference arrows step through the current page’s detected areas in reading order; the numbered list jumps to any region. Selection switches to the Diff view, highlights the region and centers it within the available viewport and scroll bounds. Maintain the selection through zoom.
 - Provide touch-friendly controls for 50–400% manual zoom. Click the percentage or press 0 to restore the default width at 100%. Fit to view uses the available width and height, including both pages in Side by side, and can go below 50%. Refit on page, mode and window size changes until manual zoom resumes.
 - Slider mode has a directly draggable vertical divider with a 44px hit area and keyboard controls (arrows, Page Up/Down, Home/End). Touch gestures outside the handle and vertical gestures on it still scroll.
 - Prompt for a password when opening a protected PDF. Give the reset and password dialogs and password input accessible names. Mark the current page in the list and retain keyboard focus during page navigation.
+- The text pane displays extracted text from an added or removed page, with the appropriate change marking. It distinguishes unsuccessful extraction from a page with no extractable text. Text similarity is not applicable to an unmatched page.
 - The render quality readout follows the selected setting and language even when the filtered list is empty. Show the alignment offset in Page analysis.
 - Changed/unverified filtering and keyboard/mobile navigation. An empty filter clears the viewer and current-page PNG action; returning to all pages selects a valid page. Dialogs, editable controls, composition, and reserved keyboard modifiers keep their native behavior.
 - Reset comparison settings to threshold 28, tiny-region suppression 0.03%, and Standard quality without clearing PDFs, page matching, selection, filter, view mode, or zoom. Reset at defaults is a no-op; a real change cancels stale detailed work and recomputes the visible selection once.
@@ -64,7 +65,7 @@ PDF bytes remain in browser memory. No analytics, telemetry, upload API, or runt
 
 ## 7. Performance
 
-Page matching uses compact thumbnails and text fingerprints. Keep only two rows of alignment scores and a byte per page combination for backtracking. Yield during long comparisons so reset and file replacement can interrupt matching. Full-resolution difference calculation is lazy and only runs for the selected page. High-quality rendering is user-selectable.
+Page matching uses compact RGB thumbnails and tolerant text fingerprints. Thumbnail percentages are approximate; show the latest detailed percentage for an inspected page when available. A detailed difference discovered in the viewer or full CSV promotes the page to Changed in the list, filter and report; detected changes remain recorded across viewer settings. A failed render marks visual status failed and prevents a nearly-identical conclusion even if the thumbnail compared successfully (a verified text change can still establish Changed). The alignment offset is the correction applied to the new image; equal candidates prefer the smallest displacement. Keep only two rows of alignment scores and a byte per page combination for backtracking. Yield during long comparisons so reset and file replacement can interrupt matching. Full-resolution difference calculation is lazy and only runs for the selected page. High-quality rendering is user-selectable.
 
 ## 8. Browser target
 
@@ -108,3 +109,7 @@ Pages and matching settings now have distinct names for assistive technology. Pr
 ## v1.1.3 — Interaction requirements
 
 With focus on a wide summary or zoomed preview, the arrow keys scroll horizontally. Outside these regions, left and right still switch pages.
+
+## v1.1.5 — Publication
+
+Only a main-branch version increment can publish a release. The Pages deployment and GitHub Release use the same verified HTML, self-extract distribution and manifest bytes with truthful build UTC and revision. Retry uses the original retained publication artifact; manual verification without publishing remains possible.

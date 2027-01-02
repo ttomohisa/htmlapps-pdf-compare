@@ -28,7 +28,7 @@ GitHub Pages delivers the initial HTML. After it loads, PDF parsing, page analys
 - Show visual-difference percentage, text similarity, and alignment offset per page
 - Group nearby changed pixels into clickable change regions
 - Show extracted-text differences when text is available in the PDF
-- Use **Changed / unverified** to show edited, added and removed pages, plus pages where text changes could not be verified
+- Use **Changed / unverified** to show edited, added and removed pages, plus pages where visual or text changes could not be verified
 - Tune the visual difference threshold and ignore tiny change regions
 - Switch between Standard and High render quality
 - **50–400% viewer zoom** plus Fit to view
@@ -48,19 +48,12 @@ GitHub Pages delivers the initial HTML. After it loads, PDF parsing, page analys
 
 Just [open the demo](https://ttomohisa.github.io/htmlapps-pdf-compare/). No installation or account is required.
 
-### Use it fully offline (advanced)
+### Use it offline
 
-1. Download or clone this repository.
-2. Run `build-standalone.bat` on Windows.
-3. The first build downloads the exact PDF.js version pinned in `dependencies.json` from the official npm registry.
-4. Copy the generated `dist/index.html` wherever you need it.
-5. Open that single file later without an internet connection.
+1. Download the ordinary or self-extracting HTML from [GitHub Releases](https://github.com/ttomohisa/htmlapps-pdf-compare/releases/latest).
+2. Open the downloaded HTML in a browser, even with no internet connection. If you downloaded the ZIP, extract it first and open `dist/index.html` (or `dist/index.self-extract.html`).
 
-```powershell
-.\build-standalone.bat
-```
-
-Python, Node.js, and a local web server are not required. The builder uses Windows PowerShell and `tar.exe`.
+No installation, build or web server is required. Developers who want to build from source can download or clone the repository, run `build-standalone.bat` on Windows and copy the generated `dist/index.html`. The first source build downloads the pinned PDF.js package.
 
 ## Usage
 
@@ -122,33 +115,32 @@ Manual zoom ranges from 50% to 400%. **Fit to view** can shrink pages further on
 | `-` | Zoom out |
 | `0` | Reset zoom to 100% |
 
+Added and removed pages also show all extracted text, marked as added or removed. A failed text extraction is reported separately from a page without extractable text.
+
 ## How comparison works
 
 PDF Compare does not rely on page numbers alone.
 
 1. Render a compact visual signature for every page
 2. Extract text where the PDF contains a text layer
-3. Calculate page similarity from appearance, text, and page proportions
+3. Calculate page similarity from color thumbnails, text fingerprints, and page proportions
 4. Align the two page sequences with dynamic programming
 5. Mark inserted and removed pages
 6. Lazily render only the selected page at detailed resolution
-7. Search for a small translation offset
+7. Search for and apply a small correction opposite the detected displacement (zero if no displacement can be established)
 8. Calculate pixel-level visual differences and change regions
 
-Detailed page comparison is lazy rather than eagerly rendering every page at high resolution, which helps reduce memory use on larger documents.
+Detailed page comparison is lazy rather than eagerly rendering every page at high resolution, which helps reduce memory use on larger documents. The overall and uninspected page percentages are thumbnail estimates; opening a page or calculating a full CSV updates its percentage to the detailed value. A detected text change or color-thumbnail change is marked Changed, and any additional visual difference found during detailed viewing or a full CSV export updates that status. Detected changes stay marked when changing viewing settings; reopen the PDFs to start a fresh comparison.
 
 ## Publish with GitHub Pages
 
-The repository includes a workflow that builds the fully embedded HTML and deploys it to GitHub Pages automatically.
+Each version increase merged into `main` builds and validates one standalone publication for GitHub Pages and GitHub Releases.
 
-1. Push the repository to GitHub as `htmlapps-pdf-compare`.
-2. Open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
-3. Push to `main`, or manually run the deployment workflow from the Actions tab.
-4. After a successful deployment, the app is available at `https://ttomohisa.github.io/htmlapps-pdf-compare/`.
+1. Open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+2. A version increase on main deploys both HTML variants and their manifests; the published Release uses the byte-identical files.
+3. Only confirmed disabled Pages may skip deployment. A settings or API error fails instead of reporting a successful deployment.
 
-If Pages is not enabled yet, the workflow still builds the standalone artifacts and skips only the deployment step. Enable GitHub Actions as the Pages source, then re-run the workflow.
-
-Each push to `main` rebuilds `dist/index.html` and `dist/index.self-extract.html` from pinned dependencies, verifies the generated artifacts, and publishes the result only after the standalone checks pass.
+If publication fails, re-run the original main workflow before main advances and while its verified artifact is retained. A manually dispatched workflow validates the current build without deploying it or changing tags/Release assets. Build-input changes require a version increase; documentation-only changes do not create a new publication.
 
 ## Development and build layout
 
@@ -203,7 +195,7 @@ The generated HTML includes:
 - A Content Security Policy containing `connect-src 'none'`
 - External `fetch` blocking in the main thread
 - External `fetch` blocking inside the PDF.js worker
-- A virtual asset loader that serves CMaps, fonts, WASM, and related data only after the embedded gzip bundle is unpacked locally
+- A virtual asset loader that serves CMaps, fonts, WASM, and related data only after the embedded gzip bundle is unpacked locally. JPEG 2000 and JBIG2 decoders are bundled; their JavaScript fallbacks are loaded from local Blob URLs.
 - Blob-based loading for the embedded PDF.js module and worker
 
 The GitHub Pages version requires an initial HTML request, but the PDFs selected by the user and the comparison results are not transmitted by the app.
@@ -212,15 +204,17 @@ For use with the network completely disconnected, open the generated `dist/index
 
 `pdf-compare.invalid` is an internal virtual asset key used by the embedded PDF.js asset loader. It is never contacted as a network host.
 
+The CSV column `visual_status` records `available`, `failed`, or `not_applicable`; unavailable visual metrics are left blank.
+
 ## Limitations
 
 - OCR is not included. Scanned PDFs can be compared visually, but image-only text is not available to the text-diff feature.
-- If text extraction fails, text changes are marked unverified. A scan or a page with no text can still be compared visually.
+- If text extraction fails, text changes are marked unverified. A scan or a page without extracted text can still be compared visually. If an image or page cannot be rendered completely, visual differences are unverified rather than interpreted as zero. Already verified text changes remain visible.
 - This is not a forensic checker for internal PDF objects such as digital signatures, forms, annotations, or object structure.
 - Two PDFs with the same rendered appearance but different internal structure will generally be treated as visually identical.
 - PDFs containing unusual image formats or font configurations may render differently from another PDF viewer.
 - Large, image-heavy documents and High-quality rendering can consume substantial device memory.
-- The inline text diff compares up to the first 900 extracted tokens per side on each page. For long pages, check the visual diff as well.
+- The inline text diff distinguishes uppercase from lowercase. It excludes the identical beginning and end of the extracted text, then compares up to 900 tokens per side in the remaining section. If […] is shown, that section is not fully compared; check the visual diff as well.
 - PDF.js uses bundled standard fonts. With non-embedded fonts, typefaces and visual difference percentages may vary between viewers.
 - The standard HTML also uses `DecompressionStream` to unpack the compressed embedded assets; current Chrome, Edge, Firefox, and Safari are recommended.
 
@@ -244,7 +238,7 @@ Licensed under the [MIT License](LICENSE).
 
 ## GitHub Releases
 
-A version increase on main runs the build and release checks at the pushed commit, then creates the tag and Release. The downloadable assets are the ordinary HTML, self-extracting HTML, ZIP, and SHA256SUMS.txt. Pull requests run the checks without publishing. A push with no version change does not create a Release.
+A version increase on main runs the build and release checks at the pushed commit. Pages and Release share one verified artifact; the tag identifies the exact commit. The downloadable assets are the ordinary HTML, self-extracting HTML, ZIP, and SHA256SUMS.txt. Pull requests run the checks without publishing. A push with no version change does not create a Release.
 
 ## Version and licensing
 

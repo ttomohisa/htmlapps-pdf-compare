@@ -33,6 +33,7 @@ function templateShape(html){
 }
 test('tracked standalone has the current application and styles',()=>{
  const html=read('pdf-compare.html');
+ assert.match(html,/data-revision=""/, "The tracked file cannot reference a preceding commit");
  assert.equal(templateShape(html),source);
  assert.equal(appScript(html),appScript(source));assert.equal(stylesheet(html),stylesheet(source));
  assert.deepEqual(JSON.parse(data(html,'app-config')),JSON.parse(read('app.config.json')));

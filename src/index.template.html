@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f5f5f2">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <title>PDF Compare</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%20role=%22img%22%20aria-label=%22PDF%20Compare%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2216%22%20fill=%22%2316624f%22/%3E%3Crect%20x=%2211%22%20y=%229%22%20width=%2226%22%20height=%2231%22%20rx=%223%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%223%22/%3E%3Crect%20x=%2227%22%20y=%2214%22%20width=%2226%22%20height=%2231%22%20rx=%223%22%20fill=%22%2316624f%22%20stroke=%22%23fff%22%20stroke-width=%223%22/%3E%3Ctext%20x=%2231%22%20y=%2232%22%20fill=%22%23fff%22%20font-family=%22Arial,Helvetica,sans-serif%22%20font-size=%229%22%20font-weight=%22700%22%3EPDF%3C/text%3E%3Cpath%20d=%22M14%2054h36M14%2054l6-5M14%2054l6%205M50%2054l-6-5M50%2054l-6%205%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%223%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <style>
@@ -311,14 +311,17 @@ dialog::backdrop{background:rgba(15,17,14,.52);backdrop-filter:blur(4px)}.dialog
   <h3 data-i18n="helpHowTitle">使い方</h3>
   <ol>
     <li data-i18n="help1">変更前と変更後のPDFを選ぶと、比較が始まります。</li>
-    <li data-i18n="help2">「変更・未確認のみ」には、変更・追加・削除されたページと、文字を読み取れず判定できなかったページが含まれます。</li>
+    <li data-i18n="help2">「変更・未確認のみ」には、変更・追加・削除されたページと、画像や文字の変更を確認できなかったページが含まれます。</li>
     <li data-i18n="help3">ページを選び、「左右」で見比べたり、＋で拡大したりできます。</li>
   </ol>
   <p data-i18n="helpKeyboard">Tabキーで比較結果の概要やPDFプレビューに移動できます。内容が横に収まらないときは、左右キーでスクロールできます。</p>
   <p data-i18n="helpKeys">通常は左右キーでページを切り替えます。スライダーの境界線を選択中は、左右キーで線を動かせます。</p>
   <p data-i18n="helpZoom">＋と−で倍率を変え、倍率の数字を押すか、0キーで100%に戻せます。「画面に合わせる」でページ全体を表示します。</p>
   <h3 data-i18n="helpDiffTitle">差分の見方</h3>
+  <p data-i18n="helpUnmatchedText">追加・削除されたページも、抽出した文字をまとめて表示します。文字がないページや読み取れなかったページは、その状態を表示します。</p>
   <p data-i18n="helpDiff">ページの小さなずれは自動で補正します。テキスト差分では、削除した文字に取り消し線、追加した文字に下線が付きます。</p>
+  <p data-i18n="helpEvidence">全体の割合は縮小画像からの概算です。ページを開くか全ページCSVを保存すると、そのページの正確な差分率を計算し、変更判定を更新します。感度や表示品質を変更しても、見つかった変更の記録は残ります。</p>
+  <p data-i18n="helpTextLimit">テキスト差分は共通の先頭と末尾を除き、変更部分を片側900単位まで比較します。[…] の表示があるときは、見た目の差分も確認してください。</p>
   <p data-i18n="help4">薄い線や小さな違いを拾うには、「差分感度」の値を下げてください。</p>
   <p data-i18n="helpSettings">「比較設定を初期値へ」で感度、無視する差分の大きさ、表示品質を元に戻せます。</p>
   <p data-i18n="helpNavigation">差分の矢印で変更箇所へ移動します。「スライダー」はPDF上の境界線を左右に動かします。</p>
@@ -402,6 +405,7 @@ const app=JSON.parse($("app-config").textContent),manifest=JSON.parse($("build-m
 const I={
 ja:{
   unverified:"未確認",
+  visualUnavailable:"画像を正しく描画できなかったため、視覚差分は未確認です。",
   visuallySimilar:"見た目はほぼ同じ",
   textAbsent:"文字なし",
   textUnavailable:"文字を読み取れなかったため、文字の変更は確認できません。見た目の差分をご確認ください。",
@@ -473,11 +477,14 @@ ja:{
   helpTitle:"使い方と注意事項",
   helpHowTitle:"使い方",
   help1:"変更前と変更後のPDFを選ぶと、比較が始まります。",
-  help2:"「変更・未確認のみ」には、変更・追加・削除されたページと、文字を読み取れず判定できなかったページが含まれます。",
+  help2:"「変更・未確認のみ」には、変更・追加・削除されたページと、画像や文字の変更を確認できなかったページが含まれます。",
+  helpUnmatchedText:"追加・削除されたページも、抽出した文字をまとめて表示します。文字がないページや読み取れなかったページは、その状態を表示します。",
   help3:"ページを選び、「左右」で見比べたり、＋で拡大したりできます。",
   helpKeyboard:"Tabキーで比較結果の概要やPDFプレビューに移動できます。内容が横に収まらないときは、左右キーでスクロールできます。",
   helpKeys:"通常は左右キーでページを切り替えます。スライダーの境界線を選択中は、左右キーで線を動かせます。",
   helpZoom:"＋と−で倍率を変え、倍率の数字を押すか、0キーで100%に戻せます。「画面に合わせる」でページ全体を表示します。",
+  helpEvidence:"全体の割合は縮小画像からの概算です。ページを開くか全ページCSVを保存すると、そのページの正確な差分率を計算し、変更判定を更新します。感度や表示品質を変更しても、見つかった変更の記録は残ります。",
+  helpTextLimit:"テキスト差分は共通の先頭と末尾を除き、変更部分を片側900単位まで比較します。[…] の表示があるときは、見た目の差分も確認してください。",
   help4:"薄い線や小さな違いを拾うには、「差分感度」の値を下げてください。",
   helpPrivacy:"PDFや比較結果はサーバーに送信しません。",
   helpDiffTitle:"差分の見方",
@@ -512,7 +519,10 @@ ja:{
   unchanged:"ほぼ同じ",
   comparing:"詳細差分を計算中…",
   noText:"抽出できるテキストがありません。",
-  noTextChange:"抽出テキストに大きな差はありません。",
+  addedText:"追加ページの抽出テキスト",
+  deletedText:"削除ページの抽出テキスト",
+  noTextChange:"抽出テキストに差はありません。",
+  textDiffIncomplete:"変更部分が長いため、一部のテキスト差分は表示できません。[…] の部分は未確認です。",
   region:"差分",
   regionCount:"{n}か所の変更領域",
   saved:"保存しました。",
@@ -540,6 +550,7 @@ ja:{
 },
 en:{
   unverified:"Unverified",
+  visualUnavailable:"The page could not be rendered completely. Visual changes are unverified.",
   visuallySimilar:"Visually similar",
   textAbsent:"No text",
   textUnavailable:"The text could not be read, so text changes are unverified. Check the visual comparison.",
@@ -611,11 +622,14 @@ en:{
   helpTitle:"How to use & notes",
   helpHowTitle:"How to use",
   help1:"Choose the original and revised PDFs to start comparing.",
-  help2:"Select “Changed / unverified” to see edits, additions, removals and pages where text changes could not be verified.",
+  help2:"Select “Changed / unverified” to see edits, additions, removals and pages where visual or text changes could not be verified.",
+  helpUnmatchedText:"Added and removed pages show any extracted text from the available page. Pages without extractable text and pages whose text could not be read are identified separately.",
   help3:"Select a page. Use Side by side to compare the originals or + to zoom in.",
   helpKeyboard:"Press Tab to focus the comparison summary or PDF preview. If the content is wider than the focused area, use the left and right arrow keys to scroll it.",
   helpKeys:"Normally, the left and right arrow keys switch pages. When the slider handle has focus, they move the divider.",
   helpZoom:"Use + and − to zoom. Click the percentage or press 0 to return to 100%. Choose “Fit to view” to see the whole page.",
+  helpEvidence:"Overall and uninspected page percentages are thumbnail estimates. Opening a page or exporting a full CSV calculates its detailed difference percentage and updates its change status. Changes already found remain recorded when you adjust sensitivity or render quality.",
+  helpTextLimit:"The text diff skips an identical beginning and end, then compares up to 900 tokens per side in the changed section. If […] is shown, also check the visual comparison.",
   help4:"Lower the difference threshold to pick up fainter marks.",
   helpPrivacy:"Your PDFs and results stay in this browser.",
   helpDiffTitle:"Understanding the diff",
@@ -650,7 +664,10 @@ en:{
   unchanged:"Nearly identical",
   comparing:"Calculating detailed differences…",
   noText:"No extractable text is available.",
-  noTextChange:"No substantial extracted-text change was found.",
+  addedText:"Text from the added page",
+  deletedText:"Text from the removed page",
+  noTextChange:"No extracted-text change was found.",
+  textDiffIncomplete:"The changed passages are too long to compare in full here. Text marked […] is unverified.",
   region:"Change",
   regionCount:"{n} change regions",
   saved:"Saved.",
@@ -718,7 +735,15 @@ const mimeFor=path=>/\.wasm$/i.test(path)?"application/wasm":/\.(mjs|js)$/i.test
 const responseForAsset=url=>{if(typeof url!=="string"||!url.startsWith(PDFJS_BASE))return null;const key=decodeURIComponent(url.slice(PDFJS_BASE.length)),encoded=supportAssets[key];if(typeof encoded!=="string")return new Response("Embedded PDF.js asset not found",{status:404});return new Response(b64Blob(encoded,mimeFor(key)),{status:200,headers:{"Content-Type":mimeFor(key),"Cache-Control":"public, max-age=31536000, immutable"}})};
 const previousFetch=globalThis.fetch?.bind(globalThis);globalThis.fetch=async(input,init)=>{const url=typeof input==="string"?input:input?.url,embedded=responseForAsset(url);if(embedded)return embedded;throw new TypeError("External network access is disabled in PDF Compare.")};
 const workerPrelude=`const pdfjsAssetBase=${JSON.stringify(PDFJS_BASE)};const pdfjsAssets=${JSON.stringify(supportAssets)};const __decodeBase64Bytes__=value=>{const binary=atob(String(value||"")),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return bytes};const __assetMimeType__=path=>/\\.wasm$/i.test(path)?"application/wasm":/\\.(mjs|js)$/i.test(path)?"text/javascript":/\\.json$/i.test(path)?"application/json":/\\.ttf$/i.test(path)?"font/ttf":/\\.otf$/i.test(path)?"font/otf":/\\.pfb$/i.test(path)?"application/x-font-type1":"application/octet-stream";globalThis.fetch=async input=>{const url=typeof input==="string"?input:input?.url;if(typeof url==="string"&&url.startsWith(pdfjsAssetBase)){const key=decodeURIComponent(url.slice(pdfjsAssetBase.length)),encoded=pdfjsAssets[key];if(typeof encoded!=="string")return new Response("Embedded PDF.js asset not found",{status:404});return new Response(__decodeBase64Bytes__(encoded),{status:200,headers:{"Content-Type":__assetMimeType__(key),"Cache-Control":"public, max-age=31536000, immutable"}})}throw new TypeError("External network access is disabled in PDF Compare worker.")};\n`;
-const mainUrl=URL.createObjectURL(new Blob([await assetBytes(main)],{type:main.mime})),workerSource=workerPrelude+await b64Blob(worker.base64,worker.mime).text();S.workerUrl=URL.createObjectURL(new Blob([workerSource],{type:"text/javascript"}));
+// PDF.js loads its two optional pure-JS decoders with dynamic import, not fetch.
+ // Resolve just those imports to the corresponding bundled module. The pinned
+ // worker must have exactly one such import or the build's engine is incompatible.
+ const decoderImport=/`\$\{WasmImage\.#[A-Za-z_$][\w$]*\}\$\{this\._noWasmFilename\}`/g;
+ const workerModuleSource=await b64Blob(worker.base64,worker.mime).text();
+ if((workerModuleSource.match(decoderImport)||[]).length!==1)throw Error("Unsupported PDF.js decoder module layout");
+ const decoderPrelude=`const __pdfCompareDecoderUrls=new Map();function __pdfCompareDecoderUrl(name){if(name!=="openjpeg_nowasm_fallback.js"&&name!=="jbig2_nowasm_fallback.js")throw new Error("Unknown bundled PDF decoder");if(!__pdfCompareDecoderUrls.has(name)){const data=pdfjsAssets["wasm/"+name];if(typeof data!=="string")throw new Error("Missing bundled PDF decoder");__pdfCompareDecoderUrls.set(name,URL.createObjectURL(new Blob([__decodeBase64Bytes__(data)],{type:"text/javascript"})))}return __pdfCompareDecoderUrls.get(name)};\n`;
+ const mainUrl=URL.createObjectURL(new Blob([await assetBytes(main)],{type:main.mime})),workerSource=workerPrelude+decoderPrelude+workerModuleSource.replace(decoderImport,"__pdfCompareDecoderUrl(this._noWasmFilename)");
+ S.workerUrl=URL.createObjectURL(new Blob([workerSource],{type:"text/javascript"}));
 const pdfjs=await import(mainUrl);URL.revokeObjectURL(mainUrl);
 const useFakeWorker=async()=>{const workerModule=await import(S.workerUrl);globalThis.pdfjsWorker=workerModule;pdfjs.GlobalWorkerOptions.workerSrc=S.workerUrl};
 if(location.protocol==="file:"){await useFakeWorker()}else{try{S.workerPort=new Worker(S.workerUrl,{type:"module",name:"pdfjs-worker"});pdfjs.GlobalWorkerOptions.workerPort=S.workerPort}catch(workerError){console.warn("PDF.js module worker unavailable; using an embedded fake worker.",workerError);await useFakeWorker()}}
@@ -733,7 +758,8 @@ function isCurrent(scope){return !!scope && scope.active && S.comparison===scope
 function checkCurrent(scope){if(!isCurrent(scope))throw Error("cancelled")}
 function releaseCanvas(canvas){if(canvas){canvas.width=0;canvas.height=0}}
 function releaseDetail(detail){for(const key of ["oldCanvas","newCanvas","diffCanvas"])releaseCanvas(detail[key])}
-function clearStage(){for(const canvas of $("stage").querySelectorAll("canvas"))releaseCanvas(canvas);$("stage").innerHTML=""}
+let stopWipeDrag=null;
+function clearStage(){stopWipeDrag?.();for(const canvas of $("stage").querySelectorAll("canvas"))releaseCanvas(canvas);$("stage").innerHTML=""}
 function cancelRender(record){if(!record.cancelled){record.cancelled=true;try{record.task.cancel()}catch{}}}
 function cancelDetailJob(job){job.active=false;for(const record of job.renders)cancelRender(record)}
 function invalidateDetails(){
@@ -773,7 +799,7 @@ async function loadPdf(file,scope){
   const data=new Uint8Array(await file.arrayBuffer());checkCurrent(scope);
   // Resolve standard fonts through the embedded PDF.js worker, not a CSS URL
   // pointing at our virtual, non-network asset base.
-  const task=pdfjs.getDocument({data,worker:S.pdfWorker,cMapUrl:S.assetBase+"cmaps/",cMapPacked:true,standardFontDataUrl:S.assetBase+"standard_fonts/",wasmUrl:S.assetBase+"wasm/",iccUrl:S.assetBase+"iccs/",useWorkerFetch:true,useWasm:true,useSystemFonts:false,isEvalSupported:false,enableXfa:false,verbosity:0});
+  const task=pdfjs.getDocument({data,worker:S.pdfWorker,cMapUrl:S.assetBase+"cmaps/",cMapPacked:true,standardFontDataUrl:S.assetBase+"standard_fonts/",wasmUrl:S.assetBase+"wasm/",iccUrl:S.assetBase+"iccs/",useWorkerFetch:true,useWasm:true,useSystemFonts:false,isEvalSupported:false,enableXfa:false,stopAtErrors:true,disableWorkerRendering:true,verbosity:0});
   scope.loads.add(task);
   task.onPassword=(update,reason)=>{
     // Two encrypted inputs may ask at once. Present one prompt at a time.
@@ -786,7 +812,8 @@ async function loadPdf(file,scope){
   const doc=await task.promise;checkCurrent(scope);return doc;
 }
 function norm(s){return(s||"").normalize("NFKC").replace(/\s+/g," ").trim().toLowerCase()}
-function shingles(text){const s=norm(text).replace(/\s/g,"");if(!s)return new Set();if(s.length<3)return new Set([s]);const out=new Set(),step=Math.max(1,Math.floor(s.length/1800));for(let i=0;i<=s.length-3;i+=step)out.add(s.slice(i,i+3));return out}
+function comparisonNorm(s){return(s||"").normalize("NFC").replace(/\s+/g," ").trim()}
+function shingles(text,normalize=norm){const s=normalize(text).replace(/\s/g,"");if(!s)return new Set();if(s.length<3)return new Set([s]);const out=new Set(),step=Math.max(1,Math.floor(s.length/1800));for(let i=0;i<=s.length-3;i+=step)out.add(s.slice(i,i+3));return out}
 function jaccard(a,b){if(!a.size&&!b.size)return 1;if(!a.size||!b.size)return 0;let x=0,sm=a.size<b.size?a:b,lg=a.size<b.size?b:a;for(const v of sm)if(lg.has(v))x++;return x/(a.size+b.size-x)}
 async function renderPage(page,target,maxPixels=1800000,scope=S.comparison,job=null){
   checkCurrent(scope);if(job&&!isDetailCurrent(job))throw Error("cancelled");
@@ -796,15 +823,38 @@ async function renderPage(page,target,maxPixels=1800000,scope=S.comparison,job=n
   let record;
   try{
     const ctx=canvas.getContext("2d",{alpha:false,willReadFrequently:true});ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
-    record={task:page.render({canvasContext:ctx,viewport:vp,background:"white"}),cancelled:false};
+    // PDF.js can finish a render while substituting null for an undecodable image.
+    // Inspect only the dependencies of this render, not other pages' shared
+    // objects. Do not treat missing image data as a successful white canvas.
+    const dependencies=new Set(),dependencyOp=S.pdfjs?.OPS?.dependency;
+    record={task:page.render({canvasContext:ctx,viewport:vp,background:"white",
+      operationsFilter:(index,list)=>{
+        if(dependencyOp!==undefined&&list.fnArray[index]===dependencyOp)
+          for(const id of list.argsArray[index]||[])dependencies.add(id);
+        return true;
+      }
+    }),cancelled:false};
     scope.renders.add(record);job?.renders.add(record);
     await record.task.promise;checkCurrent(scope);if(job&&!isDetailCurrent(job))throw Error("cancelled");
+    for(const id of dependencies){
+      const pool=id.startsWith("g_")?page.commonObjs:page.objs;
+      if(!pool?.has(id)||pool.get(id)==null)throw Error("Incomplete PDF page rendering");
+    }
     return canvas;
   }catch(error){releaseCanvas(canvas);throw error}
   finally{if(record){scope.renders.delete(record);job?.renders.delete(record)}}
 }
-function signature(c,size=28){const x=document.createElement("canvas");x.width=size;x.height=size;const k=x.getContext("2d",{alpha:false,willReadFrequently:true});k.drawImage(c,0,0,size,size);const d=k.getImageData(0,0,size,size).data,a=new Uint8Array(size*size);for(let i=0,j=0;i<d.length;i+=4,j++)a[j]=Math.round(d[i]*.299+d[i+1]*.587+d[i+2]*.114);releaseCanvas(x);return a}
-function visual(a,b){let n=Math.min(a.length,b.length),sum=0;for(let i=0;i<n;i++)sum+=Math.abs(a[i]-b[i]);return Math.max(0,1-sum/(n*255))}
+function signature(c,size=28){const x=document.createElement("canvas");x.width=size;x.height=size;const k=x.getContext("2d",{alpha:false,willReadFrequently:true});k.drawImage(c,0,0,size,size);const d=k.getImageData(0,0,size,size).data,a=new Uint8Array(size*size*3);for(let i=0,j=0;i<d.length;i+=4){a[j++]=d[i];a[j++]=d[i+1];a[j++]=d[i+2]}releaseCanvas(x);return a}
+function visual(a,b){let n=Math.min(a.length,b.length),sum=0;if(!n)return null;for(let i=0;i<n;i++)sum+=Math.abs(a[i]-b[i]);return Math.max(0,1-sum/(n*255))}
+function localColorChange(a,b){
+  // A small, strongly changed area should not be diluted by the mean over the whole page.
+  // This pass is only for matched pairs, not every alignment cell.
+  for(let i=0;i+2<Math.min(a.length,b.length);i+=3){
+    const delta=(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]))/3;
+    if(delta>=28)return true;
+  }
+  return false;
+}
 
 async function readPageText(page,check=()=>{}){
   const textResult=parts=>{
@@ -838,22 +888,34 @@ async function readPageText(page,check=()=>{}){
 async function analyze(doc,labelKey,scope,start,span){
   const out=[];
   for(let i=1;i<=doc.numPages;i++){
-    checkCurrent(scope);const page=await doc.getPage(i);let thumb;
+    checkCurrent(scope);let page,thumb;
+    let text="",textState="failed",visualState="failed",aspect=1,sig=new Uint8Array(0);
     try{
-      checkCurrent(scope);const {text,textState}=await readPageText(page,()=>checkCurrent(scope));
-      checkCurrent(scope);thumb=await renderPage(page,96,260000,scope);checkCurrent(scope);
-      out.push({index:i,text,textState,shingles:shingles(text),signature:signature(thumb),aspect:thumb.width/thumb.height});
+      try{page=await doc.getPage(i);checkCurrent(scope)}catch{checkCurrent(scope)}
+      if(page){
+        ({text,textState}=await readPageText(page,()=>checkCurrent(scope)));
+        try{
+          const view=page.getViewport({scale:1});
+          if(view.width>0&&view.height>0)aspect=view.width/view.height;
+          thumb=await renderPage(page,96,260000,scope);checkCurrent(scope);
+          sig=signature(thumb);visualState="available";
+        }catch{checkCurrent(scope)}
+      }
+      out.push({index:i,text,textState,shingles:shingles(text),comparisonShingles:shingles(text,comparisonNorm),visualState,signature:sig,aspect});
       progress(start+span*i/doc.numPages);status("analyzing",false,{labelKey,page:i,total:doc.numPages});
-    }finally{releaseCanvas(thumb);page.cleanup()}
+    }finally{releaseCanvas(thumb);page?.cleanup()}
     await new Promise(r=>setTimeout(r,0));
   }
   checkCurrent(scope);return out;
 }
 function sim(a,b){
-  const vis=visual(a.signature,b.signature),asp=Math.max(0,1-Math.abs(a.aspect-b.aspect)/Math.max(a.aspect,b.aspect,.01));
+  const vis=a.visualState==="failed"||b.visualState==="failed"?null:visual(a.signature,b.signature),
+    asp=Math.max(0,1-Math.abs(a.aspect-b.aspect)/Math.max(a.aspect,b.aspect,.01));
   const textStatus=a.textState==="failed"||b.textState==="failed"?"unavailable":a.text.trim()||b.text.trim()?"compared":"no_text";
   const text=textStatus==="compared"?jaccard(a.shingles,b.shingles):null;
-  return {score:text===null?.92*vis+.08*asp:.54*vis+.38*text+.08*asp,visual:vis,text,textStatus};
+  // Use tolerant text fingerprints for pairing, not for deciding if the content changed.
+  const score=vis===null?(text===null?asp:.92*text+.08*asp):text===null?.92*vis+.08*asp:.54*vis+.38*text+.08*asp;
+  return {score,visual:vis,text,textStatus};
 }
 async function match(oldP,newP,scope){
   checkCurrent(scope);
@@ -895,10 +957,13 @@ async function match(oldP,newP,scope){
   let i=n,j=m;
   while(i>0||j>0){
     if(i>0 && j>0 && directions[i][j]===MATCH){
-      const a=oldP[i-1],b=newP[j-1],s=sim(a,b),quickDiff=Math.max(0,1-s.visual);
-      const changed=quickDiff>.014 || (s.textStatus==="compared" && norm(a.text)!==norm(b.text))
-        ?true:s.textStatus==="unavailable"?null:false;
-      pairs.push({oldIndex:i,newIndex:j,status:"matched",similarity:s.score,textSimilarity:s.text,textStatus:s.textStatus,quickDiff,changed});
+      const a=oldP[i-1],b=newP[j-1],s=sim(a,b),quickDiff=s.visual===null?null:Math.max(0,1-s.visual);
+      const textChanged=s.textStatus==="compared" && comparisonNorm(a.text)!==comparisonNorm(b.text);
+      // Compute the case-sensitive similarity once for the matched pair, not at every alignment cell.
+      const textSimilarity=s.textStatus==="compared"?(textChanged?Math.min(.999,jaccard(a.comparisonShingles||shingles(a.text,comparisonNorm),b.comparisonShingles||shingles(b.text,comparisonNorm))):1):null;
+      const pair={oldIndex:i,newIndex:j,status:"matched",similarity:s.score,textSimilarity,textStatus:s.textStatus,textChanged,quickDiff,quickChanged:quickDiff!==null&&(quickDiff>.014||localColorChange(a.signature,b.signature)),visualStatus:quickDiff===null?"failed":"available",detailedChanged:false,displayedDiff:null};
+      pair.changed=changeStatus(pair);
+      pairs.push(pair);
       i--;j--;
     }else if(i>0 && (j===0 || directions[i][j]===DELETE)){
       pairs.push({oldIndex:i,newIndex:null,status:"deleted",textSimilarity:null,textStatus:"not_applicable",quickDiff:1,changed:true});
@@ -946,7 +1011,38 @@ function updateFiles(){
     $(side+"Sub").textContent=f?bytes(f.size)+(doc?" · "+doc.numPages+" "+t("pages"):""):t("dropHint");
   }
 }
-function summary(){const matched=S.pairs.filter(p=>p.status==="matched"),changed=matched.filter(p=>p.changed===true).length,unknown=matched.filter(p=>p.changed===null).length,added=S.pairs.filter(p=>p.status==="added").length,deleted=S.pairs.filter(p=>p.status==="deleted").length,overall=matched.length?matched.reduce((x,p)=>x+p.quickDiff,0)/matched.length:0;$("pairs").textContent=matched.length;$("changed").textContent=changed;$("unknown").textContent=unknown;$("unknownCard").hidden=unknown===0;$("added").textContent=added;$("deleted").textContent=deleted;$("overall").textContent=(overall*100).toFixed(1)+"%"}
+// A detected difference stays visible when changing the viewer's sensitivity or quality.
+// A failed render is not evidence of similarity, even if its thumbnail looked unchanged.
+function changeStatus(pair){
+  if(pair.status!=="matched")return true;
+  if(pair.textChanged)return true;
+  if(pair.visualStatus==="failed")return null;
+  if(pair.quickChanged||pair.quickDiff>.014||pair.detailedChanged)return true;
+  return pair.textStatus==="unavailable"?null:false;
+}
+function updatePairEvidence(pair,detail){
+  if(pair.status!=="matched")return false;
+  const before=pair.changed,previousStatus=pair.visualStatus,previousDiff=pair.displayedDiff;
+  pair.visualStatus=detail?"available":"failed";pair.displayedDiff=detail?.diffPercent??null;
+  if(detail?.diffPercent>0)pair.detailedChanged=true;
+  pair.changed=changeStatus(pair);
+  return before!==pair.changed||previousStatus!==pair.visualStatus||previousDiff!==pair.displayedDiff;
+}
+function quickVisualLabel(pair){
+  if(pair.status!=="matched"||pair.visualStatus==="failed")return "";
+  const precise=pair.displayedDiff!=null,value=precise?pair.displayedDiff:pair.quickDiff;
+  if(value==null)return "";
+  const digits=precise?2:1,minimum=precise?.01:.1,percent=value*100;
+  return percent>0&&percent<minimum?"<"+minimum.toFixed(digits)+"%":percent.toFixed(digits)+"%";
+}
+function pageStatusLabel(pair){return pstatus(pair)+(quickVisualLabel(pair)?" · "+quickVisualLabel(pair):"")}
+function summary(){
+  const matched=S.pairs.filter(p=>p.status==="matched"),changed=matched.filter(p=>p.changed===true).length,unknown=matched.filter(p=>p.changed===null).length,added=S.pairs.filter(p=>p.status==="added").length,deleted=S.pairs.filter(p=>p.status==="deleted").length;
+  const known=matched.filter(p=>p.quickDiff!==null&&p.visualStatus!=="failed");
+  $("pairs").textContent=matched.length;$("changed").textContent=changed;$("unknown").textContent=unknown;$("unknownCard").hidden=unknown===0;$("added").textContent=added;$("deleted").textContent=deleted;
+  $("overall").textContent=known.length===matched.length?(known.length?known.reduce((x,p)=>x+p.quickDiff,0)/known.length*100:0).toFixed(1)+"%":"—";
+}
+
 function label(p){return p.status==="added"?`${t("added")} · ${t("page")} ${p.newIndex}`:p.status==="deleted"?`${t("deleted")} · ${t("page")} ${p.oldIndex}`:`${t("page")} ${p.oldIndex} → ${p.newIndex}`}
 function pstatus(p){return p.status==="added"?t("added"):p.status==="deleted"?t("deleted"):p.changed===true?t("changed"):p.changed===null?t("unverified"):p.textStatus==="no_text"?t("visuallySimilar"):t("unchanged")}
 function pairVisible(index){return !!S.pairs[index] && (!$("changedOnly").checked || S.pairs[index].changed!==false)}
@@ -958,12 +1054,18 @@ function renderList(){
     if(!pairVisible(i))return;
     const b=document.createElement("button"),num=p.newIndex??p.oldIndex??i+1;
     const dot=p.status==="added"?"added":p.status==="deleted"?"deleted":p.changed?"changed":p.changed===null?"unverified":"";
-    const qd=p.status==="matched"?(p.quickDiff*100).toFixed(1)+"%":"";
+    const qd=quickVisualLabel(p);
     b.className="page-item";b.type="button";
-    b.innerHTML=`<span class="page-num">${num}</span><span><span class="page-title">${esc(label(p))}</span><span class="page-sub">${esc(pstatus(p))}${qd?" · "+qd:""}</span></span><span class="dot ${dot}"></span>`;
+    b.innerHTML=`<span class="page-num">${num}</span><span><span class="page-title">${esc(label(p))}</span><span class="page-sub">${esc(pstatus(p))}${qd?" · "+esc(qd):""}</span></span><span class="dot ${dot}"></span>`;
     b.onclick=()=>selectPair(i);
     list.appendChild(b);
   });
+}
+function refreshPageEvidence(pair){
+  summary();
+  const previous=$("pageList").querySelector('[aria-current="page"]'),focused=previous===document.activeElement;
+  renderList();updatePageActions();
+  if(focused)$("pageList").querySelector('[aria-current="page"]')?.focus({preventScroll:true});
 }
 function updatePageActions(){
   const indexes=visible(),position=indexes.indexOf(S.current);
@@ -986,7 +1088,7 @@ function showEmptySelection(){
   $("regions").innerHTML="";$("textDiff").innerHTML="";$("savePng").disabled=true;
 }
 function clearBlink(){if(S.blink){clearInterval(S.blink);S.blink=null}}
-function estimateShift(a,b,maxShift=12){const scale=Math.min(1,260/Math.max(a.width,a.height,b.width,b.height)),ac=document.createElement("canvas"),bc=document.createElement("canvas");ac.width=Math.max(20,Math.round(a.width*scale));ac.height=Math.max(20,Math.round(a.height*scale));bc.width=Math.max(20,Math.round(b.width*scale));bc.height=Math.max(20,Math.round(b.height*scale));ac.getContext("2d").drawImage(a,0,0,ac.width,ac.height);bc.getContext("2d").drawImage(b,0,0,bc.width,bc.height);const ad=ac.getContext("2d",{willReadFrequently:true}).getImageData(0,0,ac.width,ac.height).data,bd=bc.getContext("2d",{willReadFrequently:true}).getImageData(0,0,bc.width,bc.height).data,lim=Math.max(1,Math.round(maxShift*scale));let best={dx:0,dy:0,score:Infinity};for(let dy=-lim;dy<=lim;dy++)for(let dx=-lim;dx<=lim;dx++){let total=0,count=0,x0=Math.max(0,-dx),x1=Math.min(ac.width,bc.width-dx),y0=Math.max(0,-dy),y1=Math.min(ac.height,bc.height-dy);for(let y=y0;y<y1;y+=2)for(let x=x0;x<x1;x+=2){const ai=(y*ac.width+x)*4,bi=((y+dy)*bc.width+x+dx)*4,ag=ad[ai]*.299+ad[ai+1]*.587+ad[ai+2]*.114,bg=bd[bi]*.299+bd[bi+1]*.587+bd[bi+2]*.114;if(ag>248&&bg>248)continue;total+=Math.abs(ag-bg);count++}const score=count?total/count:999;if(score<best.score)best={dx,dy,score}}releaseCanvas(ac);releaseCanvas(bc);return{dx:Math.round(best.dx/scale),dy:Math.round(best.dy/scale),score:best.score}}
+function estimateShift(a,b,maxShift=12){const scale=Math.min(1,260/Math.max(a.width,a.height,b.width,b.height)),ac=document.createElement("canvas"),bc=document.createElement("canvas");ac.width=Math.max(20,Math.round(a.width*scale));ac.height=Math.max(20,Math.round(a.height*scale));bc.width=Math.max(20,Math.round(b.width*scale));bc.height=Math.max(20,Math.round(b.height*scale));ac.getContext("2d").drawImage(a,0,0,ac.width,ac.height);bc.getContext("2d").drawImage(b,0,0,bc.width,bc.height);const ad=ac.getContext("2d",{willReadFrequently:true}).getImageData(0,0,ac.width,ac.height).data,bd=bc.getContext("2d",{willReadFrequently:true}).getImageData(0,0,bc.width,bc.height).data,lim=Math.max(1,Math.round(maxShift*scale));let best={dx:0,dy:0,score:Infinity};for(let dy=-lim;dy<=lim;dy++)for(let dx=-lim;dx<=lim;dx++){let total=0,count=0,x0=Math.max(0,-dx),x1=Math.min(ac.width,bc.width-dx),y0=Math.max(0,-dy),y1=Math.min(ac.height,bc.height-dy);for(let y=y0;y<y1;y+=2)for(let x=x0;x<x1;x+=2){const ai=(y*ac.width+x)*4,bi=((y+dy)*bc.width+x+dx)*4,ag=ad[ai]*.299+ad[ai+1]*.587+ad[ai+2]*.114,bg=bd[bi]*.299+bd[bi+1]*.587+bd[bi+2]*.114;if(ag>248&&bg>248)continue;total+=Math.abs(ag-bg);count++}const score=count?total/count:999;if(score<best.score||(score===best.score&&Math.abs(dx)+Math.abs(dy)<Math.abs(best.dx)+Math.abs(best.dy)))best={dx,dy,score}}releaseCanvas(ac);releaseCanvas(bc);return{dx:-Math.round(best.dx/scale)||0,dy:-Math.round(best.dy/scale)||0,score:best.score}}
 function normalizePair(a,b,shift){const left=Math.min(0,shift.dx),top=Math.min(0,shift.dy),right=Math.max(a.width,b.width+shift.dx),bottom=Math.max(a.height,b.height+shift.dy),w=Math.max(1,right-left),h=Math.max(1,bottom-top),mk=()=>{const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{alpha:false});x.fillStyle="#fff";x.fillRect(0,0,w,h);return c},ao=mk(),bo=mk();ao.getContext("2d").drawImage(a,-left,-top);bo.getContext("2d").drawImage(b,shift.dx-left,shift.dy-top);return{oldCanvas:ao,newCanvas:bo}}
 function findRegions(mask,w,h,minRegion){const cell=Math.max(12,Math.round(Math.max(w,h)/55)),cols=Math.ceil(w/cell),rows=Math.ceil(h/cell),grid=new Uint8Array(cols*rows),seen=new Uint8Array(cols*rows),regions=[];for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){let count=0,total=0,x2=Math.min(w,(gx+1)*cell),y2=Math.min(h,(gy+1)*cell);for(let y=gy*cell;y<y2;y+=2)for(let x=gx*cell;x<x2;x+=2){total++;count+=mask[y*w+x]}if(total&&count/total>.055)grid[gy*cols+gx]=1}for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){const idx=gy*cols+gx;if(!grid[idx]||seen[idx])continue;let minx=gx,maxx=gx,miny=gy,maxy=gy;const q=[[gx,gy]];seen[idx]=1;while(q.length){const[x,y]=q.pop();minx=Math.min(minx,x);maxx=Math.max(maxx,x);miny=Math.min(miny,y);maxy=Math.max(maxy,y);for(const[nx,ny]of[[x-1,y],[x+1,y],[x,y-1],[x,y+1]])if(nx>=0&&ny>=0&&nx<cols&&ny<rows){const ni=ny*cols+nx;if(grid[ni]&&!seen[ni]){seen[ni]=1;q.push([nx,ny])}}}const x=minx*cell,y=miny*cell,rw=Math.min(w,(maxx+1)*cell)-x,rh=Math.min(h,(maxy+1)*cell)-y,area=rw*rh/(w*h)*100;if(area>=minRegion/100)regions.push({x,y,w:rw,h:rh,area})}return regions.sort((a,b)=>a.y-b.y||a.x-b.x)}
 function makeDiff(a,b,threshold,minRegion,metricsOnly=false){
@@ -1343,18 +1445,21 @@ async function detailed(index){
       };
       setSplit(S.wipe);
       let drag=null;
-      handle.addEventListener("pointerdown",event=>{
-        if(!event.isPrimary||event.button!==0||drag)return;
-        const rect=stage.getBoundingClientRect();
-        if(!rect.width)return;
-        const mouse=event.pointerType==="mouse";
-        drag={id:event.pointerId,x:event.clientX,y:event.clientY,
-          offset:event.clientX-(rect.left+S.wipe/100*rect.width),moving:mouse,vertical:false};
-        handle.setPointerCapture(event.pointerId);
-        if(mouse)handle.focus({preventScroll:true});
-      });
-      handle.addEventListener("pointermove",event=>{
-        if(!drag||drag.id!==event.pointerId||drag.vertical)return;
+      const finishDrag=()=>{
+        const id=drag?.id;
+        drag=null;
+        if(stopWipeDrag===finishDrag)stopWipeDrag=null;
+        window.removeEventListener("pointermove",moveDrag,true);
+        window.removeEventListener("pointerup",endDrag,true);
+        window.removeEventListener("pointercancel",endDrag,true);
+        window.removeEventListener("blur",finishDrag);
+        if(id!=null&&handle.hasPointerCapture(id))handle.releasePointerCapture(id);
+      };
+      const endDrag=event=>{if(drag?.id===event.pointerId)finishDrag()};
+      const moveDrag=event=>{
+        if(!drag||drag.id!==event.pointerId)return;
+        if(event.pointerType==="mouse"&&!(event.buttons&1)){finishDrag();return;}
+        if(drag.vertical)return;
         if(!drag.moving){
           const x=Math.abs(event.clientX-drag.x),y=Math.abs(event.clientY-drag.y);
           if(y>6&&y>x){drag.vertical=true;return;}
@@ -1363,10 +1468,26 @@ async function detailed(index){
         }
         const rect=stage.getBoundingClientRect();
         if(rect.width)setSplit((event.clientX-rect.left-drag.offset)/rect.width*100);
+      };
+      handle.addEventListener("pointerdown",event=>{
+        if(!event.isPrimary||event.button!==0||drag)return;
+        const rect=stage.getBoundingClientRect();
+        if(!rect.width)return;
+        const mouse=event.pointerType==="mouse";
+        stopWipeDrag?.();
+        drag={id:event.pointerId,x:event.clientX,y:event.clientY,
+          offset:event.clientX-(rect.left+S.wipe/100*rect.width),moving:mouse,vertical:false};
+        stopWipeDrag=finishDrag;
+        // Keep tracking only the active pointer even in browsers that silently
+        // decline pointer capture (including some self-extracting file opens).
+        window.addEventListener("pointermove",moveDrag,true);
+        window.addEventListener("pointerup",endDrag,true);
+        window.addEventListener("pointercancel",endDrag,true);
+        window.addEventListener("blur",finishDrag);
+        try{handle.setPointerCapture(event.pointerId)}catch{/* window listeners still track this pointer */}
+        if(mouse)handle.focus({preventScroll:true});
       });
-      for(const name of ["pointerup","pointercancel","lostpointercapture"]){
-        handle.addEventListener(name,event=>{if(drag?.id===event.pointerId)drag=null});
-      }
+      handle.addEventListener("lostpointercapture",endDrag);
       handle.addEventListener("keydown",event=>{
         if(event.altKey||event.ctrlKey||event.metaKey||event.isComposing)return;
         const value={ArrowLeft:S.wipe-1,ArrowDown:S.wipe-1,ArrowRight:S.wipe+1,ArrowUp:S.wipe+1,
@@ -1376,7 +1497,7 @@ async function detailed(index){
       });
     }
     function segmentText(text){
-      const clean=(text||"").normalize("NFKC").replace(/\s+/g," ").trim();
+      const clean=comparisonNorm(text);
       if(!clean) return [];
       try{
         return Array.from(new Intl.Segmenter(lang,{granularity:"word"}).segment(clean),x=>x.segment);
@@ -1386,8 +1507,16 @@ async function detailed(index){
     }
 
     function tokenDiff(a,b,maxTokens=900){
-      if(a.length>maxTokens) a=a.slice(0,maxTokens);
-      if(b.length>maxTokens) b=b.slice(0,maxTokens);
+      // Strip equal prefix/suffix before limiting the expensive LCS matrix.
+      // This still finds a small amendment at the end of a very long page.
+      let start=0,end=0;
+      while(start<Math.min(a.length,b.length)&&a[start]===b[start])start++;
+      while(end<Math.min(a.length,b.length)-start&&a[a.length-1-end]===b[b.length-1-end])end++;
+      const prefix=a.slice(0,start).join(""),suffix=end?a.slice(a.length-end).join(""):"";
+      const ae=a.length-end,be=b.length-end;
+      const incomplete=ae-start>maxTokens||be-start>maxTokens;
+      a=a.slice(start,Math.min(ae,start+maxTokens));
+      b=b.slice(start,Math.min(be,start+maxTokens));
       const n=a.length,m=b.length;
       const dp=Array.from({length:n+1},()=>new Uint16Array(m+1));
       for(let i=n-1;i>=0;i--){
@@ -1395,7 +1524,7 @@ async function detailed(index){
           dp[i][j]=a[i]===b[j] ? dp[i+1][j+1]+1 : Math.max(dp[i+1][j],dp[i][j+1]);
         }
       }
-      const ops=[]; let i=0,j=0;
+      const ops=prefix?[["eq",prefix]]:[]; let i=0,j=0;
       while(i<n && j<m){
         if(a[i]===b[j]){ops.push(["eq",a[i]]);i++;j++}
         else if(dp[i+1][j]>=dp[i][j+1]){ops.push(["del",a[i]]);i++}
@@ -1403,12 +1532,29 @@ async function detailed(index){
       }
       while(i<n) ops.push(["del",a[i++]]);
       while(j<m) ops.push(["add",b[j++]]);
-      return ops;
+      if(incomplete)ops.push(["omitted",""]);
+      if(suffix)ops.push(["eq",suffix]);
+      return {ops,incomplete};
     }
 
     function renderTextDiff(pair){
       if(pair.status!=="matched"){
-        $("textDiff").textContent=t("noText");
+        // A missing corresponding page is not an extraction failure. Show the
+        // actual text from the available side and distinguish empty/failed reads.
+        const added=pair.status==="added";
+        const page=added?S.newPages[pair.newIndex-1]:S.oldPages[pair.oldIndex-1];
+        const container=$("textDiff"),text=page?.text||"";
+        if(!page || page.textState==="failed"){
+          container.textContent=t("textUnavailable");
+        }else if(!text.trim()){
+          container.textContent=t("noText");
+        }else{
+          container.textContent=t(added?"addedText":"deletedText")+"\n";
+          const span=document.createElement("span");
+          span.className=added?"diff-add":"diff-del";
+          span.textContent=text;
+          container.appendChild(span);
+        }
         return;
       }
       if(pair.textStatus==="unavailable"){
@@ -1421,12 +1567,14 @@ async function detailed(index){
         $("textDiff").textContent=t("noText");
         return;
       }
-      if(norm(oldText)===norm(newText)){
+      if(comparisonNorm(oldText)===comparisonNorm(newText)){
         $("textDiff").textContent=t("noTextChange");
         return;
       }
-      const ops=tokenDiff(segmentText(oldText),segmentText(newText));
-      $("textDiff").innerHTML=ops.map(([kind,token])=>{
+      const {ops,incomplete}=tokenDiff(segmentText(oldText),segmentText(newText));
+      const warning=incomplete?`<p class="diff-notice">${esc(t("textDiffIncomplete"))}</p>`:"";
+      $("textDiff").innerHTML=warning+ops.map(([kind,token])=>{
+        if(kind==="omitted")return '<span class="diff-omitted"> […] </span>';
         const cls=kind==="add"?"diff-add":kind==="del"?"diff-del":"diff-eq";
         return `<span class="${cls}">${esc(token)}</span>`;
       }).join("");
@@ -1448,7 +1596,7 @@ async function detailed(index){
       const pair=S.pairs[index];
       updateRegionNav(null);
       $("viewerTitle").textContent=label(pair);
-      $("viewerMeta").textContent=pstatus(pair)+(pair.status==="matched"?` · ${(pair.quickDiff*100).toFixed(1)}%`:"");
+      $("viewerMeta").textContent=pageStatusLabel(pair);
       $("mobilePage").textContent=`${index+1} / ${S.pairs.length}`;
       $("empty").hidden=true;
       $("stage").hidden=false;
@@ -1462,7 +1610,12 @@ async function detailed(index){
       try{
         const detail=await detailed(index);
         if(!current()) return;
-        $("metricVisual").textContent=detail.diffPercent===null?"-":(detail.diffPercent*100).toFixed(2)+"%";
+        if(updatePairEvidence(pair,detail)){
+          refreshPageEvidence(pair);
+          if(!pairVisible(index))return selectPair(index,{preserveScroll:true});
+        }
+        $("viewerMeta").textContent=pageStatusLabel(pair);
+        $("metricVisual").textContent=detail.diffPercent===null?"-":quickVisualLabel(pair)||"-";
         $("metricText").textContent=pair.textStatus==="unavailable"?t("unverified"):pair.textStatus==="no_text"?t("textAbsent"):pair.textSimilarity!=null?(pair.textSimilarity*100).toFixed(1)+"%":"-";
         $("metricShift").textContent=pair.status==="matched"
           ? `${detail.shift.dx>0?"+":""}${detail.shift.dx}, ${detail.shift.dy>0?"+":""}${detail.shift.dy}px`
@@ -1477,7 +1630,11 @@ async function detailed(index){
       }catch(error){
         if(!current()) return;
         console.error(error);
-        $("stage").innerHTML=`<div class="canvas-empty">${esc(t("openFailed"))}</div>`;
+        if(updatePairEvidence(pair,null))refreshPageEvidence(pair);
+        $("viewerMeta").textContent=pageStatusLabel(pair);
+        $("metricVisual").textContent=t("unverified");
+        $("stage").innerHTML=`<div class="canvas-empty">${esc(t("visualUnavailable"))}</div>`;
+        renderTextDiff(pair);
       }
     }
 
@@ -1515,14 +1672,18 @@ async function detailed(index){
       const s=String(value??"");
       return `"${s.replaceAll('"','""')}"`;
     }
-    const csvFields=["pair","before_page","after_page","status","changed","quick_visual_diff_percent","text_similarity_percent","detailed_visual_diff_percent","alignment_dx","alignment_dy","text_status","detail_status"];
+    const csvFields=["pair","before_page","after_page","status","changed","quick_visual_diff_percent","text_similarity_percent","detailed_visual_diff_percent","alignment_dx","alignment_dy","text_status","detail_status","visual_status"];
+    function csvPercent(value){
+      const p=value*100;
+      return p>0&&p<.0005?p.toFixed(6):p.toFixed(3);
+    }
     function csvValue(pair,index,detail,status){
       return [
         index+1,pair.oldIndex??"",pair.newIndex??"",pair.status,pair.changed??"",
-        pair.status==="matched"?(pair.quickDiff*100).toFixed(3):"",
+        pair.status==="matched"&&pair.quickDiff!==null&&pair.visualStatus!=="failed"?csvPercent(pair.quickDiff):"",
         pair.textSimilarity!=null&&pair.status==="matched"?(pair.textSimilarity*100).toFixed(3):"",
-        detail?.diffPercent!=null?(detail.diffPercent*100).toFixed(3):"",
-        detail?.shift?.dx??"",detail?.shift?.dy??"",pair.textStatus??"not_applicable",status
+        detail?.diffPercent!=null?csvPercent(detail.diffPercent):"",
+        detail?.shift?.dx??"",detail?.shift?.dy??"",pair.textStatus??"not_applicable",status,pair.status==="matched"?(pair.visualStatus??"available"):"not_applicable"
       ];
     }
     function saveCsvRows(rows,full=false){
@@ -1539,7 +1700,7 @@ async function detailed(index){
       if(!S.pairs.length||!isCurrent(S.comparison))return;
       saveCsvRows(S.pairs.map((p,i)=>{
         const detail=savedMetrics(p,i);
-        return csvValue(p,i,detail,p.status!=="matched"?"not_applicable":detail?"calculated":"not_calculated");
+        return csvValue(p,i,detail,p.status!=="matched"?"not_applicable":detail?"calculated":p.visualStatus==="failed"?"unavailable":"not_calculated");
       }));
       if($("csvDialog").open)$("csvDialog").close();
     }
@@ -1569,7 +1730,7 @@ async function detailed(index){
       $("csvSummary").disabled=$("csvFull").disabled=true;
       const matched=job.pairs.filter(p=>p.status==="matched").length;
       $("csvProgress").max=matched||1;$("csvProgress").value=0;$("csvProgress").hidden=false;
-      let complete=0,failed=0;
+      let complete=0,failed=0,evidenceChanged=false;
       const update=()=>{$("csvProgress").value=complete;$("csvProgressText").textContent=t("csvProgress",{done:complete,total:matched})};
       const rows=[];
       update();
@@ -1593,6 +1754,7 @@ async function detailed(index){
               failed++;
             }
           }
+          evidenceChanged=updatePairEvidence(pair,detail)||evidenceChanged;
           rows.push(csvValue(pair,i,detail,detail?"calculated":"unavailable"));
           complete++;update();
           await new Promise(resolve=>setTimeout(resolve,0));
@@ -1606,6 +1768,14 @@ async function detailed(index){
           S.csvJob=null;
           $("csvSummary").disabled=$("csvFull").disabled=false;
           $("csvProgress").hidden=true;
+          // Rebuild the page list once, rather than once per page during a large CSV.
+          // This also publishes completed evidence if the user cancelled that export.
+          if(evidenceChanged&&isCurrent(job.scope)&&S.pairs===job.pairs&&S.detailVersion===job.version){
+            refreshPageEvidence();
+            const current=S.pairs[S.current];
+            if(current)$("viewerMeta").textContent=pageStatusLabel(current);
+            if(!pairVisible(S.current))void selectPair(visible()[0],{preserveScroll:true});
+          }
         }
       }
     }
@@ -1700,6 +1870,8 @@ async function detailed(index){
     const recompare=(immediate=false)=>{
       clearTimeout(rerenderTimer);
       invalidateDetails();
+      for(const pair of S.pairs)pair.displayedDiff=null;
+      if(S.pairs.length){renderList();updatePageActions()}
       const scope=S.comparison,version=S.detailVersion;
       const render=()=>{
         if(!isCurrent(scope)||version!==S.detailVersion)return;

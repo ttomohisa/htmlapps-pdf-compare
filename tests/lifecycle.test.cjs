@@ -6,7 +6,7 @@ const path=require('node:path');
 const sourcePath=process.env.PDF_COMPARE_HTML || path.join(__dirname,'../src/index.template.html');
 const html=fs.readFileSync(sourcePath,'utf8');
 const source=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
-const exposed=source.replace(/\}\)\(\);\s*$/,'globalThis.probe={S,loadPdf,compare,resetAll,acceptFile,detailed,selectPair,currentDetail,renderPage,analyze,navigate,saveDiffPng,exportCsv,visible,detailSettings,readPageText,match,exportFullCsv};})();');
+const exposed=source.replace(/\}\)\(\);\s*$/,'globalThis.probe={S,loadPdf,compare,resetAll,acceptFile,detailed,selectPair,currentDetail,renderPage,analyze,navigate,saveDiffPng,exportCsv,visible,detailSettings,readPageText,match,exportFullCsv,updatePairEvidence,tokenDiff,segmentText};})();');
 function deferred(){let resolve,reject;let promise=new Promise((a,b)=>{resolve=a;reject=b});return {promise,resolve,reject};}
 async function flush(n=12){for(let i=0;i<n;i++)await new Promise(r=>setImmediate(r));}
 function harness(language='en'){
@@ -400,4 +400,40 @@ test('cancelling or changing settings during the full CSV saves no incomplete do
  const pending=h.exportFullCsv();await flush();await cancel(h);gate.resolve();await pending;
  assert.equal(h.downloads.length,0);assert.equal(slow.cancelCalls,1);
  }
+});
+
+test('color and case changes survive matching and evidence reconciliation',async()=>{
+ const h=harness(),scope=h.S.comparison={active:true},make=(text,signature,visualState='available')=>({text,textState:'ok',signature:new Uint8Array(signature),shingles:new Set([text.toLowerCase()]),aspect:1,visualState});
+ const one=async(a,b)=>(await h.match([a],[b],scope))[0];
+ const Old=make('5 mW',[255,0,0]),New=make('5 MW',[255,0,0]);
+ const units=await one(Old,New);
+ assert.equal(units.changed,true);assert.equal(units.textChanged,true);assert.ok(units.textSimilarity<1);
+ const colors=await one(Old,make('5 mW',[0,130,0]));
+ assert.ok(colors.quickDiff>0.014);assert.equal(colors.changed,true);
+ const a=new Uint8Array(28*28*3).fill(255),b=new Uint8Array(a);a[0]=255;a[1]=0;a[2]=0;b[0]=0;b[1]=130;b[2]=0;
+ const small=await one(make('5 mW',a),make('5 mW',b));
+ assert.ok(small.quickDiff<.014);assert.equal(small.changed,true,'A high-contrast local color change cannot be averaged away');
+ const pair=await one(Old,Old);
+ assert.equal(pair.changed,false);
+ h.updatePairEvidence(pair,{diffPercent:.00001});
+ assert.equal(pair.changed,true,'A detailed difference must not disappear from the changed filter or report');
+ h.updatePairEvidence(pair,{diffPercent:0});
+ assert.equal(pair.changed,true,'A changed viewer setting must not hide detected differences');
+ h.updatePairEvidence(pair,null);
+ assert.equal(pair.changed,null);assert.equal(pair.visualStatus,'failed');
+ const missing=await one(Old,make('5 mW',[],'failed'));
+ assert.equal(missing.changed,null);assert.equal(missing.quickDiff,null);
+ const knownText=await one(Old,make('5 MW',[],'failed'));
+ assert.equal(knownText.changed,true);assert.equal(knownText.visualStatus,'failed');
+});
+
+test('text diff finds changes beyond the first 900 tokens and marks incomplete middles',()=>{
+ const h=harness(),prefix=Array.from({length:1000},(_,i)=>'word'+i+' ').join(''),suffix=' identical footer';
+ const diff=h.tokenDiff(h.segmentText(prefix+'5 mW'+suffix),h.segmentText(prefix+'5 MW'+suffix));
+ assert.equal(diff.incomplete,false);
+ assert.ok(diff.ops.some(([kind,text])=>kind==='del'&&text==='mW'));
+ assert.ok(diff.ops.some(([kind,text])=>kind==='add'&&text==='MW'));
+ const truncated=h.tokenDiff(Array(1005).fill('before'),Array(1005).fill('after'));
+ assert.equal(truncated.incomplete,true);
+ assert.ok(truncated.ops.some(([kind])=>kind==='omitted'));
 });
